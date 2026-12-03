@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ Toán cho học sinh, phụ huynh và thầy cô — Thành Công</title>
+<meta name="description" content="Tính điểm thi tốt nghiệp THPT, xét tuyển đại học, thi vào 10; đếm ngược và lộ trình ôn thi; thẻ ghi nhớ công thức Toán. Dùng ngay trên điện thoại, không cần tài khoản.">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cong-cu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thành Công">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cong-cu/">
+<meta property="og:title" content="Công cụ Toán cho học sinh, phụ huynh và thầy cô">
+<meta property="og:description" content="Tính điểm thi, lộ trình ôn thi, thẻ ghi nhớ công thức. Dùng ngay, không cần tài khoản.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/og/cong-cu.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../og/icon-32.png">
+<link rel="apple-touch-icon" href="../og/icon-180.png">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bai-viet/bai-viet.css">
+<link rel="stylesheet" href="cong-cu.css">
+<script src="../bai-viet/bai-viet.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../index.html" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
+  <nav>
+    <a class="hide-sm" href="../index.html#posts">Bài viết</a>
+    <a class="hide-sm" href="./">Công cụ</a>
+    <a class="cta" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</div></header>
+
+<main class="hub">
+  <p class="tag">Công cụ</p>
+  <h1>Công cụ Toán<br><em>cho cả nhà</em></h1>
+  <p class="intro">Những công cụ nhỏ mà dùng hằng ngày: tính điểm thi, lên lộ trình ôn tập, học thuộc công thức. Mở là dùng được ngay trên điện thoại, không cần tạo tài khoản.</p>
+
+  <div class="chips" role="group" aria-label="Lọc theo người dùng">
+    <button class="chip" data-who="all" aria-pressed="true">Tất cả</button>
+    <button class="chip" data-who="hs" aria-pressed="false">Học sinh</button>
+    <button class="chip" data-who="ph" aria-pressed="false">Phụ huynh</button>
+    <button class="chip" data-who="tc" aria-pressed="false">Thầy cô</button>
+  </div>
+
+  <div class="grid" id="tools">
+    <a class="tcard" href="tinh-diem.html" data-who="hs ph tc">
+      <span class="badge free">Miễn phí</span>
+      <span class="sym">8,75</span>
+      <h3>Tính điểm thi</h3>
+      <p>Điểm xét tốt nghiệp THPT, điểm xét tuyển đại học có điểm ưu tiên, điểm thi vào lớp 10. Biết luôn cần bao nhiêu điểm để đạt mục tiêu.</p>
+      <div class="who"><span>Học sinh</span><span>Phụ huynh</span><span>Thầy cô</span></div>
+      <span class="go">Mở công cụ →</span>
+    </a>
+    <a class="tcard" href="dem-nguoc.html" data-who="hs ph">
+      <span class="badge free">Miễn phí</span>
+      <span class="sym">T−</span>
+      <h3>Đếm ngược &amp; lộ trình ôn thi</h3>
+      <p>Còn bao nhiêu ngày đến kỳ thi, và từ nay đến đó nên ôn gì trước, gì sau. Chia sẵn thành từng giai đoạn có mốc ngày cụ thể.</p>
+      <div class="who"><span>Học sinh</span><span>Phụ huynh</span></div>
+      <span class="go">Mở công cụ →</span>
+    </a>
+    <a class="tcard" href="the-cong-thuc.html" data-who="hs">
+      <span class="badge free">Miễn phí</span>
+      <span class="sym">√x</span>
+      <h3>Thẻ ghi nhớ công thức</h3>
+      <p>Lật thẻ để tự kiểm tra: hằng đẳng thức, Vi-ét, lượng giác, đạo hàm, nguyên hàm, xác suất… Thẻ nào chưa nhớ sẽ quay lại nhiều hơn.</p>
+      <div class="who"><span>Học sinh</span></div>
+      <span class="go">Mở công cụ →</span>
+    </a>
+    <a class="tcard" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" data-who="tc">
+      <span class="sym">A4</span>
+      <h3>Xưởng đề Toán: Tạo đề</h3>
+      <p>Chọn lớp, kì kiểm tra và cấu trúc đề, rồi in ngay hoặc tải file Word, kèm đáp án và hướng dẫn chấm.</p>
+      <div class="who"><span>Thầy cô</span></div>
+      <span class="go">Mở Xưởng đề →</span>
+    </a>
+    <a class="tcard" href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener" data-who="hs ph tc">
+      <span class="sym">✓</span>
+      <h3>Học sinh tự luyện</h3>
+      <p>Luyện theo bài, theo đề kiểm tra, ôn thi vào 10 và tốt nghiệp THPT ngay trên điện thoại. Câu nào cũng có lời giải.</p>
+      <div class="who"><span>Học sinh</span><span>Phụ huynh</span><span>Thầy cô</span></div>
+      <span class="go">Vào luyện →</span>
+    </a>
+    <a class="tcard" href="../bai-viet/10-mau-prompt-giao-vien-toan.html" data-who="tc">
+      <span class="sym">AI</span>
+      <h3>Mẫu prompt AI cho thầy cô</h3>
+      <p>Các câu lệnh mẫu để nhờ AI soạn đề, phiếu bài tập, nhận xét. Bấm sao chép, thay phần trong ngoặc là dùng được.</p>
+      <div class="who"><span>Thầy cô</span></div>
+      <span class="go">Xem mẫu →</span>
+    </a>
+  </div>
+
+  <h2 class="sec-title">Đang cân nhắc làm tiếp</h2>
+  <p class="sec-sub">Công cụ nào được nhiều người cần nhất, mình sẽ làm trước. Bấm vào thẻ để cho mình biết bạn cần.</p>
+  <div class="grid" id="soon">
+    <a class="tcard soon" href="../index.html#dang-ky" data-who="hs ph">
+      <span class="badge">Sắp có</span>
+      <span class="sym">⏱</span>
+      <h3>Luyện đề có bấm giờ</h3>
+      <p>Làm đề như thi thật, hết giờ tự nộp, xem ngay mình yếu ở dạng nào.</p>
+      <span class="go">Mình cần cái này →</span>
+    </a>
+    <a class="tcard soon" href="../index.html#dang-ky" data-who="ph">
+      <span class="badge">Sắp có</span>
+      <span class="sym">%</span>
+      <h3>Báo cáo tiến độ cho phụ huynh</h3>
+      <p>Mỗi tuần biết con đã luyện bao nhiêu, đúng bao nhiêu, cần kèm thêm phần nào.</p>
+      <span class="go">Mình cần cái này →</span>
+    </a>
+    <a class="tcard soon" href="../index.html#dang-ky" data-who="tc">
+      <span class="badge">Sắp có</span>
+      <span class="sym">30</span>
+      <h3>Lớp học online cho thầy cô</h3>
+      <p>Gửi một link cho cả lớp làm bài, thầy cô xem bảng điểm và câu sai nhiều nhất.</p>
+      <span class="go">Mình cần cái này →</span>
+    </a>
+  </div>
+
+  <div class="ask-box">
+    <div><b>Bạn cần một công cụ khác?</b><span>Kể cho mình nghe, mình đọc hết và chọn việc cần làm trước.</span></div>
+    <a class="btn btn-primary" href="../index.html#dang-ky">Góp ý cho mình →</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 Thành Công · <a href="../index.html">Trang chủ</a> · <a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a> · <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage</a> · <a href="mailto:thanhconghpforever@gmail.com">thanhconghpforever@gmail.com</a></footer>
+
+<script>
+  // Lọc thẻ theo người dùng
+  const chips = document.querySelectorAll(".chip");
+  chips.forEach((c) => c.addEventListener("click", () => {
+    chips.forEach((x) => x.setAttribute("aria-pressed", x === c));
+    const w = c.dataset.who;
+    document.querySelectorAll(".tcard").forEach((t) => {
+      t.hidden = w !== "all" && !t.dataset.who.split(" ").includes(w);
+    });
+  }));
+</script>
+</body>
+</html>

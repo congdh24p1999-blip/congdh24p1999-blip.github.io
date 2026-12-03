@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đếm ngược ngày thi và lộ trình ôn thi môn Toán — Thành Công</title>
+<meta name="description" content="Còn bao nhiêu ngày đến kỳ thi tốt nghiệp THPT 2027, thi vào lớp 10? Tự động chia lộ trình ôn Toán thành từng giai đoạn có mốc ngày cụ thể.">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cong-cu/dem-nguoc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thành Công">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cong-cu/dem-nguoc.html">
+<meta property="og:title" content="Đếm ngược ngày thi và lộ trình ôn thi môn Toán">
+<meta property="og:description" content="Còn bao nhiêu ngày đến kỳ thi, và từ nay đến đó nên ôn gì trước, gì sau.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/og/dem-nguoc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../og/icon-32.png">
+<link rel="apple-touch-icon" href="../og/icon-180.png">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../bai-viet/bai-viet.css">
+<link rel="stylesheet" href="cong-cu.css">
+<script src="../bai-viet/bai-viet.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../index.html" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
+  <nav>
+    <a class="hide-sm" href="../index.html#posts">Bài viết</a>
+    <a class="hide-sm" href="./">Công cụ</a>
+    <a class="cta" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</div></header>
+
+<main class="tool">
+  <a class="crumb" href="./">← Tất cả công cụ</a>
+  <p class="tag">Công cụ · Ôn thi</p>
+  <h1>Đếm ngược ngày thi<br><em>và lộ trình ôn Toán</em></h1>
+  <p class="intro">Biết còn bao nhiêu ngày, rồi chia quãng thời gian đó thành từng giai đoạn rõ ràng. Mỗi giai đoạn có mốc ngày và việc cần làm.</p>
+
+  <div class="cd-grid">
+    <div class="cd main">
+      <p class="t">Thi tốt nghiệp THPT 2027</p>
+      <p class="d">Ngày 11–12/6/2027 (dự kiến theo khung kế hoạch năm học của Bộ GD&amp;ĐT)</p>
+      <div class="units" id="cdMain"></div>
+      <div class="set"><button class="mini-btn" data-ics="main">+ Thêm vào lịch</button></div>
+    </div>
+    <div class="cd">
+      <p class="t" id="myTitle">Kỳ thi của bạn</p>
+      <p class="d">Ví dụ: thi vào lớp 10, thi học kì, thi học sinh giỏi</p>
+      <div class="units" id="cdMine" hidden></div>
+      <p class="empty" id="mineEmpty">Nhập tên và ngày thi để bắt đầu đếm ngược.</p>
+      <div class="set">
+        <input id="myName" placeholder="Tên kỳ thi" maxlength="60" aria-label="Tên kỳ thi">
+        <input id="myDate" type="date" aria-label="Ngày thi">
+        <button class="mini-btn" data-ics="mine" id="mineIcs" hidden>+ Thêm vào lịch</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h2>Lộ trình ôn Toán của bạn</h2>
+    <p class="hint">Chọn kỳ thi và ngày bắt đầu ôn. Lộ trình tự chia theo số ngày còn lại.</p>
+    <div class="fields three">
+      <div class="field"><label for="pTarget">Ôn cho kỳ thi</label>
+        <select id="pTarget"><option value="main">Tốt nghiệp THPT 2027</option><option value="mine">Kỳ thi của bạn</option></select></div>
+      <div class="field"><label for="pKind">Nội dung ôn</label>
+        <select id="pKind"><option value="thpt">Toán tốt nghiệp THPT</option><option value="v10">Toán thi vào lớp 10</option></select></div>
+      <div class="field"><label for="pStart">Bắt đầu ôn từ</label><input id="pStart" type="date"></div>
+    </div>
+  </div>
+
+  <div class="plan" id="plan" aria-live="polite"></div>
+
+  <div class="note tip" style="margin-top:22px">
+    <b>Một tuần ôn mẫu</b>
+    <p>3 buổi luyện theo dạng (mỗi buổi 45–60 phút) · 1 buổi làm đề bấm giờ · 1 buổi chữa lại câu sai trong sổ lỗi · mỗi ngày 10 phút ôn <a href="the-cong-thuc.html">thẻ công thức</a>. Học ít mà đều sẽ chắc hơn học dồn cuối tuần.</p>
+  </div>
+
+  <div class="ask-box">
+    <div><b>Muốn có lộ trình theo đúng điểm yếu của mình?</b><span>Mình đang cân nhắc làm lộ trình cá nhân dựa trên kết quả tự luyện. Bạn cần thì cho mình biết nhé.</span></div>
+    <a class="btn btn-primary" href="../index.html#dang-ky">Mình cần cái này →</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 Thành Công · <a href="../index.html">Trang chủ</a> · <a href="./">Công cụ</a> · <a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a> · <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage</a> · <a href="mailto:thanhconghpforever@gmail.com">thanhconghpforever@gmail.com</a></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const KEY = "tc-dem-nguoc";
+  const MAIN = { name: "Thi tốt nghiệp THPT 2027", date: "2027-06-11" };
+  const st = Object.assign({ name: "", date: "", target: "main", kind: "thpt", start: "" }, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+  const toDate = (s, h = 7, m = 30) => { const [y, mo, d] = s.split("-").map(Number); return new Date(y, mo - 1, d, h, m); };
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const vn = (d) => d.toLocaleDateString("vi-VN", { day: "numeric", month: "numeric", year: "numeric" });
+  const DAY = 864e5;
+  const startOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const daysBetween = (a, b) => Math.round((startOf(b) - startOf(a)) / DAY);
+
+  function units(el, target) {
+    const ms = target - new Date();
+    if (ms <= 0) { el.innerHTML = '<div style="flex:1"><b>0</b><span>Đã đến ngày thi</span></div>'; return; }
+    const d = Math.floor(ms / DAY), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60;
+    el.innerHTML = [[d, "ngày"], [h, "giờ"], [m, "phút"]].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+  }
+  function tick() {
+    units($("cdMain"), toDate(MAIN.date));
+    const ok = st.date && !isNaN(toDate(st.date));
+    $("cdMine").hidden = !ok; $("mineEmpty").hidden = ok; $("mineIcs").hidden = !ok;
+    $("myTitle").textContent = st.name || "Kỳ thi của bạn";
+    if (ok) units($("cdMine"), toDate(st.date));
+  }
+
+  // Lộ trình: chia thời gian còn lại thành các giai đoạn
+  const LINKS = {
+    thpt: '<a href="../bai-viet/on-thi-tot-nghiep-thpt-mon-toan.html">Lộ trình ôn thi tốt nghiệp THPT môn Toán</a>',
+    v10: '<a href="../bai-viet/on-thi-vao-10-mon-toan.html">Lộ trình ôn thi vào 10 môn Toán</a>',
+    luyen: '<a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a>',
+    the: '<a href="the-cong-thuc.html">Thẻ ghi nhớ công thức</a>',
+  };
+  const TASKS = {
+    thpt: [
+      ["Lấp lỗ hổng nền tảng", ["Rà lại trọng tâm lớp 12: đạo hàm và khảo sát hàm số, nguyên hàm – tích phân, tọa độ Oxyz, thống kê và xác suất.", "Ôn lại phần lớp 11 hay dùng: lượng giác, mũ – logarit, cấp số.", "Lập sổ lỗi sai, ghi lại mỗi lỗi kèm cách sửa.", "Mỗi ngày 10 phút với " + LINKS.the + "."]],
+      ["Luyện theo dạng câu hỏi", ["Luyện riêng từng dạng: trắc nghiệm nhiều phương án, câu đúng sai, câu trả lời ngắn.", "Mỗi tuần chọn 2–3 chủ đề, làm đến khi đúng ổn định.", "Luyện trên " + LINKS.luyen + ", xem lời giải ngay sau mỗi câu sai."]],
+      ["Luyện đề bấm giờ", ["Mỗi tuần 1–2 đề đủ 90 phút, làm như thi thật.", "Tập phân bổ thời gian: câu dễ làm nhanh, câu khó để sau.", "Chữa kỹ từng câu sai, chép vào sổ lỗi."]],
+      ["Tổng ôn và giữ sức", ["Đọc lại sổ lỗi sai và các công thức hay quên.", "Làm đề nhẹ để giữ nhịp, không học dồn đến khuya.", "Ngủ đủ giấc, chuẩn bị giấy tờ và đồ dùng trước ngày thi."]],
+    ],
+    v10: [
+      ["Lấp lỗ hổng nền tảng", ["Ôn chắc biến đổi biểu thức và căn thức, phương trình, hệ phương trình, hàm số y = ax².", "Hình học: hệ thức lượng trong tam giác vuông, góc và đường tròn.", "Lập sổ lỗi sai.", "Mỗi ngày 10 phút với " + LINKS.the + "."]],
+      ["Luyện theo dạng bài", ["Rút gọn biểu thức và câu hỏi phụ; giải bài toán bằng cách lập phương trình, hệ phương trình (nhiều bài toán thực tế).", "Phương trình bậc hai và hệ thức Vi-ét.", "Hình học đường tròn: chứng minh, tính toán; bài toán thực tế về hình khối.", "Luyện thêm trên " + LINKS.luyen + "."]],
+      ["Luyện đề bấm giờ", ["Mỗi tuần 1–2 đề đủ thời gian thi của tỉnh (Hà Nội, TP.HCM: 120 phút).", "Tập trình bày lời giải đầy đủ, rõ ràng như bài thi tự luận.", "Chữa kỹ câu sai, chép vào sổ lỗi."]],
+      ["Tổng ôn và giữ sức", ["Đọc lại sổ lỗi sai và công thức hay quên.", "Làm đề nhẹ để giữ nhịp, không thức khuya.", "Chuẩn bị giấy tờ, đồ dùng, xem trước đường đến điểm thi."]],
+    ],
+  };
+  const SHARES = [0.35, 0.30, 0.25, 0.10];
+
+  function plan() {
+    const el = $("plan"); el.innerHTML = "";
+    const exam = st.target === "mine" ? (st.date ? toDate(st.date) : null) : toDate(MAIN.date);
+    if (!exam || isNaN(exam)) { el.innerHTML = '<div class="done-box"><p>Nhập ngày thi ở ô "Kỳ thi của bạn" phía trên để lên lộ trình.</p></div>'; return; }
+    const today = startOf(new Date());
+    const start = st.start ? toDate(st.start, 0, 0) : today;
+    const total = daysBetween(start, exam);
+    if (total <= 0) { el.innerHTML = '<div class="done-box"><p>Ngày bắt đầu ôn phải trước ngày thi.</p></div>'; return; }
+    const tasks = TASKS[st.kind];
+    // Ít thời gian quá thì bỏ bớt giai đoạn đầu
+    let phases = tasks.map((t, i) => ({ t, share: SHARES[i], n: i + 1 }));
+    if (total < 21) phases = [{ t: tasks[2], share: .7, n: 1 }, { t: tasks[3], share: .3, n: 2 }];
+    else if (total < 45) phases = [{ t: tasks[1], share: .45, n: 1 }, { t: tasks[2], share: .4, n: 2 }, { t: tasks[3], share: .15, n: 3 }];
+    let cur = new Date(start);
+    phases.forEach((p, i) => {
+      const len = i === phases.length - 1 ? daysBetween(cur, exam) : Math.max(1, Math.round(total * p.share));
+      const from = new Date(cur), to = new Date(cur.getTime() + (len - 1) * DAY);
+      cur = new Date(cur.getTime() + len * DAY);
+      const now = today >= startOf(from) && today <= startOf(to);
+      const weeks = len >= 14 ? `khoảng ${Math.round(len / 7)} tuần` : `${len} ngày`;
+      const div = document.createElement("div");
+      div.className = "phase" + (now ? " now" : "");
+      div.innerHTML = `<span class="n">0${p.n}</span><div><h3>${p.t[0]}</h3>
+        <p class="when">${vn(from)} – ${vn(to)} · ${weeks}${now ? " · <b>Bạn đang ở đây</b>" : ""}</p>
+        <ul>${p.t[1].map((x) => `<li>${x}</li>`).join("")}</ul></div>`;
+      el.append(div);
+    });
+    const more = document.createElement("p");
+    more.className = "formula";
+    more.innerHTML = `Còn <b>${daysBetween(today, exam)}</b> ngày đến ngày thi. Xem thêm bài viết ${LINKS[st.kind]}.`;
+    el.append(more);
+  }
+
+  // Tải tệp lịch (.ics) để thêm ngày thi vào lịch điện thoại
+  function ics(name, dateStr) {
+    const d = dateStr.replace(/-/g, ""), end = iso(new Date(toDate(dateStr).getTime() + DAY)).replace(/-/g, "");
+    const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//thanhcong//dem-nguoc//VI", "BEGIN:VEVENT",
+      `UID:${d}-${Date.now()}@thanhcong`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${end}`, `SUMMARY:${name.replace(/[,;\\]/g, " ")}`,
+      "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", "DESCRIPTION:Còn 1 tuần đến ngày thi", "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar" }));
+    a.download = "ngay-thi.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  }
+  document.querySelectorAll("[data-ics]").forEach((b) => b.addEventListener("click", () =>
+    b.dataset.ics === "main" ? ics(MAIN.name, MAIN.date) : ics(st.name || "Kỳ thi của bạn", st.date)));
+
+  // Nạp và lưu lựa chọn
+  $("myName").value = st.name; $("myDate").value = st.date;
+  $("pTarget").value = st.target; $("pKind").value = st.kind; $("pStart").value = st.start || iso(new Date());
+  const upd = () => {
+    st.name = $("myName").value.trim(); st.date = $("myDate").value;
+    st.target = $("pTarget").value; st.kind = $("pKind").value; st.start = $("pStart").value;
+    save(); tick(); plan();
+  };
+  ["myName", "myDate", "pTarget", "pKind", "pStart"].forEach((i) => $(i).addEventListener("input", upd));
+  $("pTarget").addEventListener("change", () => { if ($("pTarget").value === "main") $("pKind").value = "thpt"; upd(); });
+  tick(); plan(); setInterval(tick, 30000);
+})();
+</script>
+</body>
+</html>

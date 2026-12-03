@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thẻ ghi nhớ công thức Toán THCS, THPT — Thành Công</title>
+<meta name="description" content="Học thuộc công thức Toán bằng thẻ lật: hằng đẳng thức, Vi-ét, hệ thức lượng, lượng giác, mũ – logarit, đạo hàm, nguyên hàm, xác suất, Oxyz. Thẻ chưa nhớ sẽ quay lại nhiều hơn.">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cong-cu/the-cong-thuc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thành Công">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cong-cu/the-cong-thuc.html">
+<meta property="og:title" content="Thẻ ghi nhớ công thức Toán THCS, THPT">
+<meta property="og:description" content="Lật thẻ tự kiểm tra, thẻ nào chưa nhớ sẽ quay lại nhiều hơn.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/og/the-cong-thuc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="../og/icon-32.png">
+<link rel="apple-touch-icon" href="../og/icon-180.png">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../bai-viet/bai-viet.css">
+<link rel="stylesheet" href="cong-cu.css">
+<script src="../bai-viet/bai-viet.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="../index.html" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
+  <nav>
+    <a class="hide-sm" href="../index.html#posts">Bài viết</a>
+    <a class="hide-sm" href="./">Công cụ</a>
+    <a class="cta" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</div></header>
+
+<main class="tool">
+  <a class="crumb" href="./">← Tất cả công cụ</a>
+  <p class="tag">Công cụ · Ghi nhớ</p>
+  <h1>Thẻ ghi nhớ<br><em>công thức Toán</em></h1>
+  <p class="intro">Đọc câu hỏi, tự nhớ lại công thức trong đầu, rồi lật thẻ để kiểm tra. Thẻ nào bạn chưa nhớ sẽ quay lại nhiều hơn. Mỗi ngày 10 phút là đủ.</p>
+
+  <div id="deckList"></div>
+
+  <section class="study" id="study" hidden>
+    <div class="study-top"><span id="deckName"></span><span id="counter"></span></div>
+    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Lật thẻ">
+      <div class="in">
+        <div class="face front"><small>Câu hỏi</small><div class="q" id="q"></div><span class="tip">Bấm vào thẻ để lật</span></div>
+        <div class="face back"><small>Đáp án</small><div class="a" id="a"></div></div>
+      </div>
+    </div>
+    <div class="answer-btns">
+      <button class="again" id="again" disabled>Chưa nhớ <small>(1)</small></button>
+      <button class="good" id="good" disabled>Đã nhớ <small>(2)</small></button>
+    </div>
+    <div class="btns" style="justify-content:center;margin-top:16px">
+      <button class="btn btn-ghost" id="toSheet">Xem cả bảng công thức</button>
+      <button class="btn btn-ghost" id="toDecks">Chọn bộ khác</button>
+    </div>
+  </section>
+
+  <section id="sheetBox" hidden>
+    <div class="study-top"><span id="sheetName"></span><button class="mini-btn" id="printSheet">In bảng này</button></div>
+    <div class="sheet" id="sheet"></div>
+    <div class="btns" style="justify-content:center;margin-top:16px">
+      <button class="btn btn-primary" id="backStudy">Quay lại học thẻ</button>
+    </div>
+  </section>
+
+  <div class="ask-box">
+    <div><b>Cần thêm bộ thẻ nào?</b><span>Thống kê, hình học lớp 10, phương trình mũ – logarit… Nói cho mình biết để mình làm tiếp.</span></div>
+    <a class="btn btn-primary" href="../index.html#dang-ky">Góp ý cho mình →</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 Thành Công · <a href="../index.html">Trang chủ</a> · <a href="./">Công cụ</a> · <a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a> · <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage</a> · <a href="mailto:thanhconghpforever@gmail.com">thanhconghpforever@gmail.com</a></footer>
+
+<!-- Dữ liệu thẻ: "# mã | Tên bộ | Cấp", mỗi thẻ một dòng "Câu hỏi :: Đáp án". Công thức viết bằng LaTeX trong \( \) hoặc \[ \]. -->
+<script type="text/plain" id="cards">
+# hdt | Hằng đẳng thức đáng nhớ | THCS
+Bình phương của một tổng \((a+b)^2\) :: \[(a+b)^2=a^2+2ab+b^2\]
+Bình phương của một hiệu \((a-b)^2\) :: \[(a-b)^2=a^2-2ab+b^2\]
+Hiệu hai bình phương \(a^2-b^2\) :: \[a^2-b^2=(a-b)(a+b)\]
+Lập phương của một tổng \((a+b)^3\) :: \[(a+b)^3=a^3+3a^2b+3ab^2+b^3\]
+Lập phương của một hiệu \((a-b)^3\) :: \[(a-b)^3=a^3-3a^2b+3ab^2-b^3\]
+Tổng hai lập phương \(a^3+b^3\) :: \[a^3+b^3=(a+b)(a^2-ab+b^2)\]
+Hiệu hai lập phương \(a^3-b^3\) :: \[a^3-b^3=(a-b)(a^2+ab+b^2)\]
+
+# can | Căn bậc hai | THCS
+\(\sqrt{A^2}\) bằng gì? :: \[\sqrt{A^2}=|A|\]
+Khai phương một tích \(\sqrt{AB}\) với \(A\ge0,\ B\ge0\) :: \[\sqrt{AB}=\sqrt{A}\cdot\sqrt{B}\]
+Khai phương một thương \(\sqrt{\dfrac AB}\) với \(A\ge0,\ B>0\) :: \[\sqrt{\frac AB}=\frac{\sqrt A}{\sqrt B}\]
+Đưa thừa số ra ngoài dấu căn \(\sqrt{A^2B}\) với \(B\ge0\) :: \[\sqrt{A^2B}=|A|\sqrt B\]
+Trục căn thức ở mẫu \(\dfrac{1}{\sqrt A+\sqrt B}\) với \(A,B\ge0,\ A\ne B\) :: \[\frac{1}{\sqrt A+\sqrt B}=\frac{\sqrt A-\sqrt B}{A-B}\]
+
+# b2 | Phương trình bậc hai và Vi-ét | THCS
+Biệt thức \(\Delta\) của phương trình \(ax^2+bx+c=0\ (a\ne0)\) :: \[\Delta=b^2-4ac\]
+Công thức nghiệm khi \(\Delta>0\) :: \[x_{1,2}=\frac{-b\pm\sqrt\Delta}{2a}\]
+Khi \(\Delta=0\), phương trình có nghiệm gì? :: Nghiệm kép \[x_1=x_2=-\frac{b}{2a}\]
+Công thức nghiệm thu gọn, với \(b=2b'\) :: \[\Delta'=b'^2-ac,\qquad x_{1,2}=\frac{-b'\pm\sqrt{\Delta'}}{a}\ \ (\Delta'>0)\]
+Hệ thức Vi-ét :: \[x_1+x_2=-\frac ba,\qquad x_1x_2=\frac ca\]
+Nếu \(a+b+c=0\) thì hai nghiệm là? :: \[x_1=1,\qquad x_2=\frac ca\]
+Nếu \(a-b+c=0\) thì hai nghiệm là? :: \[x_1=-1,\qquad x_2=-\frac ca\]
+Hai số có tổng \(S\) và tích \(P\) là nghiệm của phương trình nào? :: \[X^2-SX+P=0\] Điều kiện để có hai số đó: \(S^2-4P\ge0\).
+
+# tgv | Hệ thức lượng trong tam giác vuông | THCS
+Định lí Pythagore cho tam giác \(ABC\) vuông tại \(A\) :: \[BC^2=AB^2+AC^2\]
+Tam giác \(ABC\) vuông tại \(A\), đường cao \(AH\): \(AB^2=\ ?\) :: \[AB^2=BH\cdot BC\]
+Tam giác \(ABC\) vuông tại \(A\), đường cao \(AH\): \(AH^2=\ ?\) :: \[AH^2=BH\cdot HC\]
+Tam giác \(ABC\) vuông tại \(A\), đường cao \(AH\): \(AH\cdot BC=\ ?\) :: \[AH\cdot BC=AB\cdot AC\]
+Tam giác \(ABC\) vuông tại \(A\), đường cao \(AH\): \(\dfrac{1}{AH^2}=\ ?\) :: \[\frac{1}{AH^2}=\frac{1}{AB^2}+\frac{1}{AC^2}\]
+Tỉ số lượng giác của góc nhọn \(B\) trong tam giác \(ABC\) vuông tại \(A\) :: \[\sin B=\frac{AC}{BC},\qquad\cos B=\frac{AB}{BC}\] \[\tan B=\frac{AC}{AB},\qquad\cot B=\frac{AB}{AC}\]
+Tỉ số lượng giác của hai góc phụ nhau \(\alpha\) và \(90^\circ-\alpha\) :: \[\sin\alpha=\cos(90^\circ-\alpha)\] \[\tan\alpha=\cot(90^\circ-\alpha)\]
+
+# tron | Đường tròn và hình khối lớp 9 | THCS
+Độ dài đường tròn bán kính \(R\) :: \[C=2\pi R\]
+Diện tích hình tròn bán kính \(R\) :: \[S=\pi R^2\]
+Độ dài cung tròn \(n^\circ\), bán kính \(R\) :: \[\ell=\frac{\pi Rn}{180}\]
+Diện tích hình quạt tròn cung \(n^\circ\), bán kính \(R\) :: \[S=\frac{\pi R^2n}{360}=\frac{\ell R}{2}\]
+Góc nội tiếp liên hệ thế nào với cung bị chắn? :: Số đo góc nội tiếp bằng nửa số đo cung bị chắn.
+Tứ giác nội tiếp đường tròn có tính chất gì về góc? :: Tổng hai góc đối nhau bằng \(180^\circ\).
+Hình trụ bán kính đáy \(r\), chiều cao \(h\): diện tích xung quanh và thể tích :: \[S_{xq}=2\pi rh,\qquad V=\pi r^2h\]
+Hình nón bán kính đáy \(r\), đường sinh \(l\), chiều cao \(h\) :: \[S_{xq}=\pi rl,\qquad V=\frac13\pi r^2h\]
+Hình cầu bán kính \(R\): diện tích mặt cầu và thể tích :: \[S=4\pi R^2,\qquad V=\frac43\pi R^3\]
+
+# lg | Lượng giác | THPT
+Hệ thức cơ bản giữa \(\sin\alpha\) và \(\cos\alpha\) :: \[\sin^2\alpha+\cos^2\alpha=1\]
+\(1+\tan^2\alpha=\ ?\) :: \[1+\tan^2\alpha=\frac{1}{\cos^2\alpha}\]
+\(1+\cot^2\alpha=\ ?\) :: \[1+\cot^2\alpha=\frac{1}{\sin^2\alpha}\]
+Công thức cộng: \(\cos(a\pm b)\) :: \[\cos(a\pm b)=\cos a\cos b\mp\sin a\sin b\]
+Công thức cộng: \(\sin(a\pm b)\) :: \[\sin(a\pm b)=\sin a\cos b\pm\cos a\sin b\]
+Công thức cộng: \(\tan(a+b)\) :: \[\tan(a+b)=\frac{\tan a+\tan b}{1-\tan a\tan b}\]
+Công thức nhân đôi: \(\sin2a\) :: \[\sin2a=2\sin a\cos a\]
+Công thức nhân đôi: \(\cos2a\) (ba dạng) :: \[\cos2a=\cos^2a-\sin^2a\] \[\cos2a=2\cos^2a-1\] \[\cos2a=1-2\sin^2a\]
+Công thức hạ bậc: \(\cos^2a\) và \(\sin^2a\) :: \[\cos^2a=\frac{1+\cos2a}{2},\qquad\sin^2a=\frac{1-\cos2a}{2}\]
+Nghiệm của phương trình \(\sin x=\sin\alpha\) :: \[x=\alpha+k2\pi\ \text{ hoặc }\ x=\pi-\alpha+k2\pi\quad(k\in\mathbb Z)\]
+Nghiệm của phương trình \(\cos x=\cos\alpha\) :: \[x=\pm\alpha+k2\pi\quad(k\in\mathbb Z)\]
+Nghiệm của phương trình \(\tan x=\tan\alpha\) :: \[x=\alpha+k\pi\quad(k\in\mathbb Z)\]
+
+# cs | Cấp số cộng và cấp số nhân | THPT
+Số hạng tổng quát của cấp số cộng (số hạng đầu \(u_1\), công sai \(d\)) :: \[u_n=u_1+(n-1)d\]
+Tổng \(n\) số hạng đầu của cấp số cộng :: \[S_n=\frac{n(u_1+u_n)}{2}=\frac{n\,[2u_1+(n-1)d]}{2}\]
+Số hạng tổng quát của cấp số nhân (số hạng đầu \(u_1\), công bội \(q\)) :: \[u_n=u_1q^{n-1}\]
+Tổng \(n\) số hạng đầu của cấp số nhân với \(q\ne1\) :: \[S_n=\frac{u_1(1-q^n)}{1-q}\]
+
+# ml | Mũ và logarit | THPT
+\(a^m\cdot a^n=\ ?\) và \(\dfrac{a^m}{a^n}=\ ?\) :: \[a^m\cdot a^n=a^{m+n},\qquad\frac{a^m}{a^n}=a^{m-n}\]
+\((a^m)^n=\ ?\) :: \[(a^m)^n=a^{mn}\]
+Định nghĩa logarit, với \(0<a\ne1,\ b>0\) :: \[\log_ab=\alpha\iff a^\alpha=b\]
+Logarit của một tích :: \[\log_a(bc)=\log_ab+\log_ac\]
+Logarit của một thương :: \[\log_a\frac bc=\log_ab-\log_ac\]
+Logarit của một lũy thừa :: \[\log_ab^\alpha=\alpha\log_ab\]
+Công thức đổi cơ số, với \(0<c\ne1\) :: \[\log_ab=\frac{\log_cb}{\log_ca}\]
+
+# dh | Đạo hàm | THPT
+\((x^n)'=\ ?\) :: \[(x^n)'=n\,x^{n-1}\]
+\((\sqrt x)'=\ ?\) :: \[(\sqrt x)'=\frac{1}{2\sqrt x}\quad(x>0)\]
+\((\sin x)'\) và \((\cos x)'\) :: \[(\sin x)'=\cos x,\qquad(\cos x)'=-\sin x\]
+\((\tan x)'\) và \((\cot x)'\) :: \[(\tan x)'=\frac{1}{\cos^2x},\qquad(\cot x)'=-\frac{1}{\sin^2x}\]
+\((e^x)'\) và \((a^x)'\) :: \[(e^x)'=e^x,\qquad(a^x)'=a^x\ln a\]
+\((\ln x)'\) và \((\log_ax)'\) :: \[(\ln x)'=\frac1x,\qquad(\log_ax)'=\frac{1}{x\ln a}\]
+Đạo hàm của một tích \((uv)'\) :: \[(uv)'=u'v+uv'\]
+Đạo hàm của một thương \(\left(\dfrac uv\right)'\) :: \[\left(\frac uv\right)'=\frac{u'v-uv'}{v^2}\]
+Đạo hàm của hàm hợp \(\big(f(u(x))\big)'\) :: \[\big(f(u(x))\big)'=f'(u)\cdot u'(x)\]
+
+# nh | Nguyên hàm và tích phân | THPT
+\(\displaystyle\int x^n\,dx\) với \(n\ne-1\) :: \[\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\]
+\(\displaystyle\int\frac1x\,dx\) :: \[\int\frac1x\,dx=\ln|x|+C\]
+\(\displaystyle\int e^x\,dx\) và \(\displaystyle\int a^x\,dx\) :: \[\int e^x\,dx=e^x+C,\qquad\int a^x\,dx=\frac{a^x}{\ln a}+C\]
+\(\displaystyle\int\sin x\,dx\) và \(\displaystyle\int\cos x\,dx\) :: \[\int\sin x\,dx=-\cos x+C\] \[\int\cos x\,dx=\sin x+C\]
+\(\displaystyle\int\frac{dx}{\cos^2x}\) và \(\displaystyle\int\frac{dx}{\sin^2x}\) :: \[\int\frac{dx}{\cos^2x}=\tan x+C\] \[\int\frac{dx}{\sin^2x}=-\cot x+C\]
+Công thức Newton – Leibniz :: \[\int_a^bf(x)\,dx=F(b)-F(a)\]
+Diện tích hình phẳng giới hạn bởi \(y=f(x),\ y=g(x),\ x=a,\ x=b\) :: \[S=\int_a^b|f(x)-g(x)|\,dx\]
+Thể tích khối tròn xoay khi quay hình phẳng giới hạn bởi \(y=f(x)\), \(y=0\), \(x=a\), \(x=b\) quanh trục \(Ox\) :: \[V=\pi\int_a^bf^2(x)\,dx\]
+
+# xs | Tổ hợp và xác suất | THPT
+Số hoán vị của \(n\) phần tử :: \[P_n=n!\]
+Số chỉnh hợp chập \(k\) của \(n\) phần tử :: \[A_n^k=\frac{n!}{(n-k)!}\]
+Số tổ hợp chập \(k\) của \(n\) phần tử :: \[C_n^k=\frac{n!}{k!\,(n-k)!}\]
+Xác suất của biến cố \(A\) theo định nghĩa cổ điển :: \[P(A)=\frac{n(A)}{n(\Omega)}\]
+Xác suất của biến cố đối :: \[P(\overline A)=1-P(A)\]
+Công thức cộng xác suất :: \[P(A\cup B)=P(A)+P(B)-P(A\cap B)\]
+Công thức nhân xác suất cho hai biến cố độc lập :: \[P(AB)=P(A)\cdot P(B)\]
+Xác suất có điều kiện \(P(A\mid B)\) :: \[P(A\mid B)=\frac{P(AB)}{P(B)}\quad(P(B)>0)\]
+Công thức xác suất toàn phần :: \[P(A)=P(B)\,P(A\mid B)+P(\overline B)\,P(A\mid\overline B)\]
+Công thức Bayes :: \[P(B\mid A)=\frac{P(B)\,P(A\mid B)}{P(A)}\]
+
+# kg | Thể tích và tọa độ trong không gian | THPT
+Thể tích khối chóp (diện tích đáy \(B\), chiều cao \(h\)) :: \[V=\frac13Bh\]
+Thể tích khối lăng trụ (diện tích đáy \(B\), chiều cao \(h\)) :: \[V=Bh\]
+Độ dài vectơ \(\vec u=(x;y;z)\) :: \[|\vec u|=\sqrt{x^2+y^2+z^2}\]
+Tích vô hướng của \(\vec u=(x;y;z)\) và \(\vec v=(x';y';z')\) :: \[\vec u\cdot\vec v=xx'+yy'+zz'\]
+Góc giữa hai vectơ \(\vec u,\ \vec v\) khác \(\vec 0\) :: \[\cos(\vec u,\vec v)=\frac{\vec u\cdot\vec v}{|\vec u|\cdot|\vec v|}\]
+Phương trình mặt phẳng qua \(M(x_0;y_0;z_0)\), có vectơ pháp tuyến \(\vec n=(A;B;C)\) :: \[A(x-x_0)+B(y-y_0)+C(z-z_0)=0\]
+Khoảng cách từ \(M(x_0;y_0;z_0)\) đến mặt phẳng \(Ax+By+Cz+D=0\) :: \[d=\frac{|Ax_0+By_0+Cz_0+D|}{\sqrt{A^2+B^2+C^2}}\]
+Phương trình tham số của đường thẳng qua \(M(x_0;y_0;z_0)\), có vectơ chỉ phương \(\vec u=(a;b;c)\) :: \[\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\]
+Phương trình mặt cầu tâm \(I(a;b;c)\), bán kính \(R\) :: \[(x-a)^2+(y-b)^2+(z-c)^2=R^2\]
+</script>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const KEY = "tc-the-cong-thuc";
+
+  // Đọc dữ liệu thẻ
+  const decks = [];
+  $("cards").textContent.split("\n").forEach((line) => {
+    line = line.trim();
+    if (!line) return;
+    if (line.startsWith("#")) {
+      const [id, name, level] = line.slice(1).split("|").map((s) => s.trim());
+      decks.push({ id, name, level, cards: [] });
+    } else {
+      const [q, a] = line.split("::").map((s) => s.trim());
+      const d = decks[decks.length - 1];
+      d.cards.push({ id: d.id + "-" + d.cards.length, q, a });
+    }
+  });
+
+  // Tiến độ: mỗi thẻ một "hộp" 0–3; từ hộp 2 trở lên coi là đã thuộc
+  let box = {};
+  try { box = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const save = () => localStorage.setItem(KEY, JSON.stringify(box));
+  const known = (d) => d.cards.filter((c) => (box[c.id] || 0) >= 2).length;
+
+  const math = (el) => {
+    if (window.renderMathInElement) renderMathInElement(el, {
+      delimiters: [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }],
+      throwOnError: false,
+    });
+  };
+
+  function showDecks() {
+    $("study").hidden = true; $("sheetBox").hidden = true;
+    const list = $("deckList"); list.hidden = false; list.innerHTML = "";
+    ["THCS", "THPT"].forEach((lv) => {
+      const h = document.createElement("p"); h.className = "level"; h.textContent = lv === "THCS" ? "Cấp 2 · THCS" : "Cấp 3 · THPT";
+      const g = document.createElement("div"); g.className = "decks";
+      decks.filter((d) => d.level === lv).forEach((d) => {
+        const k = known(d), b = document.createElement("button");
+        b.className = "deck";
+        b.innerHTML = `<b></b><span>${d.cards.length} thẻ · đã thuộc ${k}</span><div class="bar"><i style="width:${(k / d.cards.length) * 100}%"></i></div>`;
+        b.querySelector("b").textContent = d.name;
+        b.addEventListener("click", () => start(d));
+        g.append(b);
+      });
+      list.append(h, g);
+    });
+  }
+
+  let deck, queue, card, flipped;
+  const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  function start(d) {
+    deck = d;
+    // Thẻ chưa thuộc lên trước, trong cùng hộp thì xáo trộn
+    queue = shuffle([...d.cards]).sort((x, y) => (box[x.id] || 0) - (box[y.id] || 0));
+    $("deckList").hidden = true; $("sheetBox").hidden = true; $("study").hidden = false;
+    $("deckName").textContent = d.name;
+    next();
+    $("study").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function next() {
+    const flash = $("flash");
+    flash.classList.remove("flip"); flipped = false;
+    $("again").disabled = $("good").disabled = true;
+    $("counter").textContent = `Đã thuộc ${known(deck)}/${deck.cards.length} · còn ${queue.length} thẻ lượt này`;
+    if (!queue.length) {
+      flash.hidden = true; document.querySelector(".answer-btns").hidden = true;
+      let done = $("doneBox");
+      if (!done) { done = document.createElement("div"); done.id = "doneBox"; done.className = "done-box"; flash.after(done); }
+      done.hidden = false;
+      done.innerHTML = `<h3>Xong lượt này!</h3><p>Bạn đã thuộc ${known(deck)}/${deck.cards.length} thẻ của bộ “${deck.name}”. Mai ôn lại một lượt để nhớ lâu hơn nhé.</p><div class="btns" style="justify-content:center"><button class="btn btn-primary" id="again2">Học lại bộ này</button></div>`;
+      $("again2").addEventListener("click", () => start(deck));
+      return;
+    }
+    flash.hidden = false; document.querySelector(".answer-btns").hidden = false;
+    if ($("doneBox")) $("doneBox").hidden = true;
+    card = queue[0];
+    $("q").textContent = card.q; $("a").textContent = card.a;
+    math($("q")); math($("a")); fit($("q")); fit($("a"));
+  }
+  // Thu nhỏ chữ đến khi công thức vừa khung thẻ (điện thoại màn hẹp)
+  function fit(el) {
+    el.style.fontSize = "";
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const wide = () => [...el.querySelectorAll(".katex-display, .katex")].some((k) => k.scrollWidth > el.clientWidth + 1) || el.scrollWidth > el.clientWidth + 1;
+    while (wide() && size > 11) { size -= 1; el.style.fontSize = size + "px"; }
+  }
+  function flip() {
+    if (!card || !queue.length) return;
+    flipped = !flipped; $("flash").classList.toggle("flip", flipped);
+    if (flipped) $("again").disabled = $("good").disabled = false;
+  }
+  function answer(ok) {
+    if (!flipped) return;
+    queue.shift();
+    if (ok) box[card.id] = Math.min(3, (box[card.id] || 0) + 1);
+    else { box[card.id] = 0; queue.splice(Math.min(3, queue.length), 0, card); } // chưa nhớ: gặp lại sau vài thẻ
+    save(); next();
+  }
+  function showSheet() {
+    $("study").hidden = true; $("sheetBox").hidden = false;
+    $("sheetName").textContent = deck.name;
+    const s = $("sheet"); s.innerHTML = "";
+    deck.cards.forEach((c) => { const d = document.createElement("div"); const b = document.createElement("b"); b.textContent = c.q; const a = document.createElement("div"); a.textContent = c.a; d.append(b, a); s.append(d); });
+    math(s);
+  }
+
+  $("flash").addEventListener("click", flip);
+  $("again").addEventListener("click", () => answer(false));
+  $("good").addEventListener("click", () => answer(true));
+  $("toDecks").addEventListener("click", () => { showDecks(); scrollTo({ top: 0, behavior: "smooth" }); });
+  $("toSheet").addEventListener("click", showSheet);
+  $("backStudy").addEventListener("click", () => { $("sheetBox").hidden = true; $("study").hidden = false; });
+  $("printSheet").addEventListener("click", () => print());
+  document.addEventListener("keydown", (e) => {
+    if ($("study").hidden || e.target.closest?.("input, textarea, select")) return;
+    const onButton = e.target.closest?.("button, a");
+    if ((e.key === " " || e.key === "Enter") && !onButton) { e.preventDefault(); flip(); }
+    if (e.key === "1") answer(false);
+    if (e.key === "2") answer(true);
+  });
+
+  showDecks();
+  // KaTeX tải xong thì vẽ lại công thức đang hiện
+  addEventListener("load", () => { if (!$("study").hidden) { math($("q")); math($("a")); fit($("q")); fit($("a")); } });
+  addEventListener("resize", () => { if (!$("study").hidden) { fit($("q")); fit($("a")); } });
+})();
+</script>
+</body>
+</html>
