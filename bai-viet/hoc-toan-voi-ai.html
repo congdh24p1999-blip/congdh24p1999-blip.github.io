@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Học Toán cùng AI mà không ỷ lại: 6 cách học chủ động cho học sinh — Thành Công</title>
+<meta name="description" content="6 cách dùng AI như một gia sư để học Toán chủ động: gợi ý thay vì đáp án, giải thích lại bài, kiểm tra bài làm, luyện bài tương tự, đố nhanh và lập kế hoạch ôn tập. Kèm mẫu prompt.">
+<meta property="og:title" content="Học Toán cùng AI mà không ỷ lại: 6 cách học chủ động cho học sinh">
+<meta property="og:description" content="6 cách dùng AI như một gia sư để học Toán chủ động: gợi ý thay vì đáp án, giải thích lại bài, kiểm tra bài làm, luyện bài tương tự, đố nhanh và lập kế hoạch ôn tập. Kèm mẫu prompt.">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai-viet.css">
+<script src="bai-viet.js" defer></script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="top"><div class="in">
+  <a class="logo" href="../index.html" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">thanhcong<span>.com</span></span></a>
+  <nav>
+    <a class="hide-sm" href="../index.html#posts">Bài viết</a>
+    <a class="hide-sm" href="../index.html#toolkit">Xưởng đề Toán</a>
+    <a class="cta" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</div></header>
+
+<main class="article">
+  <a class="back" href="../index.html#posts">← Tất cả bài viết</a>
+  <p class="tag">Học tập hiệu quả</p>
+  <h1>Học Toán cùng AI mà không ỷ lại: 6 cách học chủ động cho học sinh</h1>
+  <div class="meta"><img src="../anh-thanh-cong.jpg" alt="Thành Công"><span><b>Thành Công</b> · đọc khoảng 3 phút</span></div>
+  <p class="lead">AI có thể là một gia sư kiên nhẫn, trực 24/7. Nhưng nếu chỉ dùng để chép đáp án, em sẽ không giỏi lên được chút nào. Bài này dành cho các em học sinh: 6 cách dùng AI để thật sự hiểu bài.</p>
+  <div class="content">
+
+<h2>Nguyên tắc vàng</h2>
+<div class="compare">
+<div class="bad"><b>Đừng</b>Chụp đề, gửi cho AI, chép đáp án. Hôm sau gặp bài tương tự vẫn không làm được.</div>
+<div class="good"><b>Hãy</b>Tự làm trước. Bí thì hỏi AI <em>gợi ý</em>, không hỏi đáp án. Làm xong thì nhờ AI kiểm tra.</div>
+</div>
+
+<h2><span class="n">01</span>Gia sư gợi ý từng bước</h2>
+<p>Đây là cách quan trọng nhất. AI sẽ đặt câu hỏi để em tự tìm ra lời giải, giống như một thầy cô kiên nhẫn ngồi cạnh.</p>
+<div class="prompt"><div class="prompt-head"><span>Prompt gia sư gợi ý</span><button class="copy" type="button">Sao chép</button></div><pre>Em là học sinh lớp [lớp]. Em đang làm bài toán sau nhưng chưa biết hướng giải: [chép đề bài].
+Hãy đóng vai gia sư. KHÔNG đưa ra lời giải hay đáp án.
+Mỗi lần chỉ gợi ý một bước nhỏ hoặc đặt một câu hỏi để em tự suy nghĩ.
+Đợi em trả lời rồi mới gợi ý tiếp. Nếu em sai, hãy chỉ ra chỗ sai và để em tự sửa.</pre></div>
+
+<h2><span class="n">02</span>Giải thích lại khi chưa hiểu bài</h2>
+<div class="prompt"><div class="prompt-head"><span>Mẫu prompt</span><button class="copy" type="button">Sao chép</button></div><pre>Em là học sinh lớp [lớp]. Hôm nay em học bài "[tên bài]" nhưng chưa hiểu phần [phần chưa hiểu].
+Hãy giải thích lại thật đơn giản, như đang nói với một bạn chưa biết gì.
+Dùng một ví dụ đời thường, rồi một ví dụ bài tập dễ có lời giải chi tiết.
+Cuối cùng, cho em 1 câu hỏi ngắn để tự kiểm tra xem em đã hiểu chưa.</pre></div>
+
+<h2><span class="n">03</span>Nhờ kiểm tra bài làm, không sửa hộ</h2>
+<div class="prompt"><div class="prompt-head"><span>Mẫu prompt</span><button class="copy" type="button">Sao chép</button></div><pre>Đây là đề bài: [chép đề bài]
+Đây là bài làm của em: [chép bài làm]
+Hãy kiểm tra giúp em. Nếu có chỗ sai, chỉ nói cho em biết sai ở BƯỚC NÀO và gợi ý vì sao, nhưng đừng viết lại lời giải đúng. Em muốn tự sửa.</pre></div>
+
+<h2><span class="n">04</span>Luyện thêm bài tương tự</h2>
+<p>Làm được một bài chưa chắc đã hiểu. Làm được 3 bài tương tự mới là hiểu thật.</p>
+<div class="prompt"><div class="prompt-head"><span>Mẫu prompt</span><button class="copy" type="button">Sao chép</button></div><pre>Em vừa làm xong bài toán này: [chép đề bài].
+Hãy tạo cho em 3 bài tương tự, độ khó tăng dần.
+Chỉ ghi đề bài. Đáp số để ở cuối cùng, dưới dòng chữ "ĐÁP SỐ", để em tự làm xong rồi mới xem.</pre></div>
+
+<h2><span class="n">05</span>Đố nhanh trước giờ kiểm tra</h2>
+<div class="prompt"><div class="prompt-head"><span>Mẫu prompt</span><button class="copy" type="button">Sao chép</button></div><pre>Ngày mai em kiểm tra Toán [lớp], phần [chủ đề].
+Hãy đố em 10 câu hỏi ngắn, mỗi lần hỏi 1 câu. Đợi em trả lời rồi mới nói đúng hay sai và giải thích ngắn.
+Cuối cùng, tổng kết em đúng bao nhiêu câu và em cần ôn lại phần nào.</pre></div>
+
+<h2><span class="n">06</span>Lập kế hoạch ôn tập vừa sức</h2>
+<div class="prompt"><div class="prompt-head"><span>Mẫu prompt</span><button class="copy" type="button">Sao chép</button></div><pre>Em là học sinh lớp [lớp]. Còn [số] ngày nữa là đến bài kiểm tra [tên bài kiểm tra], gồm các phần: [liệt kê các phần].
+Phần em yếu nhất: [phần yếu]. Mỗi ngày em có khoảng [số] phút để học Toán.
+Hãy lập kế hoạch ôn tập theo từng ngày, có ngày ôn lại phần cũ, và 1 buổi làm đề thử trước ngày kiểm tra.</pre></div>
+
+<hr>
+<div class="note warn"><b>Lưu ý quan trọng</b><p>AI có thể giải sai, kể cả khi trả lời rất tự tin. Hãy đối chiếu với SGK hoặc hỏi thầy cô khi thấy không chắc. Và tất nhiên, không dùng AI trong giờ kiểm tra.</p></div>
+<p>Muốn luyện đề có sẵn lời giải từng câu, em vào <a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a> của Xưởng đề Toán: chọn lớp, chọn bài rồi làm ngay, không cần tài khoản. Xem thêm <a href="hoc-it-ma-chac.html">5 thói quen giúp học Toán ít mà chắc</a>.</p>
+
+  </div>
+
+  <div class="cta-box">
+    <h3>Xưởng đề Toán</h3>
+    <p>Tạo đề kiểm tra Toán lớp 6–12 kèm đáp án, ma trận và bản đặc tả. Học sinh tự luyện, ôn thi vào 10 và tốt nghiệp THPT.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+      <a class="btn btn-ghost" href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện →</a>
+    </div>
+  </div>
+
+  <div class="author">
+    <img src="../anh-thanh-cong.jpg" alt="Thành Công">
+    <div><b>Thành Công</b><p>Giáo viên dạy Toán, người làm Xưởng đề Toán. Chia sẻ về Toán học và AI trong giáo dục, luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.</p></div>
+  </div>
+
+  <a class="subscribe" href="../index.html#dang-ky">
+    <span class="sub-ic">✉</span>
+    <span><b>Bạn muốn đọc bài về chủ đề gì?</b>Đăng ký nhận bài mới và gợi ý chủ đề cho bài viết tiếp theo.</span>
+    <span class="sub-go">Đăng ký →</span>
+  </a>
+
+  <div class="related">
+    <h4>Đọc tiếp</h4>
+    <a href="hoc-it-ma-chac.html">Học ít mà chắc: 5 thói quen giúp việc học Toán đơn giản hơn</a>
+    <a href="nho-cong-thuc.html">Nhớ công thức Toán lâu mà không cần học vẹt</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 Thành Công · <a href="../index.html">thanhcong.com</a> · <a href="mailto:thanhconghpforever@gmail.com">thanhconghpforever@gmail.com</a></footer>
+</body>
+</html>
