@@ -71,12 +71,16 @@
         </div></div>
     </div>
     <details>
-      <summary>Thông tin in ở đầu giáo án (chỉ cần điền một lần)</summary>
+      <summary>Thông tin in ở đầu giáo án và tuỳ chọn khác</summary>
       <div class="fields" style="margin-top:12px">
         <div class="field"><label for="truong">Trường</label><input id="truong" data-k="truong" placeholder="Ví dụ: THCS Lê Lợi"></div>
         <div class="field"><label for="to">Tổ</label><input id="to" data-k="to" placeholder="Ví dụ: Khoa học tự nhiên"></div>
         <div class="field full"><label for="gv">Họ và tên giáo viên</label><input id="gv" data-k="gv"></div>
+        <div class="field"><label for="ngaySoan">Ngày soạn <small>(để trống thì không in)</small></label><input id="ngaySoan" data-k="ngaySoan" placeholder="Ví dụ: 05/12/2026"></div>
+        <div class="field"><label for="ngayDay">Ngày dạy <small>(để trống thì không in)</small></label><input id="ngayDay" data-k="ngayDay" placeholder="Ví dụ: 9A: 08/12; 9B: 09/12"></div>
+        <div class="field"><label for="tietPPCT">Tiết theo phân phối chương trình <small>(không bắt buộc)</small></label><input id="tietPPCT" data-k="tietPPCT" placeholder="Ví dụ: 45 hoặc 45, 46"></div>
       </div>
+      <label class="check"><input type="checkbox" id="nls" data-k="nls"> <span><b>Thêm mục Năng lực số</b> vào phần mục tiêu (khi trường, tổ chuyên môn yêu cầu tích hợp năng lực số)</span></label>
     </details>
     <p class="msg" id="msg1" style="color:var(--warn);font-weight:600;margin-top:12px"></p>
     <div class="nav-steps">
@@ -112,6 +116,7 @@
       <div class="symbar" id="symbar"><span>Kí hiệu:</span></div>
       <div class="fill-list">
         <div class="field"><label for="mucTieu">Yêu cầu cần đạt</label><span class="ex">Mỗi ý một dòng. Ví dụ: Giải được phương trình bậc hai bằng công thức nghiệm.</span><textarea id="mucTieu" data-k="mucTieu"></textarea></div>
+        <div class="field" id="nlsField" hidden><label for="nangLucSo">Năng lực số</label><span class="ex">Mỗi ý một dòng, gắn với việc học sinh làm trong bài. Ví dụ: Sử dụng máy tính cầm tay để kiểm tra nghiệm của phương trình.</span><textarea id="nangLucSo" data-k="nangLucSo" style="min-height:80px"></textarea></div>
         <div class="field"><label for="khoiDong">Câu hỏi hoặc tình huống mở đầu</label><span class="ex">Có thể ghi gợi ý trả lời ở dòng bắt đầu bằng <b>Giải:</b></span><textarea id="khoiDong" data-k="khoiDong"></textarea></div>
         <div class="field"><label for="kienThuc" id="lbKT">Kiến thức trọng tâm</label><span class="ex">Mỗi ý một dòng: định nghĩa, công thức, tính chất.</span><textarea id="kienThuc" data-k="kienThuc"></textarea></div>
         <div class="field"><label for="viDu" id="lbVD">Ví dụ (kèm lời giải)</label><span class="ex">Mỗi ví dụ cách nhau một dòng trống. Lời giải bắt đầu bằng <b>Giải:</b></span><textarea id="viDu" data-k="viDu" style="min-height:170px"></textarea></div>
@@ -119,6 +124,16 @@
         <div class="field"><label for="vanDung">Bài toán vận dụng thực tế</label><textarea id="vanDung" data-k="vanDung"></textarea></div>
         <div class="field"><label for="veNha">Hướng dẫn về nhà</label><span class="ex">Mỗi việc một dòng.</span><textarea id="veNha" data-k="veNha" style="min-height:90px"></textarea></div>
       </div>
+      <details>
+        <summary>Đặt tên các hoạt động (không bắt buộc)</summary>
+        <p class="ex" style="margin:10px 0 12px">Khung giáo án yêu cầu ghi rõ tên hoạt động thể hiện kết quả học sinh đạt được. Để trống thì giáo án chỉ ghi loại hoạt động.</p>
+        <div class="fill-list">
+          <div class="field"><label for="hd1"></label><input id="hd1" data-k="hd1" autocomplete="off"></div>
+          <div class="field"><label for="hd2"></label><input id="hd2" data-k="hd2" autocomplete="off"></div>
+          <div class="field"><label for="hd3"></label><input id="hd3" data-k="hd3" autocomplete="off"></div>
+          <div class="field"><label for="hd4"></label><input id="hd4" data-k="hd4" autocomplete="off"></div>
+        </div>
+      </details>
       <div class="nav-steps">
         <button class="btn btn-ghost" data-go="1">← Quay lại</button>
         <button class="btn btn-primary" data-go="3">Xem và tải về →</button>
@@ -157,8 +172,8 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const KEY = "tc-soan-bai";
-  const CONTENT = ["mucTieu", "khoiDong", "kienThuc", "viDu", "luyenTap", "vanDung", "veNha"];
-  const DEF = { lop: "", ten: "", bo: "Kết nối tri thức với cuộc sống", chuong: "", tiet: 1, dang: "moi", truong: "", to: "", gv: "" };
+  const CONTENT = ["mucTieu", "nangLucSo", "khoiDong", "kienThuc", "viDu", "luyenTap", "vanDung", "veNha", "hd1", "hd2", "hd3", "hd4"];
+  const DEF = { lop: "", ten: "", bo: "Kết nối tri thức với cuộc sống", chuong: "", tiet: 1, dang: "moi", truong: "", to: "", gv: "", ngaySoan: "", ngayDay: "", tietPPCT: "", nls: false };
   CONTENT.forEach((k) => (DEF[k] = ""));
   let S = Object.assign({}, DEF);
   try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
@@ -178,11 +193,13 @@
     pick("lop", [6, 7, 8, 9, 10, 11, 12], "lop");
     pick("tiet", [1, 2, 3], "tiet", (v) => v + " tiết");
     pick("dang", ["moi", "lt", "ot"], "dang");
-    document.querySelectorAll("[data-k]").forEach((el) => (el.value = S[el.dataset.k] ?? ""));
+    document.querySelectorAll("[data-k]").forEach((el) => { if (el.type === "checkbox") el.checked = !!S[el.dataset.k]; else el.value = S[el.dataset.k] ?? ""; });
     labels();
   };
-  document.querySelectorAll("[data-k]").forEach((el) => el.addEventListener("input", () => { S[el.dataset.k] = el.value; save(); }));
+  document.querySelectorAll("[data-k]").forEach((el) => el.addEventListener(el.type === "checkbox" ? "change" : "input", () => { S[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value; save(); labels(); }));
   function labels() {
+    $("nlsField").hidden = !S.nls;
+    TYPE().forEach((t, i) => { $("hd" + (i + 1)).placeholder = i === 1 && S.dang === "moi" && S.ten.trim() ? lowFirst(S.ten.trim()) + " (mặc định)" : ["Ví dụ: Phát hiện phương trình cần giải", "Ví dụ: Tìm ra công thức nghiệm", "Ví dụ: Giải phương trình bậc hai", "Ví dụ: Tính kích thước mảnh vườn"][i]; $("hd" + (i + 1)).previousElementSibling.textContent = `Hoạt động ${i + 1}: ${t} – …`; });
     $("lbKT").textContent = S.dang === "moi" ? "Kiến thức trọng tâm" : S.dang === "lt" ? "Kiến thức cần nhớ" : "Kiến thức của chương";
     $("lbVD").textContent = S.dang === "moi" ? "Ví dụ (kèm lời giải)" : "Bài tập mẫu (kèm lời giải)";
   }
@@ -244,6 +261,11 @@ Yêu cầu:
 
 === YÊU CẦU CẦN ĐẠT
 - (2–4 ý, mỗi ý một dòng, bắt đầu bằng: Nhận biết được, Giải được, Vận dụng được…)
+${S.nls ? "=== NĂNG LỰC SỐ\n- (1–2 ý, gắn với việc học sinh làm trong bài: dùng máy tính cầm tay, phần mềm vẽ đồ thị, bảng tính, tìm kiếm thông tin an toàn…)\n" : ""}=== TÊN HOẠT ĐỘNG
+Hoạt động 1: (tên ngắn thể hiện kết quả của phần mở đầu)
+Hoạt động 2: (tên ngắn thể hiện kiến thức học sinh tìm ra)
+Hoạt động 3: (tên ngắn cho phần luyện tập)
+Hoạt động 4: (tên ngắn cho bài toán vận dụng, giao về nhà)
 === KHỞI ĐỘNG
 (một câu hỏi hoặc tình huống thực tế ngắn để mở đầu)
 Giải: (gợi ý trả lời ngắn)
@@ -258,7 +280,7 @@ Giải: (lời giải)
 Bài 1. (đề bài)
 Giải: (lời giải ngắn gọn)
 === VẬN DỤNG
-Bài 1. (một bài toán thực tế)
+Bài 1. (một bài toán thực tế, học sinh làm ở nhà)
 Giải: (lời giải)
 === VỀ NHÀ
 - (2–3 việc, mỗi việc một dòng)`;
@@ -290,7 +312,7 @@ Giải: (lời giải)
     s = s.replace(/\\([a-zA-Z]+)/g, (m, w) => (w in SYM ? SYM[w] : w));
     return s.replace(/\s{2,}/g, " ");
   }
-  const HEADS = [[/YÊU CẦU|MỤC TIÊU/, "mucTieu"], [/KHỞI ĐỘNG|MỞ ĐẦU/, "khoiDong"], [/KIẾN THỨC/, "kienThuc"], [/VÍ DỤ|BÀI TẬP MẪU/, "viDu"], [/LUYỆN TẬP/, "luyenTap"], [/VẬN DỤNG/, "vanDung"], [/VỀ NHÀ|HƯỚNG DẪN VỀ|DẶN DÒ/, "veNha"]];
+  const HEADS = [[/TÊN HOẠT ĐỘNG|TÊN CÁC HOẠT ĐỘNG/, "hd"], [/NĂNG LỰC SỐ/, "nangLucSo"], [/YÊU CẦU|MỤC TIÊU/, "mucTieu"], [/KHỞI ĐỘNG|MỞ ĐẦU/, "khoiDong"], [/KIẾN THỨC/, "kienThuc"], [/VÍ DỤ|BÀI TẬP MẪU/, "viDu"], [/LUYỆN TẬP/, "luyenTap"], [/VẬN DỤNG/, "vanDung"], [/VỀ NHÀ|HƯỚNG DẪN VỀ|DẶN DÒ/, "veNha"]];
   function parseAI(text) {
     const out = {}; let cur = null;
     text.replace(/\r/g, "").replace(/```[a-z]*\n?/g, "").split("\n").forEach((raw) => {
@@ -311,6 +333,13 @@ Giải: (lời giải)
       out[k] = ls.join("\n").replace(/\n{3,}/g, "\n\n").trim();
       if (!out[k]) delete out[k];
     }
+    if (out.hd) { // "Hoạt động 2: Tìm ra công thức nghiệm" → ô tên hoạt động 2
+      out.hd.split("\n").forEach((l) => {
+        const m = l.replace(/^\s*[-*•]\s*/, "").match(/^(?:hoạt động|hđ)\s*([1-4])\s*[:.–-]\s*(.+)$/i);
+        if (m) out["hd" + m[1]] = m[2].replace(/^(mở đầu|khởi động|hình thành kiến thức( mới)?|nhắc lại kiến thức|hệ thống hoá kiến thức|luyện tập|vận dụng)\s*[:–-]\s*/i, "").replace(/[.\s]+$/, "").trim();
+      });
+      delete out.hd;
+    }
     return out;
   }
   $("aiImport").addEventListener("click", () => {
@@ -318,16 +347,25 @@ Giải: (lời giải)
     if (!keys.length) { m.className = "msg no"; m.textContent = "Chưa nhận ra nội dung. Thầy cô kiểm tra đã chép đủ câu trả lời của AI chưa (có các dòng bắt đầu bằng ===)."; return; }
     if (keys.some((k) => S[k].trim()) && !confirm("Các ô đã có chữ sẽ được thay bằng nội dung AI vừa soạn. Tiếp tục?")) return;
     keys.forEach((k) => (S[k] = got[k])); save(); paint();
-    m.className = "msg ok"; m.textContent = `Đã đưa ${keys.length}/7 phần vào các ô bên dưới. Thầy cô đọc lại rồi bấm "Xem và tải về".`;
+    m.className = "msg ok"; m.textContent = `Đã đưa ${keys.filter((k) => !/^hd\d/.test(k)).length} phần nội dung${keys.some((k) => /^hd\d/.test(k)) ? " và tên các hoạt động" : ""} vào các ô bên dưới. Thầy cô đọc lại rồi bấm "Xem và tải về".`;
     document.querySelector("#step2 .panel").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   /* ---------- Dựng giáo án (dùng chung cho xem trước và file Word) ---------- */
   const F = (t) => "⟦" + t + "⟧"; // chỗ cần điền, sẽ tô vàng
+  // Hoạt động Vận dụng chủ yếu giao về nhà (Phụ lục IV): trên lớp chỉ khoảng 2 phút để giao nhiệm vụ
   function minutes() {
-    const sh = { moi: [0.1, 0.45, 0.3, 0.15], lt: [0.1, 0.2, 0.55, 0.15], ot: [0.1, 0.35, 0.4, 0.15] }[S.dang];
-    const tot = 45 * S.tiet, m = sh.map((x) => Math.max(3, Math.round(tot * x)));
-    m[2] += tot - m.reduce((a, b) => a + b, 0); return m;
+    const sh = { moi: [0.1, 0.55, 0.35], lt: [0.1, 0.2, 0.7], ot: [0.1, 0.4, 0.5] }[S.dang];
+    const tot = 45 * S.tiet - 2, m = sh.map((x) => Math.max(3, Math.round(tot * x)));
+    m[2] += tot - m.reduce((a, b) => a + b, 0); return [...m, 2];
+  }
+  // Tên hoạt động: loại hoạt động + tên thể hiện kết quả (thầy cô hoặc AI đặt; HĐ2 bài mới mặc định theo tên bài)
+  const TYPE = () => ["Mở đầu", { moi: "Hình thành kiến thức", lt: "Nhắc lại kiến thức", ot: "Hệ thống hoá kiến thức" }[S.dang], "Luyện tập", "Vận dụng"];
+  const lowFirst = (s) => (s && !/^[A-ZĐ]{2}/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
+  function hdName(i) {
+    const own = (S["hd" + (i + 1)] || "").trim();
+    const def = i === 1 && S.dang === "moi" ? lowFirst(S.ten.trim()) : "";
+    return TYPE()[i] + ((own || def) ? " – " + (own || def) : "");
   }
   function probLines(list, name, empty) {
     if (!list.length) return [F(empty)];
@@ -345,21 +383,27 @@ Giải: (lời giải)
     const kt = lines(S.kienThuc), vd = blocks(S.viDu), lt = blocks(S.luyenTap), vdg = blocks(S.vanDung);
     const mt = lines(S.mucTieu), vn = lines(S.veNha), m = minutes(), d = S.dang;
     const vdName = d === "moi" ? "Ví dụ" : "Bài mẫu";
+    if (S.ngaySoan.trim()) add("p", "Ngày soạn: " + S.ngaySoan.trim());
+    if (S.ngayDay.trim()) add("p", "Ngày dạy: " + S.ngayDay.trim());
     add("p", "Trường: " + (S.truong.trim() || F("……………")));
     add("p", "Tổ: " + (S.to.trim() || F("……………")));
     add("p", "Họ và tên giáo viên: " + (S.gv.trim() || F("……………")));
     add("c", "TÊN BÀI DẠY: " + S.ten.trim().toUpperCase(), { b: 1, gap: 1 });
     add("c", `Môn học: Toán; lớp: ${S.lop}` + (S.bo !== "Khác" ? ` (sách ${S.bo})` : ""));
-    add("c", `Thời gian thực hiện: (${S.tiet} tiết)`);
+    add("c", `Thời gian thực hiện: (${S.tiet} tiết)` + (S.tietPPCT.trim() ? ` – Tiết ${S.tietPPCT.trim()} theo phân phối chương trình` : ""));
     add("h", "I. MỤC TIÊU");
-    add("h2", "1. Về kiến thức");
+    add("h2", "1. Kiến thức");
     (mt.length ? mt : [F("Ghi yêu cầu cần đạt của bài theo chương trình môn Toán 2018")]).forEach((l) => add("p", "- " + l, { i: 1 }));
-    add("h2", "2. Về năng lực");
+    add("h2", "2. Năng lực");
     add("p", [["- Năng lực chung:", { b: 1 }]], { i: 1 });
     ["Tự chủ và tự học: tự đọc sách giáo khoa, chủ động hoàn thành nhiệm vụ được giao.", "Giao tiếp và hợp tác: trao đổi, thảo luận nhóm, trình bày kết quả trước lớp.", "Giải quyết vấn đề và sáng tạo: vận dụng kiến thức vào giải bài tập và tình huống thực tế."].forEach((l) => add("p", "+ " + l, { i: 2 }));
     add("p", [["- Năng lực đặc thù (năng lực toán học):", { b: 1 }]], { i: 1 });
     ["Tư duy và lập luận toán học: phân tích, so sánh, tổng hợp khi khám phá kiến thức và giải bài tập.", "Giao tiếp toán học: sử dụng ngôn ngữ, kí hiệu toán học để trình bày lời giải.", "Giải quyết vấn đề toán học: vận dụng kiến thức của bài để giải các bài tập.", "Mô hình hoá toán học: chuyển bài toán thực tế về bài toán toán học và giải quyết."].forEach((l) => add("p", "+ " + l, { i: 2 }));
-    add("h2", "3. Về phẩm chất");
+    if (S.nls) {
+      add("p", [["- Năng lực số:", { b: 1 }]], { i: 1 });
+      (lines(S.nangLucSo).length ? lines(S.nangLucSo) : [F("Ghi biểu hiện năng lực số học sinh được phát triển trong bài, ví dụ: dùng máy tính cầm tay hoặc phần mềm để kiểm tra kết quả")]).forEach((l) => add("p", "+ " + l, { i: 2 }));
+    }
+    add("h2", "3. Phẩm chất");
     ["Chăm chỉ: tích cực, tự giác hoàn thành nhiệm vụ học tập.", "Trung thực: báo cáo đúng kết quả làm bài của bản thân và của nhóm.", "Trách nhiệm: có ý thức hợp tác, hoàn thành phần việc được giao trong nhóm."].forEach((l) => add("p", "- " + l, { i: 1 }));
     add("h", "II. THIẾT BỊ DẠY HỌC VÀ HỌC LIỆU");
     add("p", "1. Giáo viên: sách giáo khoa, kế hoạch bài dạy, máy chiếu hoặc ti vi, slide bài giảng, phiếu học tập" + (d === "ot" ? ", giấy A0 và bút dạ cho các nhóm." : "."), { i: 1 });
@@ -388,14 +432,14 @@ Giải: (lời giải)
         buoc: ["GV giao bài tập, yêu cầu HS làm cá nhân (bài khó cho làm theo cặp).", "HS làm bài; GV quan sát, hỗ trợ HS gặp khó khăn.", "GV gọi HS lên bảng trình bày; HS khác nhận xét.", "GV chữa bài, nhận xét và lưu ý các lỗi sai thường gặp."],
         right: probLines(lt, "Bài", "Bài tập và lời giải") },
       { ten: "Hoạt động 4: Vận dụng",
-        muc: "HS vận dụng kiến thức đã học để giải quyết bài toán thực tế.",
-        nd: vdg.length ? "HS giải bài toán thực tế (cột bên phải)." : "HS giải bài toán thực tế: " + F("bài toán vận dụng") + ".",
-        sp: "Lời giải bài toán vận dụng.",
-        buoc: ["GV nêu bài toán thực tế, yêu cầu HS tìm cách giải.", "HS thảo luận theo nhóm (hoặc hoàn thành ở nhà nếu hết giờ).", "Đại diện nhóm trình bày cách làm.", "GV nhận xét, đánh giá và chốt lại cách giải."],
+        muc: "HS vận dụng kiến thức đã học để giải quyết bài toán thực tế, phát triển năng lực mô hình hoá toán học.",
+        nd: vdg.length ? "HS giải bài toán thực tế (cột bên phải), thực hiện ở nhà." : "HS giải bài toán thực tế ở nhà: " + F("bài toán vận dụng") + ".",
+        sp: "Bài làm (báo cáo ngắn) của HS: lời giải bài toán vận dụng.",
+        buoc: ["Cuối tiết, GV nêu bài toán thực tế, giải thích yêu cầu và thời hạn nộp bài.", "HS làm ở nhà (cá nhân hoặc theo nhóm), trình bày lời giải vào vở hoặc báo cáo ngắn.", "HS nộp bài; GV chọn 1–2 bài để HS trình bày vào đầu tiết sau hoặc thời điểm phù hợp.", "GV nhận xét, đánh giá bài làm và chốt lại cách giải."],
         right: probLines(vdg, "Bài", "Bài toán vận dụng và lời giải") },
     ];
     HD.forEach((h, i) => {
-      add("h2", `${i + 1}. ${h.ten} (khoảng ${m[i]} phút)`);
+      add("h2", `${i + 1}. Hoạt động ${i + 1}: ${hdName(i)} (${i === 3 ? "khoảng 2 phút giao nhiệm vụ trên lớp, HS làm ở nhà" : `khoảng ${m[i]} phút`})`);
       add("p", [["a) Mục tiêu: ", { b: 1 }], h.muc], { i: 1 });
       add("p", [["b) Nội dung: ", { b: 1 }], h.nd], { i: 1 });
       add("p", [["c) Sản phẩm: ", { b: 1 }], h.sp], { i: 1 });
@@ -523,16 +567,17 @@ Giải: (lời giải)
     // Khởi động
     slide("Khởi động", kd && kd.de.length ? kd.de : [F("Câu hỏi hoặc tình huống mở đầu")], { notes: kd && kd.giai.length ? "Gợi ý: " + kd.giai.join("\n") : "Cho HS suy nghĩ 2 phút, gọi 1–2 em trả lời rồi dẫn vào bài." });
     // Kiến thức
-    section("HOẠT ĐỘNG 2", { moi: "Hình thành kiến thức", lt: "Nhắc lại kiến thức", ot: "Hệ thống kiến thức" }[d]);
+    const secTitle = (i) => { const n = hdName(i), k = n.indexOf(" – "); return k < 0 ? [`HOẠT ĐỘNG ${i + 1}`, n] : [`HOẠT ĐỘNG ${i + 1} · ${n.slice(0, k).toUpperCase()}`, n.slice(k + 3).replace(/^./, (c) => c.toUpperCase())]; };
+    section(...secTitle(1));
     const ktTitle = { moi: "Kiến thức trọng tâm", lt: "Kiến thức cần nhớ", ot: "Kiến thức của chương" }[d];
     chunk(kt.length ? kt : [F("Định nghĩa, công thức, tính chất")], 8).forEach((cc, k) => slide(k ? ktTitle + " (tiếp)" : ktTitle, cc, { box: 1, bullet: kt.length > 1 }));
     const vd = blocks(S.viDu);
     if (vd.length || d === "moi") problems(vd, d === "moi" ? "Ví dụ" : "Bài mẫu", "Ví dụ", "Hướng dẫn HS cùng làm, nhấn mạnh các bước trình bày.");
     // Luyện tập, vận dụng
-    section("HOẠT ĐỘNG 3", "Luyện tập");
+    section(...secTitle(2));
     problems(blocks(S.luyenTap), "Bài", "Bài tập luyện tập", "Cho HS làm cá nhân, gọi HS lên bảng trình bày.");
-    section("HOẠT ĐỘNG 4", "Vận dụng");
-    problems(blocks(S.vanDung), "Bài toán thực tế", "Bài toán vận dụng", "Cho HS thảo luận nhóm.");
+    section(...secTitle(3));
+    problems(blocks(S.vanDung), "Bài toán thực tế (làm ở nhà)", "Bài toán vận dụng", "Giao về nhà cuối tiết, nêu rõ thời hạn nộp. Trang lời giải dùng khi chữa bài ở tiết sau.");
     if (kt.length && d === "moi") slide("Ghi nhớ", kt.slice(0, 8), { box: 1, bullet: kt.length > 1 });
     slide("Hướng dẫn về nhà", vn.length ? vn : ["Ôn lại kiến thức trọng tâm của bài.", "Hoàn thành các bài tập còn lại trong sách giáo khoa.", "Chuẩn bị bài sau."], { bullet: true });
     const blob = new Blob([await p.write({ outputType: "blob" })], { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
@@ -547,7 +592,9 @@ Giải: (lời giải)
     viDu: "Ví dụ 1. Giải phương trình x² + 3x − 40 = 0.\nGiải: a = 1, b = 3, c = −40.\nΔ = 3² − 4·1·(−40) = 9 + 160 = 169 > 0, √Δ = 13.\nPhương trình có hai nghiệm: x₁ = (−3 + 13)/2 = 5; x₂ = (−3 − 13)/2 = −8.\n\nVí dụ 2. Giải phương trình 4x² − 4x + 1 = 0.\nGiải: Δ = (−4)² − 4·4·1 = 0.\nPhương trình có nghiệm kép x₁ = x₂ = 4/(2·4) = 1/2.",
     luyenTap: "Bài 1. Giải phương trình 2x² − 7x + 3 = 0.\nGiải: Δ = 49 − 24 = 25, √Δ = 5.\nx₁ = (7 + 5)/4 = 3; x₂ = (7 − 5)/4 = 1/2.\n\nBài 2. Giải phương trình x² + 2x + 5 = 0.\nGiải: Δ = 4 − 20 = −16 < 0. Phương trình vô nghiệm.\n\nBài 3. Giải phương trình 9x² + 6x + 1 = 0.\nGiải: Δ = 36 − 36 = 0. Phương trình có nghiệm kép x₁ = x₂ = −6/18 = −1/3.",
     vanDung: "Quay lại bài toán mảnh vườn ở đầu bài: chiều rộng và chiều dài của mảnh vườn là bao nhiêu mét?\nGiải: Phương trình x² + 3x − 40 = 0 có hai nghiệm 5 và −8.\nVì chiều rộng phải dương nên chiều rộng là 5 m, chiều dài là 5 + 3 = 8 m.",
-    veNha: "Học thuộc công thức nghiệm và cách xét dấu Δ.\nLàm các bài tập còn lại trong sách giáo khoa.\nĐọc trước bài: công thức nghiệm thu gọn." };
+    veNha: "Học thuộc công thức nghiệm và cách xét dấu Δ.\nLàm các bài tập còn lại trong sách giáo khoa.\nĐọc trước bài: công thức nghiệm thu gọn.",
+    nangLucSo: "Sử dụng máy tính cầm tay để kiểm tra nghiệm của phương trình bậc hai.",
+    hd1: "Phát hiện phương trình từ bài toán mảnh vườn", hd2: "", hd3: "Giải phương trình bậc hai bằng công thức nghiệm", hd4: "Tính kích thước mảnh vườn" };
   const hasWork = () => S.ten.trim() || CONTENT.some((k) => S[k].trim());
   $("sample").addEventListener("click", () => {
     if (hasWork() && !confirm("Bài mẫu sẽ thay nội dung thầy cô đang soạn. Tiếp tục?")) return;
@@ -555,7 +602,7 @@ Giải: (lời giải)
   });
   $("newBtn").addEventListener("click", () => {
     if (!confirm("Xoá nội dung bài đang soạn để soạn bài mới? (Thông tin trường, tổ, họ tên vẫn giữ.)")) return;
-    ["ten", "chuong", ...CONTENT].forEach((k) => (S[k] = "")); $("aiPaste").value = ""; $("aiMsg").textContent = ""; save(); paint(); go(1);
+    ["ten", "chuong", "ngaySoan", "ngayDay", "tietPPCT", ...CONTENT].forEach((k) => (S[k] = "")); $("aiPaste").value = ""; $("aiMsg").textContent = ""; save(); paint(); go(1);
   });
   $("printBtn").addEventListener("click", () => print());
 

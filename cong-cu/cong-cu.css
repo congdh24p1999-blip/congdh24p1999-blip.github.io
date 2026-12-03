@@ -189,3 +189,5 @@
   .soan .panel { padding: 18px; } .soan .fields { grid-template-columns: 1fr; } .paper { padding: 20px 16px; font-size: 14.5px; } .symbar { top: 64px; }
 }
 @media print { .soan > *:not(#step3), #step3 > *:not(.paper-wrap), .stepbar { display: none !important; } .paper { max-height: none; border: 0; padding: 0; } }
+.soan .check { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; font-size: 16px; line-height: 1.5; cursor: pointer; }
+.soan .check input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
