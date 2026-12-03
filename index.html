@@ -459,6 +459,26 @@
     .js .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
   }
+
+  /* ---------- Gọn trên điện thoại: danh sách dài chuyển thành vuốt ngang ---------- */
+  .swipe-hint { display: none; justify-content: center; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .swipe-hint span { color: var(--accent-text); animation: nudge 1.6s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(5px); } }
+  @media (max-width: 640px) {
+    section { padding: 64px 0; }
+    .hero { padding-top: 112px; }
+    .posts, .services { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 6px 20px 16px; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .posts::-webkit-scrollbar, .services::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
+    .posts > .card, .services > .service { flex: 0 0 84%; scroll-snap-align: start; }
+    .card:hover, .service:hover { transform: none; }
+    .js .services .reveal { opacity: 1; transform: none; }
+    .swipe-hint { display: flex; }
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 22px; padding: 0 20px; scrollbar-width: none; }
+    .filter { flex: none; }
+    .posts-more { margin-top: 22px; }
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 36px; }
+    .foot-grid > :first-child { grid-column: 1 / -1; }
+  }
 </style>
 </head>
 <body>
@@ -660,6 +680,7 @@
     </div>
     <div class="filters reveal d1" id="filters" role="tablist"></div>
     <div class="posts" id="postGrid"></div>
+    <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem thêm <span>→</span></p>
     <div class="posts-more" id="postsMore"><button class="btn btn-ghost" type="button"></button></div>
   </div>
 </section>
@@ -719,6 +740,7 @@
         <span class="text-link">Trao đổi với mình <span class="arrow">→</span></span>
       </a>
     </div>
+    <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem thêm <span>→</span></p>
   </div>
 </section>
 
