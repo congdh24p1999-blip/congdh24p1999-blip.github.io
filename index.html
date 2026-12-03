@@ -477,6 +477,35 @@
     .filter { flex: none; }
     .posts-more { margin-top: 22px; }
     .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 36px; }
+    /* Mở đầu */
+    .hero { padding-bottom: 56px; }
+    .hero-grid { gap: 36px; }
+    .hero-ctas { margin: 26px 0 28px; }
+    .audiences { gap: 14px; padding-top: 22px; }
+    .aud { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; row-gap: 1px; align-items: center; }
+    .aud-icon { grid-row: span 2; margin: 0; }
+    /* Xưởng đề Toán */
+    .spec div { padding: 14px 16px; }
+    .spec b { font-size: 18px; }
+    .tk-grid { gap: 22px; margin-top: 32px; }
+    .tk-feats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 2px 20px 6px; scroll-padding: 0 20px; scrollbar-width: none; }
+    .tk-feats::-webkit-scrollbar { display: none; }
+    .tk-feat { flex: 0 0 84%; scroll-snap-align: start; padding: 18px 18px; align-content: start; }
+    .tk-feat h3 { font-size: 18px; }
+    .tk-feat p { font-size: 14px; }
+    .doors { gap: 12px; margin-top: 28px; }
+    .door { padding: 18px 20px; gap: 16px; }
+    .door h3 { font-size: 22px; margin: 2px 0 0; }
+    .door-text p:last-child { display: none; }
+    .door-icon { width: 46px; height: 46px; }
+    /* Về mình */
+    .about-grid { gap: 32px; }
+    .portrait { aspect-ratio: 5/4; max-width: none; }
+    .portrait img { object-position: center 18%; }
+    .values { gap: 10px; margin-top: 24px; }
+    .value { display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; padding: 14px 16px; }
+    .value .v-num { grid-row: span 2; font-size: 24px; padding-top: 2px; }
+    .value b { margin: 0 0 2px; }
     .foot-grid > :first-child { grid-column: 1 / -1; }
   }
 </style>
@@ -598,6 +627,7 @@
           <p>Luyện theo bài học, theo đề kiểm tra, ôn thi vào lớp 10 hoặc ôn thi tốt nghiệp THPT. Thầy cô chỉ cần gửi link hoặc mã QR là cả lớp làm bài online.</p>
         </button>
       </div>
+      <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem 3 tính năng <span>→</span></p>
 
       <div class="reveal d2">
         <div class="app" aria-label="Minh hoạ Xưởng đề Toán">
