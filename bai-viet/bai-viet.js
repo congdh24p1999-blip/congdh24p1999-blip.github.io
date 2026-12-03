@@ -29,6 +29,21 @@
       });
     });
 
+    // Chia sẻ: dùng bảng chia sẻ của điện thoại (Zalo, Messenger…) nếu có, và nút sao chép link
+    const url = location.href.split("#")[0];
+    const native = document.querySelector(".sh.native");
+    if (native && navigator.share) {
+      native.hidden = false;
+      native.addEventListener("click", () => navigator.share({ title: document.title, url }).catch(() => {}));
+    }
+    const link = document.querySelector(".sh.link");
+    if (link) link.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(url); }
+      catch (e) { const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+      link.textContent = "Đã chép link ✓"; link.classList.add("done");
+      setTimeout(() => { link.textContent = "Sao chép link"; link.classList.remove("done"); }, 1800);
+    });
+
     const bar = document.querySelector(".progress");
     const onScroll = () => {
       const h = document.documentElement.scrollHeight - innerHeight;

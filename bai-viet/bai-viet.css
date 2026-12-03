@@ -124,3 +124,13 @@ h1 { font-size: clamp(32px, 5vw, 48px); margin: 12px 0 18px; }
 .subscribe span:nth-child(2) { font-size: 15px; color: var(--muted); line-height: 1.5; flex: 1; }
 .subscribe .sub-go { font-weight: 600; font-size: 15px; color: var(--accent-text); white-space: nowrap; }
 @media (max-width: 560px) { .subscribe { flex-wrap: wrap; } .subscribe .sub-go { width: 100%; padding-left: 60px; } }
+
+/* Nút chia sẻ bài viết */
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.share > span { font-size: 15px; color: var(--muted); margin-right: 4px; flex-basis: 100%; }
+.sh { font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; transition: border-color .2s, transform .2s; }
+.sh:hover { border-color: var(--accent); transform: translateY(-1px); }
+.sh.fb { background: #1877f2; border-color: #1877f2; color: #fff; }
+.sh.done { border-color: var(--ok); color: var(--ok); }
+[hidden] { display: none !important; }
+time { color: inherit; }

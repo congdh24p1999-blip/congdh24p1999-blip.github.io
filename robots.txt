@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://congdh24p1999-blip.github.io/sitemap.xml
