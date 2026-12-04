@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soạn giáo án và slide bài giảng Toán — Thành Công</title>
-<meta name="description" content="Soạn kế hoạch bài dạy môn Toán theo khung Công văn 5512 và slide PowerPoint bài giảng trong vài bước. Tự điền hoặc nhờ AI soạn giúp, tải về file Word và PowerPoint để sửa tiếp.">
+<meta name="description" content="Soạn kế hoạch bài dạy môn Toán theo khung Công văn 5512 và slide PowerPoint bài giảng trong vài bước. Tự điền hoặc nhờ AI soạn giúp, tải về giáo án Word, slide PowerPoint và phiếu học tập để sửa tiếp.">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/cong-cu/soan-bai.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Thành Công">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:url" content="https://congdh24p1999-blip.github.io/cong-cu/soan-bai.html">
 <meta property="og:title" content="Soạn giáo án và slide bài giảng Toán">
-<meta property="og:description" content="Ba bước: chọn bài, điền nội dung (hoặc nhờ AI), tải về Word và PowerPoint.">
+<meta property="og:description" content="Ba bước: chọn bài, điền nội dung (hoặc nhờ AI), tải về giáo án Word, slide PowerPoint, phiếu học tập.">
 <meta property="og:image" content="https://congdh24p1999-blip.github.io/og/soan-bai.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="../og/icon-32.png">
@@ -42,7 +42,7 @@
   <a class="crumb" href="./">← Tất cả công cụ</a>
   <p class="tag">Công cụ · Thầy cô · Bản thử</p>
   <h1>Soạn giáo án<br><em>và slide bài giảng</em></h1>
-  <p class="intro">Ba bước: chọn bài dạy, điền nội dung (tự gõ hoặc nhờ AI soạn giúp), rồi tải về file Word và PowerPoint để sửa tiếp trên máy. Bài đang soạn được tự lưu trên máy này.</p>
+  <p class="intro">Ba bước: chọn bài dạy, điền nội dung (tự gõ hoặc nhờ AI soạn giúp), rồi tải về giáo án Word, slide PowerPoint và phiếu học tập để sửa tiếp trên máy. Bài đang soạn được tự lưu trên máy này. <a href="../bai-viet/huong-dan-soan-giao-an.html" style="color:var(--accent-text);font-weight:600;white-space:nowrap">Xem hướng dẫn có ảnh →</a></p>
 
   <div class="stepbar" role="list">
     <button data-go="1" aria-current="step"><b>Bước 1</b>Chọn bài dạy</button>
@@ -149,6 +149,7 @@
       <div class="dl">
         <button class="w" id="dlWord"><i>W</i><span>Tải giáo án (Word)<small>Kế hoạch bài dạy theo khung Công văn 5512</small></span></button>
         <button class="p" id="dlPpt"><i>P</i><span>Tải slide bài giảng (PowerPoint)<small>Mỗi ví dụ, bài tập một trang, lời giải ở trang sau</small></span></button>
+        <button class="w" id="dlPht"><i>W</i><span>Tải phiếu học tập (Word)<small>Đề bài luyện tập, vận dụng, có chỗ trống để học sinh làm, không kèm lời giải</small></span></button>
       </div>
       <p class="msg" id="dlMsg" style="font-weight:600;margin-bottom:12px"></p>
       <div class="paper-wrap"><div class="paper" id="paper"></div></div>
@@ -511,6 +512,47 @@ Giải: (lời giải)
       sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1418, right: 1134 } } }, children: kids }],
     });
     save$(await D.Packer.toBlob(doc), `Giao-an-Toan${S.lop}-${slug(S.ten)}.docx`);
+  }));
+
+  /* ---------- Phiếu học tập (Word): chỉ có đề, chừa chỗ làm bài ---------- */
+  $("dlPht").addEventListener("click", () => busy($("dlPht"), async () => {
+    const D = await lib("https://cdn.jsdelivr.net/npm/docx@9.5.1/dist/index.iife.js", "docx");
+    const W = 9354, LINE = { line: 340, after: 40 };
+    const runs = (x) => parts(x).map(([t, st]) => new D.TextRun({ text: t, bold: !!st.b, italics: !!st.i, highlight: st.hl ? "yellow" : undefined }));
+    const P = (x, o = {}) => new D.Paragraph(Object.assign({ children: runs(x), spacing: LINE }, o));
+    // keepNext: giữ đề bài và các dòng chấm của một bài trên cùng một trang
+    const dots = (n) => Array.from({ length: n }, (_, k) => new D.Paragraph({ keepNext: k < n - 1, tabStops: [{ type: D.TabStopType.RIGHT, position: W, leader: D.LeaderType.DOT }], children: [new D.TextRun({ children: [new D.Tab()] })], spacing: { line: 400, after: 0 } }));
+    const field = (pairs) => new D.Paragraph({ spacing: { after: 80 },
+      tabStops: pairs.map(([, pos]) => ({ type: D.TabStopType.RIGHT, position: pos, leader: D.LeaderType.DOT })),
+      children: pairs.flatMap(([label], k) => [new D.TextRun({ text: (k ? "  " : "") + label }), new D.TextRun({ children: [new D.Tab()] })]) });
+    const kids = [];
+    if (S.truong.trim()) kids.push(P(S.truong.trim(), { spacing: { after: 40 } }));
+    kids.push(field([["Họ và tên: ", 6600], ["Lớp: ", W]]));
+    kids.push(P([["PHIẾU HỌC TẬP", { b: 1 }]], { alignment: D.AlignmentType.CENTER, spacing: { before: 200, after: 40 } }));
+    kids.push(P([[`Toán ${S.lop} – ${S.ten.trim() || "…"}`, { i: 1 }]], { alignment: D.AlignmentType.CENTER, spacing: { after: 200 } }));
+    const kt = lines(S.kienThuc);
+    let sec = 0;
+    const head = (t) => kids.push(P([[["I", "II", "III"][sec++] + ". " + t, { b: 1 }]], { keepNext: true, spacing: { before: 160, after: 80 } }));
+    if (S.dang !== "moi" && kt.length) { head("KIẾN THỨC CẦN NHỚ"); kt.forEach((l) => kids.push(P("- " + l, { indent: { left: 568, hanging: 284 } }))); }
+    const probs = (list, name, empty, n) => {
+      if (!list.length) { kids.push(P([[`${name} 1. `, { b: 1 }], F(empty)], { keepNext: true })); kids.push(...dots(n)); return; }
+      list.forEach((b, i) => {
+        const de = b.de.length ? b.de : [F("Đề bài")];
+        kids.push(P([[`${name} ${i + 1}. `, { b: 1 }], de[0]], { keepNext: true, spacing: { before: i ? 160 : 0, ...LINE } }));
+        de.slice(1).forEach((l) => kids.push(P(l, { keepNext: true })));
+        kids.push(...dots(n));
+      });
+    };
+    head("LUYỆN TẬP");
+    probs(blocks(S.luyenTap), "Bài", "Bài tập luyện tập", 6);
+    head("VẬN DỤNG (làm ở nhà)");
+    probs(blocks(S.vanDung), "Bài", "Bài toán vận dụng", 9);
+    const doc = new D.Document({
+      creator: "Công cụ Soạn bài – Thành Công", title: "Phiếu học tập – " + S.ten,
+      styles: { default: { document: { run: { font: "Times New Roman", size: 26 } } } },
+      sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1418, right: 1134 } } }, children: kids }],
+    });
+    save$(await D.Packer.toBlob(doc), `Phieu-hoc-tap-Toan${S.lop}-${slug(S.ten)}.docx`);
   }));
 
   /* ---------- File PowerPoint ---------- */

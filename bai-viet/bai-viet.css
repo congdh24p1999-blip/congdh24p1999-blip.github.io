@@ -132,5 +132,9 @@ h1 { font-size: clamp(32px, 5vw, 48px); margin: 12px 0 18px; }
 .sh:hover { border-color: var(--accent); transform: translateY(-1px); }
 .sh.fb { background: #1877f2; border-color: #1877f2; color: #fff; }
 .sh.done { border-color: var(--ok); color: var(--ok); }
+.shot { margin: 20px 0 30px; }
+.shot a { display: block; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.shot figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); text-align: center; line-height: 1.5; }
 [hidden] { display: none !important; }
 time { color: inherit; }

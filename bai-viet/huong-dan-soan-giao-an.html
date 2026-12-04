@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hướng dẫn soạn giáo án, slide và phiếu học tập môn Toán bằng công cụ Soạn bài — Thành Công</title>
+<meta name="description" content="Hướng dẫn từng bước, có ảnh chụp: chọn bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải về giáo án Word theo khung Phụ lục IV Công văn 5512, slide PowerPoint và phiếu học tập.">
+<meta property="og:title" content="Hướng dẫn soạn giáo án, slide và phiếu học tập môn Toán bằng công cụ Soạn bài">
+<meta property="og:description" content="Hướng dẫn từng bước, có ảnh chụp: chọn bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải về giáo án Word theo khung Phụ lục IV Công văn 5512, slide PowerPoint và phiếu học tập.">
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/bai-viet/huong-dan-soan-giao-an.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/bai-viet/huong-dan-soan-giao-an.html">
+<meta property="og:site_name" content="Thành Công · Toán học & AI trong giáo dục">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/og/huong-dan-soan-giao-an.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Thành Công">
+<link rel="icon" type="image/png" sizes="32x32" href="../og/icon-32.png">
+<link rel="apple-touch-icon" href="../og/icon-180.png">
+<script>document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai-viet.css">
+<script src="bai-viet.js" defer></script>
+</head>
+<body>
+<div class="progress"></div>
+<header class="top"><div class="in">
+  <a class="logo" href="../index.html" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
+  <nav>
+    <a class="hide-sm" href="../index.html#posts">Bài viết</a>
+    <a class="hide-sm" href="../index.html#toolkit">Xưởng đề Toán</a>
+    <a class="cta" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+    <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </nav>
+</div></header>
+
+<main class="article">
+  <a class="back" href="../index.html#posts">← Tất cả bài viết</a>
+  <p class="tag">AI cho thầy cô</p>
+  <h1>Hướng dẫn soạn giáo án, slide và phiếu học tập môn Toán bằng công cụ Soạn bài</h1>
+  <div class="meta"><img src="../anh-thanh-cong.jpg" alt="Thành Công"><span><b>Thành Công</b> · <time datetime="2026-12-04">4/12/2026</time> · đọc khoảng 6 phút</span></div>
+  <p class="lead">Công cụ Soạn bài giúp thầy cô có ngay bản nháp giáo án, slide bài giảng và phiếu học tập cho một bài Toán, rồi mở bằng Word, PowerPoint để sửa tiếp như file bình thường. Bài này đi qua từng bước, kèm ảnh chụp màn hình, để thầy cô chưa quen máy tính cũng làm theo được.</p>
+  <div class="content">
+
+<p>Công cụ chạy ngay trên trình duyệt, không cần cài đặt, không cần tạo tài khoản. Thầy cô nên dùng <strong>máy tính</strong> để tiện sửa file Word và PowerPoint sau khi tải về. Trong bài, mình dùng bài mẫu <em>Công thức nghiệm của phương trình bậc hai</em> (Toán 9) để minh hoạ.</p>
+<div class="note tip"><b>Muốn xem kết quả trước</b><p>Mở công cụ, bấm nút <strong>Điền thử một bài mẫu</strong>. Công cụ tự điền sẵn một bài hoàn chỉnh để thầy cô bấm sang bước 3 và tải thử cả ba file.</p></div>
+
+<h2><span class="n">01</span>Mở công cụ</h2>
+<p>Vào <a href="../cong-cu/soan-bai.html">Soạn giáo án và slide bài giảng</a>. Từ trang chủ, thầy cô bấm ô <strong>Soạn giáo án &amp; slide bài giảng</strong> ngay dưới hai nút Tạo đề và Học sinh tự luyện, hoặc vào mục <a href="../cong-cu/">Công cụ</a> trên thanh menu.</p>
+<p>Công cụ có 3 bước, hiện ở thanh trên cùng: <strong>Chọn bài dạy</strong>, <strong>Điền nội dung</strong>, <strong>Xem và tải về</strong>.</p>
+
+<h2><span class="n">02</span>Bước 1: Chọn bài dạy</h2>
+<figure class="shot"><a href="anh/soan-bai-1-chon-bai.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-1-chon-bai.jpg" alt="Bước 1 của công cụ Soạn bài: chọn lớp, tên bài, bộ sách, số tiết và dạng bài" loading="lazy"></a><figcaption>Bước 1: chỉ cần chọn lớp và gõ tên bài, các mục khác có thể để mặc định.</figcaption></figure>
+<ol class="steps">
+<li>Bấm chọn <strong>lớp</strong> (từ 6 đến 12) và gõ <strong>tên bài</strong>.</li>
+<li>Chọn <strong>bộ sách</strong>, ghi <strong>chương</strong> nếu muốn.</li>
+<li>Chọn <strong>số tiết</strong> của bài. Thời gian từng hoạt động trong giáo án sẽ được chia theo số tiết này.</li>
+<li>Chọn <strong>dạng bài</strong>: <em>Bài học mới</em>, <em>Tiết luyện tập</em> hoặc <em>Ôn tập chương</em>. Mỗi dạng có cách tổ chức hoạt động khác nhau.</li>
+</ol>
+<p>Bấm dòng <strong>Thông tin in ở đầu giáo án và tuỳ chọn khác</strong> để điền tên trường, tổ, họ tên giáo viên, ngày soạn, ngày dạy và tiết theo phân phối chương trình. Ở đây cũng có ô <strong>Thêm mục Năng lực số</strong> cho trường nào yêu cầu ghi mục này. Các thông tin này được ghi nhớ trên máy cho những lần soạn sau.</p>
+
+<h2><span class="n">03</span>Bước 2: Nhờ AI soạn giúp nội dung</h2>
+<figure class="shot"><a href="anh/soan-bai-2-nho-ai.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-2-nho-ai.jpg" alt="Ô nhờ AI soạn giúp ở bước 2, có nút Sao chép câu lệnh, Mở ChatGPT, Mở Gemini" loading="lazy"></a><figcaption>Ba thao tác: sao chép câu lệnh, dán vào ChatGPT hoặc Gemini, rồi dán câu trả lời trở lại.</figcaption></figure>
+<ol class="steps">
+<li>Bấm <strong>Sao chép câu lệnh</strong>. Câu lệnh đã có sẵn lớp, tên bài, dạng bài thầy cô chọn ở bước 1, thầy cô không phải tự viết.</li>
+<li>Bấm <strong>Mở ChatGPT</strong> hoặc <strong>Mở Gemini</strong>. Ở trang vừa mở, bấm vào ô chat, nhấn <strong>Ctrl + V</strong> để dán rồi nhấn <strong>Enter</strong> để gửi. Hai trang này có thể yêu cầu đăng nhập; Gemini dùng tài khoản Google.</li>
+<li>Khi AI trả lời xong, bấm nút <strong>sao chép</strong> ở cuối câu trả lời (hoặc bôi đen toàn bộ rồi nhấn <strong>Ctrl + C</strong>).</li>
+<li>Quay lại công cụ, bấm vào ô <strong>Dán câu trả lời của AI vào đây</strong>, nhấn <strong>Ctrl + V</strong>, rồi bấm <strong>Đưa vào giáo án</strong>. Nội dung được tự chia vào đúng các ô bên dưới.</li>
+</ol>
+<div class="note warn"><b>AI có thể sai</b><p>Nhất là đáp số và lời giải. Thầy cô đọc lại từng bài trước khi tải về. Không dán họ tên hay thông tin riêng của học sinh vào ChatGPT, Gemini.</p></div>
+
+<h2><span class="n">04</span>Kiểm tra và sửa nội dung</h2>
+<figure class="shot"><a href="anh/soan-bai-3-noi-dung.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-3-noi-dung.jpg" alt="Các ô nội dung của bài dạy và thanh kí hiệu toán học" loading="lazy"></a><figcaption>Các ô nội dung. Thanh kí hiệu ở trên giúp gõ nhanh ², √, Δ, ≤, ≠…</figcaption></figure>
+<p>Bên dưới là các ô: yêu cầu cần đạt, câu hỏi mở đầu, kiến thức trọng tâm, ví dụ, bài tập luyện tập, bài toán vận dụng và hướng dẫn về nhà. Thầy cô sửa trực tiếp trong ô như soạn văn bản bình thường. Không dùng AI cũng được: thầy cô tự gõ vào các ô này.</p>
+<ul>
+<li><strong>Mỗi bài cách nhau một dòng trống.</strong> Lời giải bắt đầu bằng chữ <strong>Giải:</strong> để công cụ tách đề và lời giải.</li>
+<li>Cần kí hiệu toán học, bấm vào ô đang gõ rồi bấm kí hiệu trên <strong>thanh kí hiệu</strong>.</li>
+<li>Ô nào để trống, giáo án sẽ chừa chỗ <mark style="background:#fff3a8;color:#111;padding:0 4px">tô vàng</mark> để thầy cô điền sau trong Word.</li>
+<li>Mục <strong>Đặt tên các hoạt động</strong> (không bắt buộc) giúp ghi rõ tên hoạt động thể hiện kết quả học sinh đạt được, theo yêu cầu của khung giáo án.</li>
+</ul>
+<p>Bài đang soạn được tự lưu trên máy. Lỡ đóng trình duyệt, lần sau mở lại vẫn còn.</p>
+
+<h2><span class="n">05</span>Bước 3: Xem lại và tải về</h2>
+<figure class="shot"><a href="anh/soan-bai-4-tai-ve.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-4-tai-ve.jpg" alt="Bước 3: ba nút tải giáo án Word, slide PowerPoint, phiếu học tập và bản xem trước giáo án" loading="lazy"></a><figcaption>Bước 3: xem trước giáo án, rồi bấm nút để tải file cần dùng.</figcaption></figure>
+<p>Bấm từng nút để tải file. File nằm trong thư mục <strong>Tải xuống (Downloads)</strong> của máy, mở bằng Word, PowerPoint hoặc WPS để sửa tiếp.</p>
+
+<h3>Giáo án (Word)</h3>
+<figure class="shot"><a href="anh/soan-bai-5-giao-an.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-5-giao-an.jpg" alt="Hai trang đầu của giáo án Word tạo từ bài mẫu" loading="lazy"></a><figcaption>Giáo án trình bày theo khung kế hoạch bài dạy ở Phụ lục IV, Công văn 5512.</figcaption></figure>
+<p>Giáo án gồm: I. Mục tiêu (kiến thức, năng lực, phẩm chất), II. Thiết bị dạy học và học liệu, III. Tiến trình dạy học với 4 hoạt động: Mở đầu, Hình thành kiến thức, Luyện tập, Vận dụng. Mỗi hoạt động có đủ a) Mục tiêu, b) Nội dung, c) Sản phẩm, d) Tổ chức thực hiện, phần tổ chức thực hiện kẻ bảng theo 4 bước: chuyển giao nhiệm vụ, thực hiện nhiệm vụ, báo cáo thảo luận, kết luận nhận định.</p>
+
+<h3>Slide bài giảng (PowerPoint)</h3>
+<figure class="shot"><a href="anh/soan-bai-6-slide.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-6-slide.jpg" alt="Bốn slide mẫu: trang bìa, khởi động, kiến thức trọng tâm, ví dụ" loading="lazy"></a><figcaption>Chữ to, mỗi ví dụ và bài tập một trang, lời giải ở trang ngay sau.</figcaption></figure>
+<p>Slide có trang bìa, trang khởi động, kiến thức trọng tâm, mỗi ví dụ và bài tập một trang, lời giải ở trang sau để thầy cô cho học sinh làm trước rồi mới chiếu đáp án. Gợi ý cách tổ chức được ghi ở phần ghi chú (Notes) dưới mỗi slide.</p>
+
+<h3>Phiếu học tập (Word)</h3>
+<figure class="shot"><a href="anh/soan-bai-7-phieu.jpg" target="_blank" rel="noopener"><img src="anh/soan-bai-7-phieu.jpg" alt="Phiếu học tập có đề bài luyện tập và dòng chấm để học sinh làm bài" loading="lazy"></a><figcaption>Phiếu chỉ có đề, chừa dòng chấm để học sinh làm, không kèm lời giải.</figcaption></figure>
+<p>Phiếu gồm các bài luyện tập và bài vận dụng làm ở nhà, mỗi bài có sẵn dòng chấm để học sinh trình bày. Với tiết luyện tập và ôn tập chương, phiếu có thêm phần kiến thức cần nhớ ở đầu. In ra phát cho học sinh là dùng được ngay.</p>
+
+<h2><span class="n">06</span>Câu hỏi thường gặp</h2>
+<p><strong>Công cụ có mất phí không?</strong><br>Công cụ đang ở bản thử và dùng miễn phí.</p>
+<p><strong>Nội dung bài soạn có bị gửi đi đâu không?</strong><br>Không. Bài soạn được lưu ngay trên máy của thầy cô, các file cũng được tạo ngay trên máy. Chỉ khi thầy cô tự dán câu lệnh vào ChatGPT hoặc Gemini thì nội dung đó mới đi tới dịch vụ ấy. Xem thêm ở <a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a>.</p>
+<p><strong>Dùng trên điện thoại được không?</strong><br>Được, nhưng sửa file Word, PowerPoint trên máy tính sẽ tiện hơn nhiều.</p>
+<p><strong>Soạn trên máy này, sang máy khác có còn không?</strong><br>Không, vì bài soạn chỉ lưu trên trình duyệt của máy đang dùng. Thầy cô tải file về rồi chép sang máy khác là được.</p>
+<p><strong>Muốn soạn bài khác thì làm sao?</strong><br>Ở bước 3, bấm <strong>Soạn bài mới</strong>. Nội dung bài cũ được xoá, thông tin trường, tổ, họ tên vẫn giữ lại.</p>
+<div class="note tip"><b>Đây là bản nháp để thầy cô chỉnh</b><p>Công cụ giúp tiết kiệm phần gõ và trình bày. Nội dung dạy, cách tổ chức lớp và các yêu cầu riêng của trường, tổ chuyên môn vẫn cần thầy cô xem lại và chỉnh cho phù hợp với học sinh của mình. Trường thầy cô dùng mẫu giáo án khác? Gửi mình một mẫu qua mục <a href='../index.html#dang-ky'>Góp ý</a>, mình sẽ thêm lựa chọn theo mẫu đó.</p></div>
+
+  </div>
+
+  <div class="cta-box">
+    <h3>Xưởng đề Toán</h3>
+    <p>Tạo đề kiểm tra Toán lớp 6–12 kèm đáp án, ma trận và bản đặc tả. Học sinh tự luyện, ôn thi vào 10 và tốt nghiệp THPT.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề →</a>
+      <a class="btn btn-ghost" href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện →</a>
+    </div>
+  </div>
+
+  <div class="share">
+    <span>Thấy hữu ích? Chia sẻ cho đồng nghiệp:</span>
+    <a class="sh fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fcongdh24p1999-blip.github.io%2Fbai-viet%2Fhuong-dan-soan-giao-an.html">Facebook</a>
+    <button class="sh native" type="button" hidden>Chia sẻ qua Zalo, Messenger…</button>
+    <button class="sh link" type="button">Sao chép link</button>
+  </div>
+
+  <div class="author">
+    <img src="../anh-thanh-cong.jpg" alt="Thành Công">
+    <div><b>Thành Công</b><p>Giáo viên dạy Toán, người làm Xưởng đề Toán. Chia sẻ về Toán học và AI trong giáo dục, luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.</p></div>
+  </div>
+
+  <a class="subscribe" href="../index.html#dang-ky">
+    <span class="sub-ic">✉</span>
+    <span><b>Bạn muốn đọc bài về chủ đề gì?</b>Đăng ký nhận bài mới và gợi ý chủ đề cho bài viết tiếp theo.</span>
+    <span class="sub-go">Đăng ký →</span>
+  </a>
+
+  <div class="related">
+    <h4>Đọc tiếp</h4>
+    <a href="10-mau-prompt-giao-vien-toan.html">10 mẫu prompt cho giáo viên Toán, sao chép và dùng ngay</a>
+    <a href="khoi-dong-tiet-toan.html">8 hoạt động khởi động tiết Toán soạn nhanh với AI</a>
+  </div>
+</main>
+
+<footer class="foot">© 2026 Thành Công · <a href="../index.html">Trang chủ</a> · <a href="../chinh-sach-bao-mat.html">Chính sách bảo mật</a> · <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage</a> · <a href="mailto:thanhconghpforever@gmail.com">thanhconghpforever@gmail.com</a></footer>
+</body>
+</html>

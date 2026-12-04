@@ -171,13 +171,15 @@
 .ai-box .msg { margin-top: 10px; font-size: 15px; font-weight: 600; }
 .ai-box .msg.ok { color: var(--ok); } .ai-box .msg.no { color: var(--warn); }
 .fill-list { display: grid; gap: 16px; }
-.dl { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
 .dl button { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); font-size: 17px; font-weight: 700; }
 .dl button small { display: block; font-weight: 400; font-size: 14px; color: var(--muted); margin-top: 2px; }
 .dl button i { flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-style: normal; font-size: 15px; font-weight: 700; color: #fff; }
 .dl .w i { background: #2b579a; } .dl .p i { background: #c43e1c; }
 .dl button:hover { border-color: var(--accent); }
 .dl button[disabled] { opacity: .6; cursor: wait; }
+@media (min-width: 901px) { .dl button { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 900px) { .dl { grid-template-columns: 1fr; } }
 .paper { background: #fff; color: #111; border-radius: 12px; padding: 34px 38px; font-family: "Times New Roman", Times, serif; font-size: 16px; line-height: 1.55; max-height: 640px; overflow: auto; border: 1px solid var(--border); }
 .paper h4 { font-size: 16px; margin: 12px 0 4px; } .paper .c { text-align: center; } .paper p { margin: 2px 0; }
 .paper .fill { background: #fff3a8; }

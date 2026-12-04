@@ -259,6 +259,9 @@
   .door.alt .door-icon { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
   .door.alt .tag { color: var(--accent-text); opacity: 1; }
   .door.alt .door-go { color: var(--accent-text); }
+  .door.wide { grid-column: 1 / -1; padding: 20px 30px; }
+  .door.wide h3 { font-size: 22px; margin: 2px 0 4px; }
+  .door .new { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; font-size: 11px; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); vertical-align: 2px; }
   .tools-strip { margin-top: 28px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); }
   .ts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
   .ts-head a { font-size: 14.5px; font-weight: 600; color: var(--accent-text); }
@@ -706,6 +709,11 @@
         <div class="door-text"><p class="tag">Dành cho học sinh</p><h3>Học sinh tự luyện</h3><p>Luyện theo bài, ôn thi vào 10 và tốt nghiệp THPT. Câu nào cũng có lời giải.</p></div>
         <span class="door-go">→</span>
       </a>
+      <a class="door alt wide reveal d3" href="cong-cu/soan-bai.html">
+        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h10"/></svg></span>
+        <div class="door-text"><p class="tag">Dành cho thầy cô <span class="new">BẢN THỬ</span></p><h3>Soạn giáo án &amp; slide bài giảng</h3><p>Điền tên bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải giáo án Word theo khung Phụ lục IV, slide PowerPoint và phiếu học tập.</p></div>
+        <span class="door-go">→</span>
+      </a>
     </div>
 
     <div class="tools-strip reveal">
@@ -934,13 +942,14 @@
    Ở mục "Tất cả": hiện 7 bài đầu + thẻ gợi ý; bấm "Xem tất cả" để hiện hết. Bài thứ 1 và thứ 8 là bài nổi bật (chiếm 2 cột). */
 const CATS = { all: "Tất cả", ai: "AI cho thầy cô", hoc: "Học tập hiệu quả", xuong: "Xưởng đề Toán", onthi: "Ôn thi vào 10 & THPT" };
 const POSTS = [
-  {"cat": "ai", "kind": "Mẫu prompt", "title": "10 mẫu prompt cho giáo viên Toán, sao chép và dùng ngay", "art": "10 mẫu<br><i>prompt</i>", "sym": "❯", "meta": "Dành cho thầy cô · 5 phút đọc", "g": "linear-gradient(135deg,#221d4a,#4b3a8a 60%,#c38be0)", "link": "bai-viet/10-mau-prompt-giao-vien-toan.html", "excerpt": "Soạn kế hoạch bài dạy, bài tập phân hoá, câu trắc nghiệm, câu đúng sai, bài toán thực tế, hướng dẫn chấm và nhận xét học sinh. Mỗi mẫu đều có nút sao chép."},
+  {"cat": "ai", "kind": "Hướng dẫn", "title": "Hướng dẫn soạn giáo án, slide và phiếu học tập môn Toán bằng công cụ Soạn bài", "art": "Soạn giáo án<br><i>&amp; slide</i>", "sym": "W·P", "meta": "Dành cho thầy cô · 6 phút đọc", "g": "linear-gradient(135deg,#132338,#1f5a8a 60%,#7cc4f0)", "link": "bai-viet/huong-dan-soan-giao-an.html", "excerpt": "Chọn bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải về giáo án Word theo khung Phụ lục IV, slide PowerPoint và phiếu học tập. Hướng dẫn từng bước, có ảnh chụp."},
   {"cat": "onthi", "kind": "Bài viết", "title": "Ôn thi tốt nghiệp THPT môn Toán: lộ trình 10 tuần theo cấu trúc đề mới", "art": "Ôn thi<br><i>tốt nghiệp</i>", "sym": "12", "meta": "Học sinh lớp 12 · 4 phút đọc", "g": "linear-gradient(135deg,#132b3a,#2a5a7a 60%,#f3b65b)", "link": "bai-viet/on-thi-tot-nghiep-thpt-mon-toan.html"},
   {"cat": "hoc", "kind": "Mẫu prompt", "title": "Học Toán cùng AI mà không ỷ lại: 6 cách học chủ động cho học sinh", "art": "Học cùng AI<br><i>không ỷ lại</i>", "sym": "?", "meta": "Dành cho học sinh · 3 phút đọc", "g": "linear-gradient(135deg,#1d3a4a,#2f6b6b 60%,#9fd0b0)", "link": "bai-viet/hoc-toan-voi-ai.html"},
   {"cat": "onthi", "kind": "Bài viết", "title": "Ôn thi vào lớp 10 môn Toán: lộ trình 10 tuần cho học sinh lớp 9", "art": "Ôn thi<br><i>vào lớp 10</i>", "sym": "10", "meta": "Học sinh lớp 9 · 4 phút đọc", "g": "linear-gradient(135deg,#3a1630,#7a2f5a 60%,#f07aa0)", "link": "bai-viet/on-thi-vao-10-mon-toan.html"},
   {"cat": "xuong", "kind": "Hướng dẫn", "title": "Hướng dẫn dùng Xưởng đề Toán: ra đề kiểm tra kèm đáp án trong 5 phút", "art": "Ra đề<br><i>trong 5 phút</i>", "sym": "∑", "meta": "Dành cho thầy cô · 3 phút đọc", "g": "linear-gradient(135deg,#2a2140,#5b3a6e 60%,#e08a3c)", "link": "bai-viet/huong-dan-xuong-de-toan.html"},
-  {"cat": "ai", "kind": "Hướng dẫn", "title": "Công thức viết prompt hiệu quả: 5 thành phần thầy cô nên nhớ", "art": "Công thức<br><i>5 thành phần</i>", "sym": "5", "meta": "Dành cho thầy cô · 4 phút đọc", "g": "linear-gradient(135deg,#132338,#1f5a8a 60%,#7cc4f0)", "link": "bai-viet/cong-thuc-viet-prompt.html"},
   {"cat": "hoc", "kind": "Bài viết", "title": "Nhớ công thức Toán lâu mà không cần học vẹt", "art": "Nhớ công thức<br><i>không học vẹt</i>", "sym": "π", "meta": "Dành cho học sinh · 3 phút đọc", "g": "linear-gradient(135deg,#2a2a1a,#6b5a24 60%,#e8c35a)", "link": "bai-viet/nho-cong-thuc.html"},
+  {"cat": "ai", "kind": "Hướng dẫn", "title": "Công thức viết prompt hiệu quả: 5 thành phần thầy cô nên nhớ", "art": "Công thức<br><i>5 thành phần</i>", "sym": "5", "meta": "Dành cho thầy cô · 4 phút đọc", "g": "linear-gradient(135deg,#132338,#1f5a8a 60%,#7cc4f0)", "link": "bai-viet/cong-thuc-viet-prompt.html"},
+  {"cat": "ai", "kind": "Mẫu prompt", "title": "10 mẫu prompt cho giáo viên Toán, sao chép và dùng ngay", "art": "10 mẫu<br><i>prompt</i>", "sym": "❯", "meta": "Dành cho thầy cô · 5 phút đọc", "g": "linear-gradient(135deg,#221d4a,#4b3a8a 60%,#c38be0)", "link": "bai-viet/10-mau-prompt-giao-vien-toan.html", "excerpt": "Soạn kế hoạch bài dạy, bài tập phân hoá, câu trắc nghiệm, câu đúng sai, bài toán thực tế, hướng dẫn chấm và nhận xét học sinh. Mỗi mẫu đều có nút sao chép."},
   {"cat": "onthi", "kind": "Hướng dẫn", "title": "Chinh phục câu đúng sai và trả lời ngắn trong đề Toán tốt nghiệp THPT", "art": "Đúng sai<br><i>&amp; trả lời ngắn</i>", "sym": "✓", "meta": "Học sinh lớp 12 · 3 phút đọc", "g": "linear-gradient(135deg,#1a2e24,#3d6b4f 60%,#c9e0a0)", "link": "bai-viet/cau-dung-sai-tra-loi-ngan.html", "excerpt": "Hai dạng câu chiếm 7 trên 10 điểm đề Toán tốt nghiệp THPT: cách tính điểm, cách xét từng ý, những bẫy hay gặp và cách làm tròn, ghi đáp số."},
   {"cat": "ai", "kind": "Mẫu prompt", "title": "Soạn đề cương ôn tập cuối kì với AI trong 15 phút", "art": "Đề cương<br><i>trong 15 phút</i>", "sym": "≡", "meta": "Dành cho thầy cô · 3 phút đọc", "g": "linear-gradient(135deg,#132338,#1f5a8a 60%,#7cc4f0)", "link": "bai-viet/de-cuong-on-tap-voi-ai.html"},
   {"cat": "hoc", "kind": "Bài viết", "title": "4 bước giải một bài Toán có lời văn mà không sợ “bí”", "art": "4 bước<br><i>giải bài toán</i>", "sym": "4", "meta": "Dành cho học sinh · 3 phút đọc", "g": "linear-gradient(135deg,#2a2140,#5b3a6e 60%,#e08a3c)", "link": "bai-viet/doc-de-bai-toan.html"},
