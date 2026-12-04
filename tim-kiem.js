@@ -74,7 +74,6 @@
     items = list;
     if (!list.length) { res.innerHTML = `<p class="tk-none">Chưa tìm thấy gì cho “${esc(input.value.trim())}”. Thử từ khoá ngắn hơn, hoặc <a href="/#dang-ky">gợi ý chủ đề cho mình</a>, bài viết tiếp theo có thể là câu trả lời.</p>`; return; }
     const groups = []; list.forEach((x) => { let g = groups.find((g) => g.k === x.k); if (!g) groups.push(g = { k: x.k, a: [] }); g.a.push(x); });
-    if (words.length) groups.sort((a, b) => ORDER[a.k] - ORDER[b.k]);
     let i = 0;
     res.innerHTML = groups.map((g) => `<p class="tk-h">${esc(g.k)}</p>` + g.a.map((x) => `<a class="tk-a" role="option" id="tk${i++}" href="${esc(x.u)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></a>`).join("")).join("");
     sel = Math.min(sel, i - 1); mark();
