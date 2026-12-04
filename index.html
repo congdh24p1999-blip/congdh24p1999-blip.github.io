@@ -474,6 +474,23 @@
   .su-done p b { color: var(--text); font-weight: 600; word-break: break-all; }
   .signup.is-done .su-form { display: none; }
   .signup.is-done .su-done { display: block; }
+  /* ===== Nhận xét thật (chỉ hiện thẻ khi đã có nhận xét được đồng ý đăng) ===== */
+  .nx-sec { padding: 30px 0 10px; }
+  .nx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
+  .nx-head .lead { max-width: 56ch; margin: 0; }
+  .nx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .nx-card { margin: 0; padding: 26px 26px 22px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-2); display: flex; flex-direction: column; gap: 16px; }
+  .nx-card blockquote { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.55; }
+  .nx-card blockquote::before { content: "“"; color: var(--accent-text); margin-right: 2px; }
+  .nx-card blockquote::after { content: "”"; color: var(--accent-text); }
+  .nx-card figcaption { font-size: 14px; color: var(--muted); margin-top: auto; }
+  .nx-card figcaption b { display: block; color: var(--text); font-weight: 600; font-size: 15px; }
+  .nx-empty { padding: 26px 28px; border-radius: 20px; border: 1px dashed var(--border); color: var(--muted); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  .nx-empty p { margin: 0; max-width: 62ch; }
+  .signup input[type=text].nx-in { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 18px; }
+  .signup input[type=text].nx-in:focus { outline: none; border-color: var(--accent); }
+  .nx-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  @media (max-width: 560px) { .nx-2 { grid-template-columns: 1fr; } }
   @media (max-width: 560px) {
     .su-in { padding: 30px 20px 24px; }
     .su-roles { grid-template-columns: repeat(2, 1fr); }
@@ -878,6 +895,26 @@
   </div>
 </section>
 
+<!-- ================= NHẬN XÉT =================
+     Chỉ đăng nhận xét THẬT, người viết đã đồng ý đăng (gửi qua nút "Gửi nhận xét", lưu trong Google Sheet, cột Nguồn = nhan-xet).
+     Thêm vào mảng NHAN_XET ở phần script cuối trang. Mảng rỗng thì khu này chỉ hiện lời mời gửi nhận xét. -->
+<section id="nhan-xet" class="nx-sec">
+  <div class="wrap">
+    <div class="nx-head reveal">
+      <div>
+        <p class="eyebrow">Nhận xét</p>
+        <h2>Thầy cô và các em<br><em>đã dùng thấy thế nào?</em></h2>
+      </div>
+      <p class="lead">Mình chỉ đăng nhận xét thật, khi người viết đã đồng ý. Khen hay chê đều quý, vì đó là cách để công cụ tốt lên.</p>
+    </div>
+    <div class="nx-grid" id="nxGrid" hidden></div>
+    <div class="nx-empty reveal" id="nxEmpty">
+      <p>Bạn đã dùng Xưởng đề Toán, 5 câu mỗi ngày hay công cụ Soạn bài? Kể cho mình nghe trải nghiệm của bạn, kể cả điều chưa hài lòng.</p>
+      <button class="btn btn-primary" type="button" data-nhan-xet>Gửi nhận xét <span class="arrow">→</span></button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= COMMUNITY ================= -->
 <section id="community" style="padding-top:20px">
   <div class="wrap">
@@ -954,12 +991,56 @@
       </div>
       <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
       <div><h5>Xưởng đề Toán</h5><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
-      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
+      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="#nhan-xet" data-nhan-xet>Gửi nhận xét</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> Thành Công</span><span>Làm cho thầy cô và học sinh, với ☕ và một chút π</span></div>
   </div>
 </footer>
 
+<!-- ================= POPUP GỬI NHẬN XÉT ================= -->
+<dialog class="signup" id="nxDlg" aria-labelledby="nxTitle">
+  <div class="su-in">
+    <button class="su-close" type="button" data-close aria-label="Đóng">×</button>
+    <form class="su-form" id="nxForm" novalidate>
+      <p class="eyebrow"><b>Nhận xét</b></p>
+      <h2 id="nxTitle">Bạn thấy công cụ<br><span class="su-hl">thế nào?</span></h2>
+      <p class="lead">Viết thật lòng, ngắn thôi cũng được. Điều chưa hài lòng giúp mình sửa, điều hữu ích giúp thầy cô khác biết đến công cụ.</p>
+
+      <label class="su-label" for="nxMsg">Nhận xét của bạn</label>
+      <textarea id="nxMsg" maxlength="600" required placeholder="Ví dụ: Tổ Toán trường mình dùng Xưởng đề để ra đề giữa kì, tiết kiệm được…"></textarea>
+
+      <span class="su-label">Bạn là</span>
+      <div class="su-roles" role="radiogroup" aria-label="Bạn là">
+        <label><input type="radio" name="nxrole" value="Thầy cô" checked><span>Thầy cô</span></label>
+        <label><input type="radio" name="nxrole" value="Học sinh"><span>Học sinh</span></label>
+        <label><input type="radio" name="nxrole" value="Phụ huynh"><span>Phụ huynh</span></label>
+        <label><input type="radio" name="nxrole" value="Khác"><span>Khác</span></label>
+      </div>
+
+      <div class="nx-2">
+        <div><label class="su-label" for="nxName">Tên hiển thị</label>
+        <input class="nx-in" id="nxName" type="text" maxlength="60" required placeholder="Ví dụ: Cô Lan, giáo viên Toán THCS"></div>
+        <div><label class="su-label" for="nxPlace">Tỉnh, thành <small>(không bắt buộc)</small></label>
+        <input class="nx-in" id="nxPlace" type="text" maxlength="60" placeholder="Ví dụ: Hải Phòng"></div>
+      </div>
+
+      <label class="su-label" for="nxEmail">Email <small>(không bắt buộc, không đăng lên trang)</small></label>
+      <input id="nxEmail" type="email" autocomplete="email" placeholder="Để mình hỏi lại hoặc cảm ơn bạn" style="margin-bottom:6px">
+      <input class="su-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <label class="su-sub"><input type="checkbox" id="nxOk"> Mình đồng ý để nhận xét này được đăng trên trang, kèm tên hiển thị và tỉnh, thành ở trên. Muốn gỡ, mình chỉ cần email cho Thành Công.</label>
+      <p class="fine" style="margin-top:8px">Học sinh nên chỉ ghi tên và lớp, ví dụ “Minh, lớp 9”. Không tích ô đồng ý thì nhận xét chỉ mình đọc, không đăng.</p>
+      <p class="su-err" id="nxErr" role="alert"></p>
+      <button class="btn btn-primary" type="submit" id="nxBtn" style="margin-top:6px">Gửi nhận xét <span class="arrow">→</span></button>
+    </form>
+    <div class="su-done" aria-live="polite">
+      <div class="su-ok">✓</div>
+      <h3>Cảm ơn bạn nhiều!</h3>
+      <p id="nxDoneText">Mình đã nhận được nhận xét của bạn.</p>
+      <button class="btn btn-ghost" type="button" data-close>Tiếp tục xem trang</button>
+    </div>
+  </div>
+</dialog>
 <!-- ================= POPUP ĐĂNG KÝ & GÓP Ý =================
      Mở bằng: bất kỳ phần tử nào có data-signup, hoặc đường dẫn index.html#dang-ky -->
 <dialog class="signup" id="signup" aria-labelledby="suTitle">
@@ -1237,6 +1318,53 @@ suForm.addEventListener("submit", async (e) => {
   } finally { btn.disabled = false; }
 });
 if (location.hash === "#dang-ky") openSignup("lien-ket");
+
+/* ================= NHẬN XÉT =================
+   NHAN_XET: chỉ thêm nhận xét THẬT mà người viết đã tích "đồng ý đăng" (xem Google Sheet, cột Nguồn = nhan-xet).
+   Mỗi mục: { text: "…", name: "Cô Lan, giáo viên Toán THCS", place: "Hải Phòng", role: "Thầy cô" } */
+const NHAN_XET = [];
+(() => {
+  const grid = $("#nxGrid"), empty = $("#nxEmpty");
+  if (NHAN_XET.length) {
+    NHAN_XET.forEach((n) => {
+      const f = document.createElement("figure"); f.className = "nx-card";
+      const q = document.createElement("blockquote"); q.textContent = n.text;
+      const c = document.createElement("figcaption"); const b = document.createElement("b"); b.textContent = n.name;
+      c.append(b, [n.role, n.place].filter(Boolean).join(" · "));
+      f.append(q, c); grid.append(f);
+    });
+    grid.hidden = false;
+    empty.querySelector("p").textContent = "Bạn cũng đã dùng? Kể cho mình nghe trải nghiệm của bạn, kể cả điều chưa hài lòng.";
+  }
+  const dlg = $("#nxDlg"), form = $("#nxForm"), err = $("#nxErr");
+  const open = () => { dlg.classList.remove("is-done"); err.textContent = ""; dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""); document.body.style.overflow = "hidden"; setTimeout(() => $("#nxMsg").focus(), 60); };
+  const close = () => (dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+  dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (location.hash === "#gui-nhan-xet") history.replaceState(null, "", location.pathname + location.search); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) close(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-nhan-xet]")) { e.preventDefault(); open(); } });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.website.value) return;
+    const msg = $("#nxMsg").value.trim(), name = $("#nxName").value.trim(), place = $("#nxPlace").value.trim(), email = $("#nxEmail").value.trim();
+    if (msg.length < 10) { err.textContent = "Bạn viết thêm một chút giúp mình nhé."; $("#nxMsg").focus(); return; }
+    if (!name) { err.textContent = "Bạn ghi tên hiển thị giúp mình nhé."; $("#nxName").focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Bạn kiểm tra lại địa chỉ email giúp mình nhé."; $("#nxEmail").focus(); return; }
+    const ok = $("#nxOk").checked;
+    const data = { email, role: form.querySelector("input[name=nxrole]:checked").value,
+      topics: `NHẬN XÉT · Tên hiển thị: ${name} · Tỉnh/thành: ${place || "(không ghi)"} · Đồng ý đăng: ${ok ? "Có" : "Không"}`,
+      message: msg, subscribe: "Không", source: "nhan-xet", tools: "", price: "" };
+    const btn = $("#nxBtn"); btn.disabled = true; err.textContent = "";
+    try {
+      await fetch(SIGNUP_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+      $("#nxDoneText").textContent = ok ? "Mình sẽ đọc kỹ và đăng nhận xét của bạn lên trang trong vài ngày tới." : "Mình sẽ đọc kỹ từng dòng. Nhận xét này chỉ mình đọc, không đăng lên trang.";
+      if (window.trackEv) try { trackEv("nhan-xet"); } catch (_) {}
+      dlg.classList.add("is-done"); form.reset();
+    } catch (_) {
+      err.textContent = "Chưa gửi được, bạn thử lại sau ít phút hoặc email trực tiếp cho mình nhé.";
+    } finally { btn.disabled = false; }
+  });
+  if (location.hash === "#gui-nhan-xet") open();
+})();
 
 /* ================= REVEAL ================= */
 const io = new IntersectionObserver((entries) => entries.forEach(en => {
