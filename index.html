@@ -30,6 +30,7 @@
 <link rel="apple-touch-icon" href="og/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#0a0e1a">
+<script src="/tim-kiem.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Thành Công · Toán học & AI trong giáo dục","url":"https://congdh24p1999-blip.github.io/","inLanguage":"vi","publisher":{"@id":"https://congdh24p1999-blip.github.io/#about"}},{"@type":"Person","@id":"https://congdh24p1999-blip.github.io/#about","name":"Thành Công","jobTitle":"Giáo viên Toán","url":"https://congdh24p1999-blip.github.io/","image":"https://congdh24p1999-blip.github.io/anh-thanh-cong.jpg","description":"Giáo viên dạy Toán, người làm Xưởng đề Toán. Chia sẻ về Toán học và AI trong giáo dục.","knowsAbout":["Toán học","AI trong giáo dục"],"sameAs":["https://www.facebook.com/thanhcongtoanai"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -278,6 +279,32 @@
   .ts-free span { color: var(--ok); font-weight: 600; }
   .ts-free b { font-weight: 600; color: var(--text); margin-left: auto; }
   @media (max-width: 700px) { .ts-free b { margin-left: 0; width: 100%; } }
+  .news-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 5px 14px 5px 5px; border-radius: 99px; border: 1px solid var(--border); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--text); text-decoration: none; font-size: 14px; max-width: 100%; transition: border-color .2s, transform .2s; }
+  .news-pill b { background: var(--accent); color: var(--on-accent); font-size: 11.5px; letter-spacing: .04em; padding: 3px 9px; border-radius: 99px; flex: none; }
+  .news-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .news-pill i { font-style: normal; color: var(--accent-text); transition: transform .2s; }
+  .news-pill:hover { border-color: var(--accent); }
+  .news-pill:hover i { transform: translateX(3px); }
+  .daily-sec { padding: 70px 0 10px; }
+  .daily { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 48px 52px; border-radius: 28px; border: 1px solid var(--border); background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--bg-2); }
+  .daily h2 { margin-bottom: 12px; }
+  .daily-date { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--accent-text); }
+  .daily-q { font-weight: 600; margin-bottom: 10px; }
+  .daily-grades { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 16px; }
+  .daily-grades button { height: 46px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-weight: 700; font-size: 16px; color: var(--text); transition: border-color .2s, background .2s; }
+  .daily-grades button:hover { border-color: var(--accent); }
+  .daily-grades button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .daily-go { width: 100%; justify-content: center; }
+  .daily-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 18px; }
+  .daily-week span { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; color: var(--muted); }
+  .daily-week i { width: 28px; height: 28px; border-radius: 50%; border: 1.5px dashed var(--border); display: grid; place-items: center; font-style: normal; font-size: 13px; font-weight: 700; }
+  .daily-week .ok i { background: var(--ok); border: 0; color: #06210f; }
+  .daily-week .part i { border: 1.5px solid var(--ok); color: var(--ok); }
+  .daily-week .today { color: var(--text); font-weight: 700; }
+  .daily-stat { margin-top: 14px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+  .daily-stat b { color: var(--text); }
+  @media (max-width: 900px) { .daily { grid-template-columns: 1fr; gap: 26px; padding: 32px 24px; } .daily-sec { padding-top: 50px; } }
+  @media (max-width: 400px) { .daily-grades { gap: 5px; } .daily-grades button { height: 42px; font-size: 15px; } }
   .sec-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
   .sec-link:hover { text-decoration: underline; text-underline-offset: 3px; }
   .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; }
@@ -585,6 +612,7 @@
   </div>
   <div class="wrap hero-grid">
     <div>
+      <a class="news-pill reveal" href="#moi-ngay"><b>Mới</b><span>5 câu Toán mỗi ngày cho lớp 6–12</span><i aria-hidden="true">→</i></a>
       <p class="eyebrow reveal">Toán học · AI trong giáo dục</p>
       <h1 class="reveal d1"><span class="line">Dạy và học Toán,</span><span class="line"><em>nhẹ nhàng hơn.</em></span></h1>
       <p class="motto reveal d2">“Luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.”</p>
@@ -748,6 +776,31 @@
   </div>
 </section>
 
+<!-- ================= 5 CÂU TOÁN MỖI NGÀY =================
+     Bộ câu do Xưởng đề sinh theo ngày (?moingay=<lớp>, giờ Việt Nam). Kết quả lưu trong
+     localStorage "xdt-moingay" (cùng nguồn với /phieu-toan/), chỉ trên máy học sinh. -->
+<section id="moi-ngay" class="daily-sec">
+  <div class="wrap">
+    <div class="daily reveal">
+      <div class="daily-l">
+        <p class="eyebrow">Mỗi ngày một chút</p>
+        <h2>5 câu Toán <em>hôm nay</em></h2>
+        <p class="lead">Mỗi ngày một bộ 5 câu mới cho từng lớp, ôn lại các bài thường đã học đến thời điểm này. Làm câu nào biết đúng sai câu đó, có lời giải. Không cần tài khoản.</p>
+        <p class="daily-date" id="dailyDate"></p>
+      </div>
+      <div class="daily-r">
+        <p class="daily-q" id="dailyQ">Em học lớp mấy?</p>
+        <div class="daily-grades" role="group" aria-labelledby="dailyQ">
+          <button type="button" data-g="6">6</button><button type="button" data-g="7">7</button><button type="button" data-g="8">8</button><button type="button" data-g="9">9</button><button type="button" data-g="10">10</button><button type="button" data-g="11">11</button><button type="button" data-g="12">12</button>
+        </div>
+        <a class="btn btn-primary daily-go" id="dailyGo" href="/phieu-toan/?moingay=9">Làm 5 câu lớp 9 <span class="arrow">→</span></a>
+        <div class="daily-week" id="dailyWeek" aria-label="7 ngày gần đây"></div>
+        <p class="daily-stat" id="dailyStat">Làm xong mỗi ngày để giữ chuỗi ngày liên tiếp. Kết quả chỉ lưu trên máy của em.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= POSTS ================= -->
 <section id="posts">
   <div class="wrap">
@@ -901,7 +954,7 @@
       </div>
       <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
       <div><h5>Xưởng đề Toán</h5><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
-      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
+      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> Thành Công</span><span>Làm cho thầy cô và học sinh, với ☕ và một chút π</span></div>
   </div>
@@ -1214,6 +1267,37 @@ function draw() {
   if (!reduce) requestAnimationFrame(draw);
 }
 addEventListener("resize", resize); resize(); draw();
+</script>
+<script>
+/* 5 câu Toán mỗi ngày: chọn lớp (nhớ trên máy), hiện 7 ngày gần đây và chuỗi ngày liên tiếp từ localStorage "xdt-moingay" */
+(function () {
+  const box = document.getElementById("moi-ngay"); if (!box) return;
+  const XD = "/phieu-toan/";
+  const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
+  const vn = (ms) => { const d = new Date(ms + 7 * 3600e3); return { iso: d.toISOString().slice(0, 10), w: d.getUTCDay(), d: d.getUTCDate(), m: d.getUTCMonth() + 1, y: d.getUTCFullYear() }; };
+  const now = Date.now(), today = vn(now), DAYS = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"], WD = ["Chủ nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+  document.getElementById("dailyDate").textContent = `${WD[today.w]}, ${today.d}/${today.m}/${today.y}`;
+  let g = +localStorage.getItem("tc-lop") || +(read("xdt-tuluyen", {}).g) || 9; if (!(g >= 6 && g <= 12)) g = 9;
+  const btns = [...box.querySelectorAll(".daily-grades button")], go = document.getElementById("dailyGo");
+  function setG(v) {
+    g = v; btns.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.g === g)));
+    go.href = XD + "?moingay=" + g; go.firstChild.textContent = `Làm 5 câu lớp ${g} `;
+  }
+  btns.forEach((b) => b.addEventListener("click", () => { setG(+b.dataset.g); try { localStorage.setItem("tc-lop", g); } catch (e) {} }));
+  setG(g);
+  const M = read("xdt-moingay", {});
+  let week = "";
+  for (let i = 6; i >= 0; i--) {
+    const t = vn(now - i * 864e5), e = M[t.iso], cls = (e && e.done ? "ok" : e ? "part" : "") + (i === 0 ? " today" : "");
+    week += `<span class="${cls.trim()}"><i>${e && e.done ? "✓" : e ? "…" : ""}</i>${i === 0 ? "Hôm nay" : DAYS[t.w]}</span>`;
+  }
+  document.getElementById("dailyWeek").innerHTML = week;
+  let streak = 0; for (let i = M[today.iso] && M[today.iso].done ? 0 : 1; ; i++) { const e = M[vn(now - i * 864e5).iso]; if (e && e.done) streak++; else break; }
+  const e = M[today.iso], st = document.getElementById("dailyStat");
+  if (e && e.done) st.innerHTML = `<b>Hôm nay em đã xong</b>${e.nd != null ? `: làm ${e.nd}/${e.nt || 5} câu, đúng ${Math.round(e.got || 0)} câu` : ""}. ` + (streak > 1 ? `Chuỗi <b>${streak} ngày liên tiếp</b> 🔥 Mai quay lại nhé!` : "Mai quay lại để bắt đầu chuỗi ngày liên tiếp nhé!");
+  else if (e) st.innerHTML = `<b>Em đang làm dở bài hôm nay.</b> Bấm Kết thúc ở cuối bài để tính vào chuỗi ngày.`;
+  else if (streak) st.innerHTML = `Em đang có chuỗi <b>${streak} ngày liên tiếp</b> 🔥 Làm bài hôm nay để giữ chuỗi nhé!`;
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "73c1260cb1f3451ab92a1563c3a23758"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
