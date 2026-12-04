@@ -1,0 +1,22 @@
+{
+  "name": "Thành Công · Toán học & AI trong giáo dục",
+  "short_name": "Thành Công",
+  "description": "Xưởng đề Toán, công cụ học Toán miễn phí và bài viết về AI trong giáo dục.",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    { "src": "og/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "og/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "og/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Tạo đề", "short_name": "Tạo đề", "url": "phieu-toan/", "icons": [{ "src": "og/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Học sinh tự luyện", "short_name": "Tự luyện", "url": "phieu-toan/?tuluyen=1", "icons": [{ "src": "og/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Công cụ", "short_name": "Công cụ", "url": "cong-cu/", "icons": [{ "src": "og/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Bài viết", "short_name": "Bài viết", "url": "bai-viet/", "icons": [{ "src": "og/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

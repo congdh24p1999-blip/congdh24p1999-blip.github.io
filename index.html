@@ -28,6 +28,9 @@
 <meta name="author" content="Thành Công">
 <link rel="icon" type="image/png" sizes="32x32" href="og/icon-32.png">
 <link rel="apple-touch-icon" href="og/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0a0e1a">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Thành Công · Toán học & AI trong giáo dục","url":"https://congdh24p1999-blip.github.io/","inLanguage":"vi","publisher":{"@id":"https://congdh24p1999-blip.github.io/#about"}},{"@type":"Person","@id":"https://congdh24p1999-blip.github.io/#about","name":"Thành Công","jobTitle":"Giáo viên Toán","url":"https://congdh24p1999-blip.github.io/","image":"https://congdh24p1999-blip.github.io/anh-thanh-cong.jpg","description":"Giáo viên dạy Toán, người làm Xưởng đề Toán. Chia sẻ về Toán học và AI trong giáo dục.","knowsAbout":["Toán học","AI trong giáo dục"],"sameAs":["https://www.facebook.com/thanhcongtoanai"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -271,6 +274,23 @@
   .ts-sym { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 16px; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .ts-list b { display: block; font-size: 15.5px; }
   .ts-list small { font-size: 13px; color: var(--muted); }
+  .ts-free { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
+  .ts-free span { color: var(--ok); font-weight: 600; }
+  .ts-free b { font-weight: 600; color: var(--text); margin-left: auto; }
+  @media (max-width: 700px) { .ts-free b { margin-left: 0; width: 100%; } }
+  .sec-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
+  .sec-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; }
+  .faq details { border-bottom: 1px solid var(--border); }
+  .faq details:first-child { border-top: 1px solid var(--border); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; font-weight: 600; font-size: 17px; position: relative; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-size: 26px; font-weight: 400; color: var(--accent-text); transition: transform .2s; }
+  .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq summary:hover { color: var(--accent-text); }
+  .faq details p { padding: 0 44px 22px 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
+  .faq details a { color: var(--accent-text); }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 18px; } }
   @media (max-width: 980px) { .ts-list { grid-template-columns: 1fr; gap: 8px; } }
   @media (max-width: 640px) { .tools-strip { margin-top: 16px; padding: 16px; border-radius: 18px; } .ts-list a { padding: 10px 12px; } .ts-sym { width: 40px; height: 40px; font-size: 14px; } }
   @media (max-width: 980px) { .spec { grid-template-columns: 1fr 1fr; } .doors { grid-template-columns: 1fr; } }
@@ -723,6 +743,7 @@
         <a href="cong-cu/dem-nguoc.html"><span class="ts-sym">T−</span><span><b>Đếm ngược &amp; lộ trình</b><small>Từ nay đến ngày thi ôn gì</small></span></a>
         <a href="cong-cu/the-cong-thuc.html"><span class="ts-sym">√x</span><span><b>Thẻ ghi nhớ công thức</b><small>Lật thẻ, tự kiểm tra</small></span></a>
       </div>
+      <p class="ts-free"><span>✓ Miễn phí</span><span>✓ Không quảng cáo</span><span>✓ Không cần tài khoản</span><b>Công cụ nào đang miễn phí sẽ luôn miễn phí.</b></p>
     </div>
   </div>
 </section>
@@ -735,6 +756,7 @@
         <p class="eyebrow">AI &amp; Giáo dục</p>
         <h2>AI và Toán học,<br><em>dùng được ngay trên lớp</em></h2>
         <p class="lead">Mẫu prompt dùng được ngay, cách học Toán nhẹ nhàng mà chắc, hướng dẫn Xưởng đề Toán và lộ trình ôn thi vào 10, tốt nghiệp THPT. Bài nào có prompt đều sao chép được bằng một cú bấm.</p>
+        <a class="sec-link" href="bai-viet/">Tìm trong tất cả bài viết →</a>
       </div>
     </div>
     <div class="filters reveal d1" id="filters" role="tablist"></div>
@@ -826,10 +848,30 @@
         <p class="fine">Cho mình biết bạn cần gì, bài viết tiếp theo sẽ viết về điều đó.</p>
       </div>
       <div class="bubbles" aria-hidden="true">
-        <div class="bubble"><small>Thầy cô hỏi</small>Có cách nào ra 4 đề khác nhau cho một lớp không ạ?</div>
-        <div class="bubble me"><small>Thành Công</small>Có ạ! Cô tạo nhiều mã đề, mỗi đề có đáp án riêng 😊</div>
-        <div class="bubble"><small>Học sinh lớp 12 hỏi</small>Có phần ôn thi tốt nghiệp THPT không ạ?</div>
+        <div class="bubble"><small>Ví dụ câu hỏi</small>Có cách nào ra 4 đề khác nhau cho một lớp không ạ?</div>
+        <div class="bubble me"><small>Trả lời</small>Có ạ! Thầy cô tạo nhiều mã đề, mỗi đề có đáp án riêng 😊</div>
+        <div class="bubble"><small>Ví dụ câu hỏi</small>Có phần ôn thi tốt nghiệp THPT không ạ?</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HỎI ĐÁP ================= -->
+<section id="hoi-dap" style="padding-top:40px">
+  <div class="wrap faq-grid">
+    <div class="reveal">
+      <p class="eyebrow">Hỏi đáp</p>
+      <h2>Câu hỏi<br><em>thường gặp</em></h2>
+      <p class="lead">Chưa thấy câu trả lời bạn cần? Gửi email cho mình, mình sẽ trả lời và bổ sung vào đây.</p>
+    </div>
+    <div class="faq reveal d1">
+      <details><summary>Các công cụ trên trang có mất phí không?</summary><p>Không. Xưởng đề Toán, các công cụ trong mục <a href="cong-cu/">Công cụ</a> và toàn bộ bài viết đều miễn phí, không quảng cáo. Công cụ nào đang miễn phí sẽ luôn miễn phí.</p></details>
+      <details><summary>Có cần tạo tài khoản không?</summary><p>Không cần. Thầy cô mở Xưởng đề Toán là tạo đề được ngay. Học sinh mở link hoặc quét mã QR thầy cô gửi là làm bài.</p></details>
+      <details><summary>Đề có kèm đáp án, ma trận và tải file Word được không?</summary><p>Có. Mỗi đề có đáp án, hướng dẫn chấm, ma trận và bản đặc tả. Thầy cô in thẳng khổ A4 hoặc tải file Word về để chỉnh sửa.</p></details>
+      <details><summary>Một lớp có ra được nhiều mã đề khác nhau không?</summary><p>Được. Thầy cô tạo nhiều mã đề, Xưởng đề tự đảo câu và phương án, mỗi mã đề có đáp án riêng.</p></details>
+      <details><summary>Đề và giáo án tạo ra có dùng ngay được không?</summary><p>Đó là bản để thầy cô tham khảo và chỉnh sửa. Mình cố gắng kiểm tra kỹ, nhưng thầy cô nên đọc lại trước khi dùng, nhất là phần nội dung do AI gợi ý. Thấy câu sai, thầy cô bấm “Báo lỗi đề này” trong Xưởng đề Toán hoặc gửi email cho mình.</p></details>
+      <details><summary>Dữ liệu tôi nhập vào công cụ được lưu ở đâu?</summary><p>Ngay trên trình duyệt của bạn, không gửi đi đâu. Chi tiết trong <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> và <a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p></details>
+      <details><summary>Trường tôi muốn một công cụ riêng thì làm thế nào?</summary><p>Thầy cô <a href="#contact">gửi email cho mình</a>, kể nhu cầu của tổ hoặc của trường. Mình sẽ trao đổi để tìm cách làm phù hợp.</p></details>
     </div>
   </div>
 </section>
@@ -857,9 +899,9 @@
           <a href="mailto:thanhconghpforever@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.8l-8 5.5-8-5.5V17h16z"/></svg></a>
         </div>
       </div>
-      <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
+      <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
       <div><h5>Xưởng đề Toán</h5><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
-      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
+      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> Thành Công</span><span>Làm cho thầy cô và học sinh, với ☕ và một chút π</span></div>
   </div>
