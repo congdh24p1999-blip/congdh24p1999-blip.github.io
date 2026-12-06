@@ -474,6 +474,15 @@
   .su-done p b { color: var(--text); font-weight: 600; word-break: break-all; }
   .signup.is-done .su-form { display: none; }
   .signup.is-done .su-done { display: block; }
+  /* ===== Hộp thư liên hệ ===== */
+  .lh-alt { margin-top: 16px; font-size: 14px; color: var(--muted); }
+  .lh-alt b { color: var(--text); font-weight: 600; word-break: break-all; }
+  .lh-copy { font: inherit; font-size: 13px; color: var(--accent-text); background: none; border: 1px solid var(--border); border-radius: 99px; padding: 3px 11px; margin-left: 6px; cursor: pointer; }
+  .lh-copy:hover { border-color: var(--accent); }
+  .signup input[type=text].lh-in, .signup input[type=email].lh-in { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 18px; }
+  .signup .lh-in:focus { outline: none; border-color: var(--accent); }
+  .lh-or { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .lh-or a { color: var(--accent-text); }
   /* ===== Nhận xét thật (chỉ hiện thẻ khi đã có nhận xét được đồng ý đăng) ===== */
   .nx-sec { padding: 30px 0 10px; }
   .nx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
@@ -928,7 +937,7 @@
         <!-- SOCIAL: link Facebook. Khi có nhóm Zalo, thêm nút: <a href="LINK_ZALO" target="_blank" rel="noopener" class="btn btn-ghost">Nhóm Zalo</a> -->
         <div class="groups">
           <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener" class="btn btn-primary">Theo dõi fanpage <span class="arrow">→</span></a>
-          <a href="mailto:thanhconghpforever@gmail.com" class="btn btn-ghost">Gửi email cho mình</a>
+          <a href="#contact" class="btn btn-ghost" data-lien-he>Gửi tin nhắn cho mình</a>
         </div>
         <!-- Form này mở popup đăng ký (xem phần SIGNUP ở cuối file) -->
         <form class="form" id="newsForm">
@@ -962,7 +971,7 @@
       <details><summary>Một lớp có ra được nhiều mã đề khác nhau không?</summary><p>Được. Thầy cô tạo nhiều mã đề, Xưởng đề tự đảo câu và phương án, mỗi mã đề có đáp án riêng.</p></details>
       <details><summary>Đề và giáo án tạo ra có dùng ngay được không?</summary><p>Đó là bản để thầy cô tham khảo và chỉnh sửa. Mình cố gắng kiểm tra kỹ, nhưng thầy cô nên đọc lại trước khi dùng, nhất là phần nội dung do AI gợi ý. Thấy câu sai, thầy cô bấm “Báo lỗi đề này” trong Xưởng đề Toán hoặc gửi email cho mình.</p></details>
       <details><summary>Dữ liệu tôi nhập vào công cụ được lưu ở đâu?</summary><p>Ngay trên trình duyệt của bạn, không gửi đi đâu. Chi tiết trong <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> và <a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p></details>
-      <details><summary>Trường tôi muốn một công cụ riêng thì làm thế nào?</summary><p>Thầy cô <a href="#contact">gửi email cho mình</a>, kể nhu cầu của tổ hoặc của trường. Mình sẽ trao đổi để tìm cách làm phù hợp.</p></details>
+      <details><summary>Trường tôi muốn một công cụ riêng thì làm thế nào?</summary><p>Thầy cô <a href="#contact" data-lien-he>gửi tin nhắn cho mình</a>, kể nhu cầu của tổ hoặc của trường. Mình sẽ trao đổi để tìm cách làm phù hợp.</p></details>
     </div>
   </div>
 </section>
@@ -975,7 +984,8 @@
       <p class="eyebrow">Liên hệ</p>
       <h2>Thầy cô cần <em>hỗ trợ</em> gì?</h2>
       <p class="lead">Muốn góp ý cho Xưởng đề Toán, cần một công cụ riêng cho trường, hay có câu hỏi về AI trong dạy học? Thầy cô cứ gửi mình vài dòng, mình luôn lắng nghe.</p>
-      <a href="mailto:thanhconghpforever@gmail.com" class="btn btn-primary mail-btn">thanhconghpforever@gmail.com <span class="arrow">→</span></a>
+      <button type="button" class="btn btn-primary mail-btn" data-lien-he>Gửi tin nhắn cho mình <span class="arrow">→</span></button>
+      <p class="lh-alt">Hoặc email trực tiếp: <b>thanhconghpforever@gmail.com</b> <button type="button" class="lh-copy" data-copy="thanhconghpforever@gmail.com">Sao chép</button></p>
     </div>
     <div class="foot-grid">
       <div>
@@ -987,17 +997,57 @@
           <a href="#" aria-label="YouTube" hidden><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12z"/></svg></a>
           <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener" aria-label="Fanpage Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5V6.6c0-.9.6-1.1 1-1.1h2.6V1.5L14 1.5c-4 0-4.9 3-4.9 4.9v2.1H6.7v4.1h2.4V22.5H14V12.6h3.3l.4-4.1z"/></svg></a>
           <a href="#" aria-label="TikTok" hidden><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.5v13.4a2.9 2.9 0 1 1-2-2.8V9a6.4 6.4 0 1 0 5.5 6.4V8.6a8 8 0 0 0 4.6 1.5V6.6a4.6 4.6 0 0 1-4.6-4.6z"/></svg></a>
-          <a href="mailto:thanhconghpforever@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.8l-8 5.5-8-5.5V17h16z"/></svg></a>
+          <a href="#contact" data-lien-he aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.8l-8 5.5-8-5.5V17h16z"/></svg></a>
         </div>
       </div>
       <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
       <div><h5>Xưởng đề Toán</h5><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
-      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="#nhan-xet" data-nhan-xet>Gửi nhận xét</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="mailto:thanhconghpforever@gmail.com">Liên hệ</a></li></ul></div>
+      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="#nhan-xet" data-nhan-xet>Gửi nhận xét</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="#contact" data-lien-he>Liên hệ</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> Thành Công</span><span>Làm cho thầy cô và học sinh, với ☕ và một chút π</span></div>
   </div>
 </footer>
 
+<!-- ================= POPUP LIÊN HỆ =================
+     Gửi qua Google Apps Script sẵn có (Nguồn = lien-he): lưu vào Google Sheet và gửi email báo về NOTIFY_EMAIL. -->
+<dialog class="signup" id="lhDlg" aria-labelledby="lhTitle">
+  <div class="su-in">
+    <button class="su-close" type="button" data-close aria-label="Đóng">×</button>
+    <form class="su-form" id="lhForm" novalidate>
+      <p class="eyebrow"><b>Liên hệ</b></p>
+      <h2 id="lhTitle">Gửi tin nhắn<br><span class="su-hl">cho mình</span></h2>
+      <p class="lead">Tin nhắn đến thẳng hộp thư của mình. Mình sẽ trả lời qua email bạn ghi bên dưới.</p>
+
+      <span class="su-label">Bạn cần</span>
+      <div class="su-roles" role="radiogroup" aria-label="Bạn cần">
+        <label><input type="radio" name="lhtopic" value="Góp ý Xưởng đề Toán" checked><span>Góp ý Xưởng đề</span></label>
+        <label><input type="radio" name="lhtopic" value="Công cụ riêng cho trường"><span>Cho trường</span></label>
+        <label><input type="radio" name="lhtopic" value="Hỏi về AI trong dạy học"><span>Hỏi về AI</span></label>
+        <label><input type="radio" name="lhtopic" value="Khác"><span>Việc khác</span></label>
+      </div>
+
+      <label class="su-label" for="lhMsg">Nội dung</label>
+      <textarea id="lhMsg" maxlength="1000" required placeholder="Thầy cô cứ viết vài dòng, mình đọc hết."></textarea>
+
+      <div class="nx-2">
+        <div><label class="su-label" for="lhName">Tên của bạn <small>(không bắt buộc)</small></label>
+        <input class="lh-in" id="lhName" type="text" maxlength="60" autocomplete="name" placeholder="Ví dụ: Cô Lan"></div>
+        <div><label class="su-label" for="lhEmail">Email để mình trả lời</label>
+        <input class="lh-in" id="lhEmail" type="email" required autocomplete="email" placeholder="email@vidu.com"></div>
+      </div>
+      <input class="su-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="su-err" id="lhErr" role="alert"></p>
+      <button class="btn btn-primary" type="submit" id="lhBtn">Gửi tin nhắn <span class="arrow">→</span></button>
+      <p class="lh-or">Thích dùng Gmail hơn? <a id="lhGmail" href="#" target="_blank" rel="noopener">Mở thư mới trong Gmail</a>. Email của bạn chỉ dùng để trả lời, xem <a href="chinh-sach-bao-mat.html" target="_blank">chính sách bảo mật</a>.</p>
+    </form>
+    <div class="su-done" aria-live="polite">
+      <div class="su-ok">✓</div>
+      <h3>Đã gửi tới mình!</h3>
+      <p id="lhDoneText">Mình sẽ trả lời sớm qua email của bạn.</p>
+      <button class="btn btn-ghost" type="button" data-close>Tiếp tục xem trang</button>
+    </div>
+  </div>
+</dialog>
 <!-- ================= POPUP GỬI NHẬN XÉT ================= -->
 <dialog class="signup" id="nxDlg" aria-labelledby="nxTitle">
   <div class="su-in">
@@ -1319,6 +1369,44 @@ suForm.addEventListener("submit", async (e) => {
   } finally { btn.disabled = false; }
 });
 if (location.hash === "#dang-ky") openSignup("lien-ket");
+
+/* ================= LIÊN HỆ: hộp thư gửi thẳng về email =================
+   Bấm email (mailto) trên máy không cài ứng dụng thư sẽ chỉ mở một trang trắng,
+   nên các nút "Liên hệ" mở hộp thư này, gửi qua SIGNUP_ENDPOINT (Nguồn = lien-he). */
+(() => {
+  const dlg = $("#lhDlg"), form = $("#lhForm"), err = $("#lhErr");
+  $("#lhGmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(OWNER_EMAIL) + "&su=" + encodeURIComponent("Liên hệ từ trang Thành Công");
+  const open = () => { dlg.classList.remove("is-done"); err.textContent = ""; dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""); document.body.style.overflow = "hidden"; setTimeout(() => $("#lhMsg").focus(), 60); };
+  const close = () => (dlg.close ? dlg.close() : dlg.removeAttribute("open"));
+  dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (location.hash === "#lien-he") history.replaceState(null, "", location.pathname + location.search); });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) close(); });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-lien-he]")) { e.preventDefault(); open(); return; }
+    const c = e.target.closest("[data-copy]");
+    if (c) {
+      const done = () => { const t = c.textContent; c.textContent = "Đã sao chép"; setTimeout(() => (c.textContent = t), 1600); };
+      (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.copy) : Promise.reject()).then(done, () => { prompt("Sao chép địa chỉ email:", c.dataset.copy); });
+    }
+  });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (form.website.value) return;
+    const msg = $("#lhMsg").value.trim(), name = $("#lhName").value.trim(), email = $("#lhEmail").value.trim();
+    if (msg.length < 5) { err.textContent = "Bạn viết nội dung giúp mình nhé."; $("#lhMsg").focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Bạn ghi email đúng giúp mình để mình trả lời nhé."; $("#lhEmail").focus(); return; }
+    const topic = form.querySelector("input[name=lhtopic]:checked").value;
+    const data = { email, role: "", topics: `LIÊN HỆ · ${topic}${name ? " · Tên: " + name : ""}`, message: msg, subscribe: "Không", source: "lien-he", tools: "", price: "" };
+    const btn = $("#lhBtn"); btn.disabled = true; err.textContent = "";
+    try {
+      await fetch(SIGNUP_ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+      const p = $("#lhDoneText"); p.textContent = "Mình sẽ đọc và trả lời sớm qua "; const b = document.createElement("b"); b.textContent = email; p.append(b, ".");
+      dlg.classList.add("is-done"); form.reset();
+    } catch (_) {
+      err.textContent = "Chưa gửi được. Bạn thử lại sau ít phút, hoặc bấm \"Mở thư mới trong Gmail\" bên dưới.";
+    } finally { btn.disabled = false; }
+  });
+  if (location.hash === "#lien-he") open();
+})();
 
 /* ================= NHẬN XÉT =================
    NHAN_XET: chỉ thêm nhận xét THẬT mà người viết đã tích "đồng ý đăng" (xem Google Sheet, cột Nguồn = nhan-xet).
