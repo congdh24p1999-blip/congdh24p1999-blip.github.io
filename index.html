@@ -13,7 +13,7 @@
      ============================================================ -->
 <script>document.documentElement.classList.add("js")</script>
 <title>Thành Công — Toán học & AI trong giáo dục · Xưởng đề Toán</title>
-<meta name="description" content="Xưởng đề Toán: tạo đề kiểm tra Toán lớp 6–12 kèm đáp án, ma trận; học sinh tự luyện, ôn thi vào 10 và tốt nghiệp THPT. Cùng những chia sẻ về ứng dụng AI trong dạy và học Toán.">
+<meta name="description" content="Xưởng đề Toán: tạo đề kiểm tra Toán lớp 1–12 kèm đáp án, ma trận, in A4 hoặc tải Word; học sinh tự luyện, tải đề ôn thi vào 10 và tốt nghiệp THPT 2027. Miễn phí.">
 <meta property="og:title" content="Thành Công — Toán học & AI trong giáo dục">
 <meta property="og:description" content="Luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn. Xưởng đề Toán, bài viết và mẫu prompt AI cho thầy cô, học sinh.">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/">
@@ -71,12 +71,12 @@
 
   #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-  section { padding: 110px 0; position: relative; }
+  section { padding: 88px 0; position: relative; }
 
   .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
   .eyebrow b { color: var(--accent-text); font-weight: 500; }
   h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.1; letter-spacing: -.01em; }
-  h2 { font-size: clamp(34px, 4.6vw, 56px); margin: 14px 0 16px; }
+  h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 0 0 14px; }
   h1 em, h2 em { font-style: italic; color: var(--accent-text); font-weight: 500; }
   .lead { color: var(--muted); font-size: 18px; max-width: 60ch; }
 
@@ -87,8 +87,6 @@
   .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
   .arrow { transition: transform .2s; display: inline-block; }
   a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
-  .text-link { color: var(--accent-text); font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
-  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
   .meta { font-size: 13.5px; color: var(--muted); }
 
   /* ---------- Nav ---------- */
@@ -107,30 +105,18 @@
   .icon-btn svg { width: 18px; height: 18px; }
   .sun { display: none; } [data-theme="light"] .sun { display: block; } [data-theme="light"] .moon { display: none; }
   .menu-btn { display: none; }
-  .badge { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: var(--accent-2); color: #fff; margin-left: 6px; vertical-align: 2px; }
 
   /* ---------- Hero ---------- */
-  .hero { padding: 160px 0 100px; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .hero { padding: 140px 0 80px; min-height: min(100vh, 780px); display: flex; align-items: center; overflow: hidden; }
   .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 22px 22px; mask-image: radial-gradient(ellipse 60% 55% at 70% 45%, #000 20%, transparent 75%); }
   .hero-glow { position: absolute; width: 620px; height: 620px; right: -120px; top: 40px; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 20%, transparent), transparent 65%); filter: blur(30px); pointer-events: none; }
-  .glyphs { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .glyphs span { position: absolute; font-family: var(--serif); font-style: italic; color: var(--accent-text); opacity: .13; animation: drift 14s ease-in-out infinite; }
-  @keyframes drift { 50% { transform: translateY(-18px) rotate(6deg); } }
   .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
   .hero h1 { font-size: clamp(42px, 5.1vw, 66px); margin: 22px 0 22px; }
   .hero h1 .line { display: block; }
-  .motto { font-family: var(--serif); font-style: italic; font-size: 21px; color: var(--text); margin-bottom: 14px; padding-left: 16px; border-left: 3px solid var(--accent); }
+  .about p.motto.motto { font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--text); margin: 22px 0 14px; padding-left: 16px; border-left: 3px solid var(--accent); }
   .hero .lead { font-size: 17.5px; }
-  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin: 32px 0 40px; }
-  .btn-ic { width: 18px; height: 18px; flex: none; }
-  .hero-more { flex-basis: 100%; font-size: 14px; color: var(--muted); margin-top: 2px; }
-  .hero-more:hover { color: var(--accent-text); }
-  .audiences { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding-top: 26px; border-top: 1px solid var(--border); }
-  .aud { display: flex; flex-direction: column; gap: 6px; }
-  .aud-icon { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); margin-bottom: 4px; }
-  .aud-icon svg { width: 19px; height: 19px; }
-  .aud b { font-size: 15px; }
-  .aud span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin: 30px 0 18px; }
+  .hero-ctas .btn { padding: 16px 28px; font-size: 16.5px; }
 
   .thumb { position: relative; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow); isolation: isolate; }
   .art { position: absolute; inset: 0; z-index: -1; background: var(--g); }
@@ -139,16 +125,6 @@
   .art .sym { position: absolute; right: 6%; bottom: -8%; font-family: var(--serif); font-style: italic; font-size: 150px; line-height: 1; color: rgba(255,255,255,.16); }
   .thumb-title { position: absolute; left: 7%; top: 12%; width: 66%; font-family: var(--serif); font-weight: 600; line-height: 1.04; color: #fff8ec; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
   .thumb-title i { color: #ffd38f; }
-  .feature { display: block; }
-  .feature .thumb-title { font-size: clamp(26px, 3.1vw, 38px); }
-  .play { position: absolute; right: 8%; bottom: 12%; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.35); transition: transform .3s, background .3s; }
-  .play svg { width: 24px; margin-left: 4px; fill: #fff; }
-  .feature:hover .play { transform: scale(1.1); background: var(--accent); }
-  .feature:hover .play svg { fill: var(--on-accent); }
-  .soon { position: absolute; left: 7%; bottom: 12%; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: rgba(0,0,0,.35); color: #fff; border: 1px solid rgba(255,255,255,.25); backdrop-filter: blur(6px); }
-  .feature-meta { margin-top: 20px; }
-  .feature-meta h3 { font-size: 23px; margin-top: 8px; transition: color .2s; }
-  .feature:hover h3 { color: var(--accent-text); }
 
 
   /* ---------- Hero exam paper ---------- */
@@ -169,124 +145,26 @@
   .paper .ab { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 4px 14px; padding-left: 14px; font-size: 13.5px; }
   .paper .ab:has(span:nth-child(2):last-child) { grid-template-columns: auto auto; justify-content: start; gap: 4px 40px; }
   .paper .lines { margin-top: 14px; display: grid; gap: 9px; } .paper .lines i { display: block; height: 7px; border-radius: 4px; background: #e9e3d6; }
-  .stamp { position: absolute; right: -6px; top: -8px; transform: rotate(8deg); background: var(--accent-2); color: #fff; font-weight: 700; font-size: 13px; line-height: 1.3; text-align: center; padding: 12px 16px; border-radius: 14px; box-shadow: 0 12px 30px -10px var(--accent-2); }
+  .stamp { position: absolute; right: -10px; top: -38px; transform: rotate(8deg); background: var(--accent-2); color: #fff; font-weight: 700; font-size: 13px; line-height: 1.3; text-align: center; padding: 12px 16px; border-radius: 14px; box-shadow: 0 12px 30px -10px var(--accent-2); }
   .paper-cap { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 14px; font-weight: 600; color: var(--accent-text); }
   @media (max-width: 640px) { .paper.front { padding: 18px; font-size: 12.5px; } .ph { grid-template-columns: 1fr; } .ph-l { display: none; } .paper .ab { grid-template-columns: 1fr 1fr; } .stamp { font-size: 11.5px; padding: 9px 12px; } }
 
   /* ---------- Section heads ---------- */
-  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 36px; flex-wrap: wrap; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 6px 30px; margin-bottom: 18px; flex-wrap: wrap; }
   .band { background: var(--bg-2); border-block: 1px solid var(--border); }
 
   /* ---------- Toolkit ---------- */
-  .tk-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; margin-top: 50px; }
-  .tk-feats { display: grid; gap: 12px; }
-  .tk-feat { text-align: left; padding: 22px 24px; border-radius: 16px; border: 1px solid var(--border); background: transparent; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; transition: background .3s, border-color .3s; }
-  .tk-feat .n { grid-row: span 2; font-family: var(--serif); font-style: italic; font-size: 28px; color: var(--muted); line-height: 1; padding-top: 2px; transition: color .3s; }
-  .tk-feat h3 { font-size: 21px; }
-  .tk-feat p { color: var(--muted); font-size: 15px; }
-  .tk-feat:hover { background: var(--surface); }
-  .tk-feat.active { background: var(--surface-2); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-  .tk-feat.active .n { color: var(--accent-text); }
-
-  .app { border-radius: 20px; border: 1px solid var(--border); background: var(--bg); box-shadow: var(--shadow); overflow: hidden; }
-  .app-bar { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
-  .dots { display: flex; gap: 6px; } .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--surface-2); display: block; }
-  .dots i:first-child { background: #ef7d5a; } .dots i:nth-child(2) { background: #f3b65b; } .dots i:nth-child(3) { background: #5fd3a0; }
-  .app-tabs { display: flex; gap: 4px; margin-left: auto; }
-  .app-tab { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 8px; color: var(--muted); }
-  .app-tab.active { background: var(--accent); color: var(--on-accent); }
-  .app-body { padding: 24px; min-height: 380px; }
-  .panel { display: none; animation: fade .4s ease; }
-  .panel.active { display: block; }
   @keyframes fade { from { opacity: 0; transform: translateY(8px); } }
-  .p-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
-  .p-head h4 { font-size: 19px; }
-  .pill { font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap; }
-  .pill.ok { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); background: color-mix(in srgb, var(--ok) 10%, transparent); }
-  .pill.warn { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); background: color-mix(in srgb, var(--warn) 10%, transparent); }
-  .matrix { display: grid; gap: 10px; margin-bottom: 18px; }
-  .mrow { display: grid; grid-template-columns: 110px 1fr 52px; gap: 12px; align-items: center; font-size: 13.5px; }
-  .mbar { height: 9px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
-  .mbar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); width: 0; transition: width 1s cubic-bezier(.2,.7,.2,1); }
-  .panel.active .mbar i { width: var(--w); }
-  .mrow b { text-align: right; font-weight: 600; }
-  .qcard { border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; background: var(--surface); font-size: 14.5px; }
-  .qcard .q { margin-bottom: 12px; }
-  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .opt { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; }
-  .opt.right { border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); font-weight: 600; }
-  .p-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-  .mini-btn { font-size: 13px; font-weight: 600; padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
-  .mini-btn.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
-  .feedback { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 14px; flex-wrap: wrap; gap: 10px; }
-  .feedback .good { color: var(--ok); font-weight: 600; }
-  .progress { margin-top: 18px; }
-  .progress .row { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-  .students { display: grid; gap: 10px; }
-  .stu { display: grid; grid-template-columns: 34px 1fr 90px 44px; gap: 12px; align-items: center; font-size: 14px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 700; color: #1a1206; }
-  .stu b { text-align: right; }
-  .stu .flag { color: var(--warn); font-size: 12px; display: block; }
   .summary { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .tk-note { font-size: 13px; color: var(--muted); margin-top: 14px; text-align: center; }
 
 
   /* ---------- Xưởng đề Toán extras ---------- */
-  .spec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 34px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--border); }
-  .spec div { background: var(--bg-2); padding: 18px 20px; }
-  .spec b { display: block; font-family: var(--serif); font-size: 21px; color: var(--accent-text); font-weight: 600; }
-  .spec span { font-size: 13.5px; color: var(--muted); }
-  .files { display: grid; gap: 10px; }
   .file { display: grid; grid-template-columns: 38px 1fr auto; gap: 14px; align-items: center; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14.5px; }
   .file small { display: block; font-size: 12.5px; color: var(--muted); }
-  .f-icon { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); font-weight: 700; }
-  .f-acts { display: flex; gap: 6px; } .f-acts i { font-style: normal; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--border); }
-  .grades { display: flex; gap: 6px; padding: 5px; border-radius: 99px; background: var(--surface-2); margin-bottom: 14px; }
-  .grades span { flex: 1; text-align: center; font-size: 14px; font-weight: 600; padding: 7px 0; border-radius: 99px; color: var(--muted); }
-  .grades .on { background: var(--accent); color: var(--on-accent); }
-  .grades span { cursor: pointer; transition: background .2s, color .2s; }
-  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .mode { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); font-size: 14px; }
   .mode small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
-  .mode.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
-  .doors { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
-  .door { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 28px 30px; border-radius: 22px; background: var(--accent); color: var(--on-accent); box-shadow: 0 18px 40px -18px var(--accent); transition: transform .25s, box-shadow .25s; }
-  .door:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -18px var(--accent); }
-  .door .tag { color: inherit; opacity: .7; }
-  .door h3 { font-size: 28px; margin: 4px 0 6px; }
-  .door-text p:last-child { font-size: 15px; opacity: .8; }
-  .door-icon { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: rgba(0,0,0,.1); }
-  .door-icon svg { width: 28px; height: 28px; }
-  .door-go { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; border: 1.5px solid currentColor; transition: transform .25s; }
-  .door:hover .door-go { transform: translateX(4px); }
-  .door.alt { background: var(--surface-2); color: var(--text); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: none; }
-  .door.alt .door-icon { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
-  .door.alt .tag { color: var(--accent-text); opacity: 1; }
-  .door.alt .door-go { color: var(--accent-text); }
-  .door.wide { grid-column: 1 / -1; padding: 20px 30px; }
-  .door.wide h3 { font-size: 22px; margin: 2px 0 4px; }
-  .door .new { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px; font-size: 11px; letter-spacing: .04em; background: var(--accent); color: var(--on-accent); vertical-align: 2px; }
-  .tools-strip { margin-top: 28px; padding: 22px 24px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); }
-  .ts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  .ts-head a { font-size: 14.5px; font-weight: 600; color: var(--accent-text); }
-  .ts-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .ts-list a { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid transparent; transition: border-color .2s, transform .2s; }
-  .ts-list a:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-2px); }
-  .ts-sym { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 16px; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 14%, transparent); }
-  .ts-list b { display: block; font-size: 15.5px; }
-  .ts-list small { font-size: 13px; color: var(--muted); }
-  .ts-free { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 14px; color: var(--muted); }
-  .ts-free span { color: var(--ok); font-weight: 600; }
-  .ts-free b { font-weight: 600; color: var(--text); margin-left: auto; }
-  @media (max-width: 700px) { .ts-free b { margin-left: 0; width: 100%; } }
-  .news-pill { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 5px 14px 5px 5px; border-radius: 99px; border: 1px solid var(--border); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--text); text-decoration: none; font-size: 14px; max-width: 100%; transition: border-color .2s, transform .2s; }
-  .news-pill b { background: var(--accent); color: var(--on-accent); font-size: 11.5px; letter-spacing: .04em; padding: 3px 9px; border-radius: 99px; flex: none; }
-  .news-pill span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .news-pill i { font-style: normal; color: var(--accent-text); transition: transform .2s; }
-  .news-pill:hover { border-color: var(--accent); }
-  .news-pill:hover i { transform: translateX(3px); }
-  .daily-sec { padding: 70px 0 10px; }
-  .daily { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 48px 52px; border-radius: 28px; border: 1px solid var(--border); background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--bg-2); }
+  .daily-sec { padding: 0; }
+  .daily { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; padding: 38px 44px; border-radius: 20px; border: 1px solid var(--border); background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%), var(--bg-2); }
   .daily h2 { margin-bottom: 12px; }
   .daily-date { margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--accent-text); }
   .daily-q { font-weight: 600; margin-bottom: 10px; }
@@ -303,11 +181,11 @@
   .daily-week .today { color: var(--text); font-weight: 700; }
   .daily-stat { margin-top: 14px; font-size: 14.5px; color: var(--muted); line-height: 1.55; }
   .daily-stat b { color: var(--text); }
-  @media (max-width: 900px) { .daily { grid-template-columns: 1fr; gap: 26px; padding: 32px 24px; } .daily-sec { padding-top: 50px; } }
+  @media (max-width: 900px) { .daily { grid-template-columns: 1fr; gap: 26px; padding: 32px 24px; } }
   @media (max-width: 400px) { .daily-grades { gap: 5px; } .daily-grades button { height: 42px; font-size: 15px; } }
-  .sec-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
+  .sec-link { display: inline-block; margin-bottom: 18px; font-size: 15px; font-weight: 600; color: var(--accent-text); text-decoration: none; }
   .sec-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .faq-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 56px; align-items: start; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 56px; align-items: start; }
   .faq details { border-bottom: 1px solid var(--border); }
   .faq details:first-child { border-top: 1px solid var(--border); }
   .faq summary { list-style: none; cursor: pointer; padding: 20px 44px 20px 0; font-weight: 600; font-size: 17px; position: relative; }
@@ -318,20 +196,39 @@
   .faq details p { padding: 0 44px 22px 0; color: var(--muted); font-size: 16px; line-height: 1.7; }
   .faq details a { color: var(--accent-text); }
   @media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; gap: 18px; } }
-  @media (max-width: 980px) { .ts-list { grid-template-columns: 1fr; gap: 8px; } }
-  @media (max-width: 640px) { .tools-strip { margin-top: 16px; padding: 16px; border-radius: 18px; } .ts-list a { padding: 10px 12px; } .ts-sym { width: 40px; height: 40px; font-size: 14px; } }
-  @media (max-width: 980px) { .spec { grid-template-columns: 1fr 1fr; } .doors { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .file { grid-template-columns: 38px 1fr; }
+  }
+
+  /* ---------- Trang chủ gọn: chọn việc, đề ôn thi ---------- */
+  .hero-note { font-size: 15px; color: var(--muted); }
+  .viec { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; margin-top: 36px; }
+  .viec-cot h3 { font-size: 26px; padding-bottom: 14px; border-bottom: 2px solid var(--accent); }
+  .viec-cot ul { list-style: none; }
+  .viec-cot li { border-bottom: 1px solid var(--border); }
+  .viec-cot li a { display: block; padding: 17px 0; transition: color .2s; }
+  .viec-cot li b { display: block; font-size: 18px; font-weight: 600; }
+  .viec-cot li span { font-size: 15px; color: var(--muted); }
+  .viec-cot li a:hover b { color: var(--accent-text); text-decoration: underline; text-underline-offset: 4px; }
+  .viec-them { margin-top: 26px; color: var(--muted); }
+  .viec-them a, .bo-phu a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .bo-de { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 32px; }
+  .bo-de a { display: flex; align-items: center; gap: 24px; padding: 26px 30px; border-radius: 10px; background: #fffdf8; color: #4b4650; box-shadow: var(--shadow); transition: transform .2s; }
+  .bo-de a:hover { transform: translateY(-3px); }
+  .bo-so { flex: none; font-family: var(--serif); font-weight: 600; font-size: 72px; line-height: 1; color: #a35d0e; }
+  .bo-de span { font-size: 15px; } .bo-de span b { display: block; font-family: var(--serif); font-size: 24px; line-height: 1.2; font-weight: 600; color: #1b1a1f; margin-bottom: 6px; }
+  .bo-phu { list-style: none; display: grid; gap: 10px; margin-top: 28px; color: var(--muted); }
+  @media (max-width: 860px) {
+    .viec, .bo-de { grid-template-columns: 1fr; }
+    .viec { gap: 40px; margin-top: 28px; }
+  }
   @media (max-width: 640px) {
-    .door { grid-template-columns: auto 1fr; padding: 22px; } .door-go { display: none; }
-    .modes { grid-template-columns: 1fr; } .file { grid-template-columns: 38px 1fr; } .f-acts { display: none; }
-    .grades span { font-size: 12.5px; }
+    .bo-de { gap: 14px; } .bo-de a { padding: 20px; gap: 18px; } .bo-so { font-size: 54px; } .bo-de span b { font-size: 20px; }
+    .viec-cot h3 { font-size: 23px; } .viec-cot li a { padding: 14px 0; }
   }
 
   /* ---------- Posts ---------- */
-  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
   .filter { font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); transition: all .2s; }
   .filter:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-  .filter.active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
   .posts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .card { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); padding: 12px 12px 22px; display: flex; flex-direction: column; transition: transform .3s, border-color .3s, background .3s; animation: fade .45s ease both; }
   .card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); background: var(--surface-2); }
@@ -340,96 +237,45 @@
   .card .kind { position: absolute; right: 10px; top: 10px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 99px; background: rgba(0,0,0,.35); color: #fff; backdrop-filter: blur(6px); }
   .card-body { padding: 18px 10px 0; display: flex; flex-direction: column; flex: 1; }
   .card h3 { font-size: 20px; margin: 8px 0 10px; line-height: 1.22; }
-  .card .text-link { margin-top: auto; padding-top: 16px; font-size: 14.5px; }
-  .posts-more { text-align: center; margin-top: 40px; }
-  .card.feat { grid-column: span 2; flex-direction: row; gap: 24px; padding: 12px; }
-  .card.feat .thumb { flex: 1.1; aspect-ratio: auto; min-height: 260px; }
-  .card.feat .thumb-title { font-size: 34px; }
-  .card.feat .card-body { flex: 1; display: flex; flex-direction: column; padding: 14px 12px 10px 0; }
-  .card.feat h3 { font-size: 26px; }
   .card .excerpt { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 12px; }
-  .card.ask { border-style: dashed; padding: 26px 24px; justify-content: flex-start; background: transparent; }
-  .card.ask .ask-icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); margin-bottom: 18px; }
-  .card.ask p { color: var(--muted); font-size: 15px; line-height: 1.6; }
 
   /* ---------- About ---------- */
-  .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 72px; align-items: center; }
+  .about-grid { display: grid; grid-template-columns: 300px 1fr; gap: 64px; align-items: center; }
   .portrait { aspect-ratio: 4/5; border-radius: 26px; position: relative; overflow: hidden; background: linear-gradient(160deg, #2a2140, #121829 55%, #3a2412); border: 1px solid var(--border); box-shadow: var(--shadow); display: grid; place-items: center; }
   .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
-  .portrait::after { content: ""; position: absolute; inset: auto 0 0 0; height: 38%; background: linear-gradient(transparent, rgba(10,14,26,.85)); pointer-events: none; }
-  .portrait-name { position: absolute; left: 22px; right: 22px; bottom: 20px; z-index: 1; color: #fff8ec; }
-  .portrait-name b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.1; }
-  .portrait-name span { font-size: 13.5px; color: rgba(255,248,236,.75); }
-  .portrait-tag { z-index: 1; }
-  .portrait .initials { font-family: var(--serif); font-style: italic; font-size: 140px; color: #ffe2b4; opacity: .9; }
-  .portrait .ring { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(255,226,180,.35); animation: spin 40s linear infinite; }
-  .portrait .note { position: absolute; bottom: 18px; left: 18px; right: 18px; font-size: 12.5px; color: rgba(255,255,255,.6); text-align: center; }
-  .portrait-tag { position: absolute; top: 22px; right: -1px; background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 13px; padding: 8px 14px; border-radius: 10px 0 0 10px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .about p { color: var(--muted); font-size: 17px; margin-bottom: 16px; max-width: 60ch; }
+  .about p:not(.fine) { color: var(--muted); font-size: 17px; margin-bottom: 16px; max-width: 60ch; }
   .about p strong { color: var(--text); font-weight: 600; }
-  .values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
   .value { padding: 20px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
-  .value .v-num { font-family: var(--serif); font-style: italic; color: var(--accent-text); font-size: 26px; line-height: 1; }
   .value b { display: block; margin: 10px 0 4px; font-size: 16px; }
   .value span { font-size: 13.5px; color: var(--muted); line-height: 1.45; display: block; }
 
   /* ---------- Services ---------- */
-  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 48px; }
-  .service { padding: 32px 28px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); position: relative; overflow: hidden; transition: transform .3s, border-color .3s; display: flex; flex-direction: column; }
-  .service::after { content: ""; position: absolute; inset: auto -40% -60% auto; width: 80%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); opacity: 0; transition: opacity .4s; }
-  .service:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
-  .service:hover::after { opacity: 1; }
-  .service-icon { width: 48px; height: 48px; border-radius: 13px; display: grid; place-items: center; margin-bottom: 26px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent-text); }
-  .service-icon svg { width: 24px; height: 24px; }
-  .service h3 { font-size: 25px; margin: 8px 0 12px; }
-  .service p { color: var(--muted); font-size: 15.5px; margin-bottom: 18px; }
-  .service ul { list-style: none; display: grid; gap: 8px; margin-bottom: 26px; font-size: 14.5px; }
-  .service li { display: flex; gap: 10px; } .service li::before { content: "✓"; color: var(--accent-text); font-weight: 700; }
-  .service .text-link { margin-top: auto; }
-  .center-cta { text-align: center; margin-top: 48px; }
 
   /* ---------- Community ---------- */
-  .news-box { border-radius: 28px; padding: 64px; position: relative; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--bg-2)), var(--bg-2) 60%); border: 1px solid var(--border); display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: center; }
-  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin: 22px 0 28px; }
-  .chip { font-size: 13.5px; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); }
-  .groups { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
   .form { display: flex; gap: 10px; max-width: 520px; flex-wrap: wrap; }
   .form input { flex: 1 1 240px; padding: 14px 18px; border-radius: 12px; font: inherit; font-size: 15px; background: var(--bg); color: var(--text); border: 1px solid var(--border); }
   .form input:focus { outline: none; border-color: var(--accent); }
-  .form-label { font-size: 14px; font-weight: 600; margin-bottom: 10px; display: block; }
   .fine { font-size: 13px; color: var(--muted); margin-top: 12px; }
-  .form-ok { display: none; color: var(--accent-text); font-weight: 600; margin-top: 12px; }
-  .bubbles { position: relative; display: grid; gap: 12px; max-width: 320px; justify-self: end; width: 100%; }
-  .bubble { padding: 12px 16px; border-radius: 16px; font-size: 14px; background: var(--bg); border: 1px solid var(--border); max-width: 85%; box-shadow: var(--shadow); animation: float 6s ease-in-out infinite; }
-  .bubble small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
-  .bubble.me { justify-self: end; background: var(--accent); color: var(--on-accent); border-color: var(--accent); animation-delay: -2s; }
-  .bubble.me small { color: rgba(26,18,6,.65); }
-  .bubble:nth-child(3) { animation-delay: -4s; }
-  @keyframes float { 50% { transform: translateY(-8px); } }
 
   /* ---------- Footer ---------- */
-  footer { border-top: 1px solid var(--border); padding: 80px 0 40px; }
-  .foot-cta { text-align: center; margin-bottom: 80px; }
-  .foot-cta h2 { font-size: clamp(36px, 5.2vw, 64px); }
-  .foot-cta .lead { margin: 0 auto 30px; }
-  .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 50px; }
+  footer { border-top: 1px solid var(--border); padding: 64px 0 36px; }
+  .foot-cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px 56px; align-items: center; padding-bottom: 56px; margin-bottom: 48px; border-bottom: 1px solid var(--border); }
+  .foot-nut { display: flex; flex-wrap: wrap; gap: 12px; }
+  .foot-nut .lh-alt { flex-basis: 100%; margin-top: 4px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; padding-bottom: 50px; }
   .foot-grid p { color: var(--muted); font-size: 15px; margin-top: 16px; max-width: 34ch; }
-  .foot-grid h5 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .foot-grid h3 { font-size: 19px; margin-bottom: 14px; }
+  .foot-grid .form { margin-top: 12px; max-width: 400px; }
   .foot-grid ul { list-style: none; display: grid; gap: 10px; font-size: 15px; }
   .foot-grid ul a:hover { color: var(--accent-text); }
   .socials { display: flex; gap: 10px; margin-top: 22px; }
   .socials a { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border); display: grid; place-items: center; background: var(--surface); transition: border-color .2s, color .2s; font-size: 11px; font-weight: 700; }
   .socials a:hover { border-color: var(--accent); color: var(--accent-text); }
   .socials svg { width: 18px; height: 18px; fill: currentColor; }
-  .mail-btn { max-width: 100%; overflow-wrap: anywhere; }
   [hidden] { display: none !important; }
   .copy { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 26px; font-size: 14px; color: var(--muted); }
 
   /* ---------- Reveal ---------- */
-  .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-  .js .reveal.in { opacity: 1; transform: none; }
-  .d1 { transition-delay: .08s; } .d2 { transition-delay: .16s; } .d3 { transition-delay: .24s; } .d4 { transition-delay: .32s; }
 
 
   /* ---------- Popup đăng ký & góp ý ---------- */
@@ -485,8 +331,6 @@
   .lh-or a { color: var(--accent-text); }
   /* ===== Nhận xét thật (chỉ hiện thẻ khi đã có nhận xét được đồng ý đăng) ===== */
   .nx-sec { padding: 30px 0 10px; }
-  .nx-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 26px; }
-  .nx-head .lead { max-width: 56ch; margin: 0; }
   .nx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
   .nx-card { margin: 0; padding: 26px 26px 22px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-2); display: flex; flex-direction: column; gap: 16px; }
   .nx-card blockquote { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.55; }
@@ -494,8 +338,6 @@
   .nx-card blockquote::after { content: "”"; color: var(--accent-text); }
   .nx-card figcaption { font-size: 14px; color: var(--muted); margin-top: auto; }
   .nx-card figcaption b { display: block; color: var(--text); font-weight: 600; font-size: 15px; }
-  .nx-empty { padding: 26px 28px; border-radius: 20px; border: 1px dashed var(--border); color: var(--muted); display: flex; gap: 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .nx-empty p { margin: 0; max-width: 62ch; }
   .signup input[type=text].nx-in { width: 100%; font: inherit; font-size: 15px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 16px; margin-bottom: 18px; }
   .signup input[type=text].nx-in:focus { outline: none; border-color: var(--accent); }
   .nx-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
@@ -508,18 +350,12 @@
 
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
-    .hero-grid, .about-grid, .news-box, .tk-grid { grid-template-columns: 1fr; }
+    .hero-grid, .foot-cta { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 220px 1fr; }
     .hero { min-height: auto; padding-top: 140px; }
-    .services, .posts { grid-template-columns: 1fr 1fr; }
-    .card.feat { grid-column: auto; flex-direction: column; gap: 0; padding: 12px 12px 22px; }
-    .card.feat .thumb { aspect-ratio: 16/9; min-height: 0; flex: none; }
-    .card.feat .thumb-title { font-size: 22px; }
-    .card.feat .card-body { padding: 18px 10px 0; }
-    .card.feat h3 { font-size: 20px; }
-    .bubbles { display: none; }
-    .news-box { padding: 44px 30px; }
+    .posts { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
-    .about-grid { gap: 48px; }
+    .about-grid { gap: 40px; }
     .portrait { max-width: 420px; }
   }
   @media (max-width: 860px) {
@@ -532,66 +368,34 @@
   @media (max-width: 640px) {
     section { padding: 80px 0; }
     .wrap { padding: 0 20px; }
-    .audiences, .values { grid-template-columns: 1fr; }
-    .services, .posts { grid-template-columns: 1fr; }
-    .app-body { padding: 16px; }
-    .app-tab { padding: 6px 8px; font-size: 11.5px; }
-    .opts { grid-template-columns: 1fr; }
-    .stu { grid-template-columns: 34px 1fr 40px; } .stu .mbar { display: none; }
-    .mrow { grid-template-columns: 92px 1fr 44px; }
+    .posts { grid-template-columns: 1fr; }
     .foot-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
-    .js .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
   }
 
   /* ---------- Gọn trên điện thoại: danh sách dài chuyển thành vuốt ngang ---------- */
-  .swipe-hint { display: none; justify-content: center; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); margin-top: 2px; }
-  .swipe-hint span { color: var(--accent-text); animation: nudge 1.6s ease-in-out infinite; }
-  @keyframes nudge { 50% { transform: translateX(5px); } }
   @media (max-width: 640px) {
     section { padding: 64px 0; }
     .hero { padding-top: 112px; }
-    .posts, .services { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 6px 20px 16px; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
-    .posts::-webkit-scrollbar, .services::-webkit-scrollbar, .filters::-webkit-scrollbar { display: none; }
-    .posts > .card, .services > .service { flex: 0 0 84%; scroll-snap-align: start; }
-    .card:hover, .service:hover { transform: none; }
-    .js .services .reveal { opacity: 1; transform: none; }
-    .swipe-hint { display: flex; }
-    .filters { flex-wrap: nowrap; overflow-x: auto; margin: 0 -20px 22px; padding: 0 20px; scrollbar-width: none; }
+    .posts { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; margin: 0 -20px; padding: 6px 20px 16px; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain; }
+    .posts::-webkit-scrollbar { display: none; }
+    .posts > .card { flex: 0 0 84%; scroll-snap-align: start; }
+    .card:hover { transform: none; }
     .filter { flex: none; }
-    .posts-more { margin-top: 22px; }
     .foot-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-bottom: 36px; }
     /* Mở đầu */
     .hero { padding-bottom: 56px; }
     .hero-grid { gap: 36px; }
     .hero-ctas { margin: 26px 0 28px; }
-    .audiences { gap: 14px; padding-top: 22px; }
-    .aud { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; row-gap: 1px; align-items: center; }
-    .aud-icon { grid-row: span 2; margin: 0; }
     /* Xưởng đề Toán */
-    .spec div { padding: 14px 16px; }
-    .spec b { font-size: 18px; }
-    .tk-grid { gap: 22px; margin-top: 32px; }
-    .tk-feats { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 2px 20px 6px; scroll-padding: 0 20px; scrollbar-width: none; }
-    .tk-feats::-webkit-scrollbar { display: none; }
-    .tk-feat { flex: 0 0 84%; scroll-snap-align: start; padding: 18px 18px; align-content: start; }
-    .tk-feat h3 { font-size: 18px; }
-    .tk-feat p { font-size: 14px; }
-    .doors { gap: 12px; margin-top: 28px; }
-    .door { padding: 18px 20px; gap: 16px; }
-    .door h3 { font-size: 22px; margin: 2px 0 0; }
-    .door-text p:last-child { display: none; }
-    .door-icon { width: 46px; height: 46px; }
     /* Về mình */
-    .about-grid { gap: 32px; }
+    .about-grid { gap: 26px; grid-template-columns: 1fr; }
     .portrait { aspect-ratio: 5/4; max-width: none; }
     .portrait img { object-position: center 18%; }
-    .values { gap: 10px; margin-top: 24px; }
     .value { display: grid; grid-template-columns: 38px 1fr; column-gap: 12px; padding: 14px 16px; }
-    .value .v-num { grid-row: span 2; font-size: 24px; padding-top: 2px; }
     .value b { margin: 0 0 2px; }
     .foot-grid > :first-child { grid-column: 1 / -1; }
   }
@@ -606,12 +410,11 @@
     <a href="#top" class="logo" aria-label="Trang chủ"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
     <div class="nav-right">
       <nav class="nav-links" id="navLinks">
-        <a href="#toolkit">Xưởng đề Toán <span class="badge">Mới</span></a>
-        <a href="cong-cu/">Công cụ</a>
-        <a href="#posts">AI &amp; Giáo dục</a>
+        <a href="#toolkit">Công cụ</a>
+        <a href="#on-thi">Đề ôn thi</a>
+        <a href="#posts">Bài viết</a>
         <a href="#about">Về mình</a>
-        <a href="#contact">Liên hệ</a>
-        <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="btn btn-primary">Tạo đề →</a>
+        <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="btn btn-primary">Tạo đề</a>
       </nav>
       <button class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng/tối">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -625,50 +428,21 @@
 </header>
 
 <main id="top">
-<!-- ================= HERO ================= -->
+<!-- ================= MỞ ĐẦU: một việc chính là Xưởng đề Toán ================= -->
 <section class="hero">
   <div class="hero-glow"></div>
-  <div class="glyphs" aria-hidden="true">
-    <span style="left:4%;top:18%;font-size:54px">π</span>
-    <span style="left:46%;top:14%;font-size:40px;animation-delay:-3s">∑</span>
-    <span style="right:6%;top:12%;font-size:46px;animation-delay:-6s">√x</span>
-    <span style="left:40%;bottom:10%;font-size:60px;animation-delay:-9s">∫</span>
-    <span style="right:4%;bottom:14%;font-size:44px;animation-delay:-2s">x²</span>
-    <span style="left:2%;bottom:22%;font-size:38px;animation-delay:-5s">Δ</span>
-  </div>
   <div class="wrap hero-grid">
     <div>
-      <a class="news-pill reveal" href="#moi-ngay"><b>Mới</b><span>5 câu Toán mỗi ngày cho lớp 6–12</span><i aria-hidden="true">→</i></a>
-      <p class="eyebrow reveal">Toán học · AI trong giáo dục</p>
-      <h1 class="reveal d1"><span class="line">Dạy và học Toán,</span><span class="line"><em>nhẹ nhàng hơn.</em></span></h1>
-      <p class="motto reveal d2">“Luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.”</p>
-      <p class="lead reveal d2">Mình làm <strong style="color:var(--text)">Xưởng đề Toán</strong> để thầy cô ra đề kiểm tra kèm đáp án chỉ trong vài phút, còn học sinh có nơi tự luyện mỗi ngày, từ bài học trên lớp đến ôn thi vào 10 và tốt nghiệp THPT. Bên cạnh đó, mình chia sẻ những cách ứng dụng AI vào dạy và học Toán.</p>
-      <div class="hero-ctas reveal d3">
-        <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="btn btn-primary">
-          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
-          Tạo đề <span class="arrow">→</span></a>
-        <a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener" class="btn btn-ghost">
-          <svg class="btn-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg>
-          Học sinh tự luyện <span class="arrow">→</span></a>
-        <a href="#toolkit" class="hero-more">Xem Xưởng đề Toán làm được gì ↓</a>
+      <h1><span class="line">Ra đề Toán</span><span class="line">kèm đáp án</span><span class="line"><em>trong vài phút</em></span></h1>
+      <p class="lead">Thầy cô chọn lớp và kì kiểm tra, Xưởng đề Toán soạn đề, đáp án, hướng dẫn chấm và ma trận để in hoặc tải Word. Học sinh vào tự luyện, có lời giải từng câu.</p>
+      <div class="hero-ctas">
+        <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="btn btn-primary">Tạo đề</a>
+        <a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener" class="btn btn-ghost">Học sinh tự luyện</a>
       </div>
-      <div class="audiences reveal d4">
-        <div class="aud">
-          <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></div>
-          <b>Thầy cô dạy Toán</b><span>Ra đề, đáp án, ma trận chỉ trong vài phút</span>
-        </div>
-        <div class="aud">
-          <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></div>
-          <b>Học sinh lớp 6–12</b><span>Tự luyện, ôn thi vào 10 và tốt nghiệp THPT</span>
-        </div>
-        <div class="aud">
-          <div class="aud-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></div>
-          <b>Thầy cô mới làm quen AI</b><span>Ứng dụng AI vào giảng dạy, dễ hiểu, dễ làm</span>
-        </div>
-      </div>
+      <p class="hero-note">Toán lớp 1 đến 12. Miễn phí, không cần tài khoản.</p>
     </div>
 
-    <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="paper-wrap reveal d2" aria-label="Mở Xưởng đề Toán để tạo đề">
+    <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="paper-wrap" aria-label="Mở Xưởng đề Toán để tạo đề">
       <div class="paper back2"></div><div class="paper back1"></div>
       <div class="paper front">
         <div class="ph">
@@ -688,127 +462,48 @@
   </div>
 </section>
 
-<!-- ================= TOOLKIT: XƯỞNG ĐỀ TOÁN ================= -->
+<!-- ================= CHỌN VIỆC: thầy cô / học sinh =================
+     Mỗi cột tối đa 4 dòng. Công cụ mới ít dùng thì chỉ thêm vào trang cong-cu/. -->
 <section id="toolkit" class="band">
   <div class="wrap">
-    <p class="eyebrow reveal"><b>Xưởng đề Toán</b> · Thầy Công</p>
-    <h2 class="reveal d1">Ra đề, kiểm tra, ôn tập:<br><em>gọn trong một nơi</em></h2>
-    <p class="lead reveal d2">Công cụ mình làm cho thầy cô và học sinh cấp 2, cấp 3. Thầy cô tạo đề kiểm tra Toán kèm đáp án và hướng dẫn chấm, mỗi lần bấm là một đề mới. Học sinh tự luyện ngay trên điện thoại hoặc máy tính.</p>
-    <div class="spec reveal d2">
-      <div><b>Lớp 6 – 12</b><span>Cấp 2 và cấp 3</span></div>
-      <div><b>7 cấu trúc đề</b><span>Có cả dạng đề tốt nghiệp THPT</span></div>
-      <div><b>In A4 · Tải Word</b><span>Đề thi, đáp án, ma trận</span></div>
-      <div><b>Không cần tài khoản</b><span>Học sinh vào là làm bài ngay</span></div>
-    </div>
-
-    <div class="tk-grid">
-      <div class="tk-feats reveal d1" role="tablist">
-        <button class="tk-feat active" data-panel="0" role="tab">
-          <span class="n">01</span><h3>Tạo đề chỉ với một cú bấm</h3>
-          <p>Chọn lớp, giữa kì hay cuối kì, đề kiểm tra hay phiếu bài tập. Có thể tạo nhiều mã đề, tự đảo câu và phương án để hạn chế chép bài.</p>
-        </button>
-        <button class="tk-feat" data-panel="1" role="tab">
-          <span class="n">02</span><h3>Đáp án, ma trận, bản đặc tả</h3>
-          <p>Có sẵn đáp án và hướng dẫn chấm. In thẳng khổ A4, hoặc tải file Word về để chỉnh sửa.</p>
-        </button>
-        <button class="tk-feat" data-panel="2" role="tab">
-          <span class="n">03</span><h3>Học sinh tự luyện</h3>
-          <p>Luyện theo bài học, theo đề kiểm tra, ôn thi vào lớp 10 hoặc ôn thi tốt nghiệp THPT. Thầy cô chỉ cần gửi link hoặc mã QR là cả lớp làm bài online.</p>
-        </button>
+    <h2>Bạn cần làm gì?</h2>
+    <div class="viec">
+      <div class="viec-cot">
+        <h3>Thầy cô</h3>
+        <ul>
+          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener"><b>Tạo đề kiểm tra Toán</b><span>Lớp 1 đến 12, giữa kì và cuối kì, nhiều mã đề</span></a></li>
+          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener"><b>Tạo đề Vật lí</b><span>Lớp 6 đến 12, có đáp án và ma trận</span></a></li>
+          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener"><b>Tạo đề Hoá học</b><span>Lớp 6 đến 12, có đáp án và ma trận</span></a></li>
+          <li><a href="cong-cu/soan-bai.html"><b>Soạn giáo án và slide</b><span>Giáo án Word theo Phụ lục IV, slide, phiếu học tập (bản thử)</span></a></li>
+        </ul>
       </div>
-      <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem 3 tính năng <span>→</span></p>
-
-      <div class="reveal d2">
-        <div class="app" aria-label="Minh hoạ Xưởng đề Toán">
-          <div class="app-bar">
-            <div class="dots"><i></i><i></i><i></i></div>
-            <div class="app-tabs">
-              <button class="app-tab active" data-panel="0">Đề thi</button>
-              <button class="app-tab" data-panel="1">Đáp án</button>
-              <button class="app-tab" data-panel="2">Tự luyện</button>
-            </div>
-          </div>
-          <div class="app-body">
-            <!-- Panel 1: Đề thi -->
-            <div class="panel active">
-              <div class="p-head"><div><p class="tag">Đề kiểm tra giữa học kì I</p><h4>Toán 8 · 90 phút</h4></div><span class="pill">Mã đề 101</span></div>
-              <div class="matrix">
-                <div class="mrow"><span>Nhiều lựa chọn</span><div class="mbar"><i style="--w:30%"></i></div><b>3 đ</b></div>
-                <div class="mrow"><span>Đúng sai</span><div class="mbar"><i style="--w:20%"></i></div><b>2 đ</b></div>
-                <div class="mrow"><span>Trả lời ngắn</span><div class="mbar"><i style="--w:20%"></i></div><b>2 đ</b></div>
-                <div class="mrow"><span>Tự luận</span><div class="mbar"><i style="--w:30%"></i></div><b>3 đ</b></div>
-              </div>
-              <div class="qcard">
-                <p class="q"><b>Câu 5.</b> Biểu thức thích hợp điền vào chỗ trống: x² + 4x + … = (x + 2)²</p>
-                <div class="opts"><span class="opt">A. 2</span><span class="opt">B. 3</span><span class="opt">C. 4</span><span class="opt">D. 6</span></div>
-              </div>
-              <div class="p-actions"><span class="mini-btn primary">↻ Tạo đề khác</span><span class="mini-btn">In đề</span><span class="mini-btn">Tải Word</span></div>
-            </div>
-            <!-- Panel 2: Đáp án -->
-            <div class="panel">
-              <div class="p-head"><div><p class="tag">Đi kèm mỗi đề</p><h4>Đáp án và tài liệu chấm</h4></div><span class="pill ok">✓ Đã tự kiểm tra</span></div>
-              <div class="files">
-                <div class="file"><span class="f-icon">✓</span><div><b>Đáp án trắc nghiệm</b><small>Phần I, II, III</small></div><span class="f-acts"><i>In</i><i>Word</i></span></div>
-                <div class="file"><span class="f-icon">✎</span><div><b>Hướng dẫn chấm tự luận</b><small>Chia điểm từng ý</small></div><span class="f-acts"><i>In</i><i>Word</i></span></div>
-                <div class="file"><span class="f-icon">▦</span><div><b>Ma trận đề</b><small>Theo mức độ nhận thức</small></div><span class="f-acts"><i>In</i><i>Word</i></span></div>
-                <div class="file"><span class="f-icon">≡</span><div><b>Bản đặc tả</b><small>Yêu cầu cần đạt từng câu</small></div><span class="f-acts"><i>In</i><i>Word</i></span></div>
-              </div>
-            </div>
-            <!-- Panel 3: Tự luyện -->
-            <div class="panel">
-              <div class="p-head"><div><p class="tag">Học sinh tự luyện</p><h4>Em muốn luyện gì?</h4></div><span class="pill">📱 Link · QR</span></div>
-              <div class="grades" id="grades"><span>6</span><span>7</span><span>8</span><span class="on">9</span><span>10</span><span>11</span><span>12</span></div>
-              <div class="modes">
-                <div class="mode on"><b>Theo bài học</b><small>Luyện từ dễ đến khó theo SGK</small></div>
-                <div class="mode"><b>Đề kiểm tra</b><small>Giữa kì, cuối kì</small></div>
-                <div class="mode" id="modeExam"><b>Ôn thi vào 10</b><small>Theo đề tuyển sinh</small></div>
-              </div>
-              <div class="feedback"><span class="good">✓ Làm câu nào biết đúng sai câu đó, có lời giải từng câu</span></div>
-              <div class="p-actions"><span class="mini-btn primary">Bắt đầu luyện →</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="tk-note">Hình minh hoạ, bấm vào từng tính năng để xem. Bản thật ở 2 nút bên dưới.</p>
+      <div class="viec-cot">
+        <h3>Học sinh</h3>
+        <ul>
+          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener"><b>Tự luyện Toán</b><span>Theo bài học, theo đề kiểm tra hoặc đề ôn thi</span></a></li>
+          <li><a href="cong-cu/the-cong-thuc.html"><b>Thẻ ghi nhớ công thức</b><span>Lật thẻ, tự kiểm tra</span></a></li>
+          <li><a href="cong-cu/tinh-diem.html"><b>Tính điểm thi</b><span>Tốt nghiệp, xét đại học, vào lớp 10</span></a></li>
+          <li><a href="cong-cu/dem-nguoc.html"><b>Đếm ngược đến ngày thi</b><span>Kèm lộ trình ôn từ nay đến lúc thi</span></a></li>
+        </ul>
       </div>
     </div>
+    <p class="viec-them">Các công cụ này đều miễn phí. <a href="cong-cu/">Xem mọi công cụ</a></p>
+  </div>
+</section>
 
-    <div class="doors">
-      <a class="door reveal d1" href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">
-        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
-        <div class="door-text"><p class="tag">Dành cho thầy cô</p><h3>Tạo đề</h3><p>Chọn lớp, kì kiểm tra và cấu trúc đề, rồi in ngay hoặc tải về file Word.</p></div>
-        <span class="door-go">→</span>
-      </a>
-      <a class="door alt reveal d2" href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">
-        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></svg></span>
-        <div class="door-text"><p class="tag">Dành cho học sinh</p><h3>Học sinh tự luyện</h3><p>Luyện theo bài, ôn thi vào 10 và tốt nghiệp THPT. Câu nào cũng có lời giải.</p></div>
-        <span class="door-go">→</span>
-      </a>
-      <a class="door alt wide reveal d3" href="cong-cu/soan-bai.html">
-        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 8h6M7 11h10"/></svg></span>
-        <div class="door-text"><p class="tag">Dành cho thầy cô <span class="new">BẢN THỬ</span></p><h3>Soạn giáo án &amp; slide bài giảng</h3><p>Điền tên bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải giáo án Word theo khung Phụ lục IV, slide PowerPoint và phiếu học tập.</p></div>
-        <span class="door-go">→</span>
-      </a>
-      <a class="door alt wide reveal d3" href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-tn.html" target="_blank" rel="noopener">
-        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h6M8 11h6"/></svg></span>
-        <div class="door-text"><p class="tag">Miễn phí <span class="new">MỚI</span></p><h3>Bộ 15 đề ôn thi tốt nghiệp THPT 2027</h3><p>Theo cấu trúc đề thi từ năm 2025, xếp từ Cơ bản đến Nâng cao, 330 câu đều có lời giải. Tải cả cuốn PDF 114 trang hoặc trọn bộ bản Word.</p></div>
-        <span class="door-go">→</span>
-      </a>
-      <a class="door wide reveal d3" href="https://congdh24p1999-blip.github.io/phieu-toan/ban-phieu.html" target="_blank" rel="noopener">
-        <span class="door-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12l2 2 4-4M9 17h6"/></svg></span>
-        <div class="door-text"><p class="tag">Phiếu ôn thi có lời giải · 50.000 đ/bộ</p><h3>Phiếu Toán 12 ôn tốt nghiệp, Toán 9 ôn vào 10</h3><p>Mỗi bộ 3 phiếu soạn tay theo chủ đề hay ra thi, câu nào cũng có lời giải từng bước. Bản PDF để in, bản Word để sửa. Xem trước trang 1 miễn phí.</p></div>
-        <span class="door-go">→</span>
-      </a>
+<!-- ================= ĐỀ ÔN THI ================= -->
+<section id="on-thi">
+  <div class="wrap">
+    <h2>Đề ôn thi, tải miễn phí</h2>
+    <p class="lead">Câu nào cũng có lời giải. Có bản PDF để in và bản Word để thầy cô sửa.</p>
+    <div class="bo-de">
+      <a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-vao-10.html" target="_blank" rel="noopener"><b class="bo-so">10</b><span><b>Vào lớp 10 năm 2027</b>15 đề từ cơ bản đến nâng cao, trắc nghiệm và tự luận</span></a>
+      <a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-tn.html" target="_blank" rel="noopener"><b class="bo-so">12</b><span><b>Tốt nghiệp THPT 2027</b>15 đề từ cơ bản đến nâng cao, theo cấu trúc từ năm 2025</span></a>
     </div>
-
-    <div class="tools-strip reveal">
-      <div class="ts-head"><p class="tag">Công cụ miễn phí cho cả nhà</p><a href="cong-cu/">Xem tất cả công cụ →</a></div>
-      <div class="ts-list">
-        <a href="cong-cu/tinh-diem.html"><span class="ts-sym">8,75</span><span><b>Tính điểm thi</b><small>Tốt nghiệp, đại học, vào 10</small></span></a>
-        <a href="cong-cu/dem-nguoc.html"><span class="ts-sym">T−</span><span><b>Đếm ngược &amp; lộ trình</b><small>Từ nay đến ngày thi ôn gì</small></span></a>
-        <a href="cong-cu/the-cong-thuc.html"><span class="ts-sym">√x</span><span><b>Thẻ ghi nhớ công thức</b><small>Lật thẻ, tự kiểm tra</small></span></a>
-      </div>
-      <p class="ts-free"><span>✓ Miễn phí</span><span>✓ Không quảng cáo</span><span>✓ Không cần tài khoản</span><b>Công cụ nào đang miễn phí sẽ luôn miễn phí.</b></p>
-    </div>
+    <ul class="bo-phu">
+      <li>Đề ôn học kì, Toán lớp 1 đến 12: <a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-hk1.html" target="_blank" rel="noopener">học kì I</a> và <a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-hk2.html" target="_blank" rel="noopener">học kì II</a></li>
+      <li>Cần luyện sâu từng chủ đề: <a href="https://congdh24p1999-blip.github.io/phieu-toan/ban-phieu.html" target="_blank" rel="noopener">phiếu ôn thi soạn riêng</a>, 50.000 đ mỗi bộ, xem trước miễn phí</li>
+    </ul>
   </div>
 </section>
 
@@ -817,11 +512,10 @@
      localStorage "xdt-moingay" (cùng nguồn với /phieu-toan/), chỉ trên máy học sinh. -->
 <section id="moi-ngay" class="daily-sec">
   <div class="wrap">
-    <div class="daily reveal">
+    <div class="daily">
       <div class="daily-l">
-        <p class="eyebrow">Mỗi ngày một chút</p>
-        <h2>5 câu Toán <em>hôm nay</em></h2>
-        <p class="lead">Mỗi ngày một bộ 5 câu mới cho từng lớp, ôn lại các bài thường đã học đến thời điểm này. Làm câu nào biết đúng sai câu đó, có lời giải. Không cần tài khoản.</p>
+        <h2>5 câu Toán hôm nay</h2>
+        <p class="lead">Mỗi ngày 5 câu mới cho từng lớp từ 6 đến 12, ôn lại bài đã học. Làm câu nào biết đúng sai câu đó, có lời giải.</p>
         <p class="daily-date" id="dailyDate"></p>
       </div>
       <div class="daily-r">
@@ -829,7 +523,7 @@
         <div class="daily-grades" role="group" aria-labelledby="dailyQ">
           <button type="button" data-g="6">6</button><button type="button" data-g="7">7</button><button type="button" data-g="8">8</button><button type="button" data-g="9">9</button><button type="button" data-g="10">10</button><button type="button" data-g="11">11</button><button type="button" data-g="12">12</button>
         </div>
-        <a class="btn btn-primary daily-go" id="dailyGo" href="/phieu-toan/?moingay=9">Làm 5 câu lớp 9 <span class="arrow">→</span></a>
+        <a class="btn btn-primary daily-go" id="dailyGo" href="/phieu-toan/?moingay=9">Làm 5 câu lớp 9</a>
         <div class="daily-week" id="dailyWeek" aria-label="7 ngày gần đây"></div>
         <p class="daily-stat" id="dailyStat">Làm xong mỗi ngày để giữ chuỗi ngày liên tiếp. Kết quả chỉ lưu trên máy của em.</p>
       </div>
@@ -837,150 +531,54 @@
   </div>
 </section>
 
-<!-- ================= POSTS ================= -->
+<!-- ================= BÀI VIẾT: 3 bài đầu trong POSTS, còn lại ở bai-viet/ ================= -->
 <section id="posts">
   <div class="wrap">
     <div class="sec-head">
-      <div class="reveal">
-        <p class="eyebrow">AI &amp; Giáo dục</p>
-        <h2>AI và Toán học,<br><em>dùng được ngay trên lớp</em></h2>
-        <p class="lead">Mẫu prompt dùng được ngay, cách học Toán nhẹ nhàng mà chắc, hướng dẫn Xưởng đề Toán và lộ trình ôn thi vào 10, tốt nghiệp THPT. Bài nào có prompt đều sao chép được bằng một cú bấm.</p>
-        <a class="sec-link" href="bai-viet/">Tìm trong tất cả bài viết →</a>
-      </div>
+      <h2>Bài viết về AI và học Toán</h2>
+      <a class="sec-link" href="bai-viet/" id="postsAll">Xem tất cả bài viết</a>
     </div>
-    <div class="filters reveal d1" id="filters" role="tablist"></div>
     <div class="posts" id="postGrid"></div>
-    <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem thêm <span>→</span></p>
-    <div class="posts-more" id="postsMore"><button class="btn btn-ghost" type="button"></button></div>
   </div>
 </section>
 
-<!-- ================= ABOUT ================= -->
+<!-- ================= VỀ MÌNH ================= -->
 <section id="about" class="band">
   <div class="wrap about-grid">
-    <div class="portrait reveal">
+    <div class="portrait">
       <!-- ẢNH CHÂN DUNG: muốn đổi ảnh thì thay file anh-thanh-cong.jpg (ảnh dọc, tỉ lệ 4:5) -->
       <img src="anh-thanh-cong.jpg" alt="Thành Công" width="800" height="1000" loading="lazy">
-      <div class="portrait-tag">Xin chào 👋</div>
-      <div class="portrait-name"><b>Thành Công</b><span>Xưởng đề Toán · AI trong giáo dục</span></div>
     </div>
     <div class="about">
-      <p class="eyebrow reveal">Về mình</p>
-      <h2 class="reveal d1">Mình là <em>Thành Công</em></h2>
-      <p class="reveal d2">Mình là <strong>giảng viên Trường Đại học Thông tin liên lạc</strong>, dạy các môn chuyên ngành kĩ thuật. Mình thích tìm tòi, nghiên cứu và luôn cố gắng <strong>đơn giản hoá</strong> mọi việc. Cũng là người đứng lớp, mình hiểu ra đề, làm đáp án, chấm bài là những việc lặp đi lặp lại và tốn rất nhiều thời gian. Vì vậy, điều mình quan tâm là làm sao để thầy cô dạy Toán bớt được những việc đó, còn học sinh có thêm một nơi để tự luyện tập.</p>
-      <p class="reveal d2"><strong>Xưởng đề Toán</strong> ra đời từ chính mong muốn đó, bằng những gì mình biết về kĩ thuật và công nghệ. Song song với công cụ, mình chia sẻ những cách ứng dụng <strong>AI vào giáo dục</strong> mà mình đã thử nghiệm, viết thật dễ hiểu để thầy cô nào cũng có thể áp dụng.</p>
-      <p class="reveal d2" style="font-size:14px;color:var(--muted)">Đây là trang cá nhân của mình, không đại diện cho nhà trường.</p>
-      <div class="values">
-        <div class="value reveal d2"><span class="v-num">01</span><b>Lắng nghe thầy cô</b><span>Công cụ được làm ra từ chính những khó khăn thực tế khi ra đề, chấm bài.</span></div>
-        <div class="value reveal d3"><span class="v-num">02</span><b>Chính xác trước tiên</b><span>Mỗi đề đều được tự kiểm tra số liệu, phương án và đáp án.</span></div>
-        <div class="value reveal d4"><span class="v-num">03</span><b>Đơn giản hoá</b><span>Không cần giỏi công nghệ, bấm là dùng được ngay.</span></div>
-      </div>
+      <h2>Mình là Thành Công</h2>
+      <p>Mình là <strong>giảng viên Trường Đại học Thông tin liên lạc</strong>, dạy các môn chuyên ngành kĩ thuật. Cũng là người đứng lớp, mình hiểu ra đề, làm đáp án, chấm bài là những việc lặp đi lặp lại và tốn rất nhiều thời gian. Xưởng đề Toán ra đời để thầy cô dạy Toán bớt được phần việc đó.</p>
+      <p>Mình cũng viết lại những cách dùng AI trong dạy và học mà mình đã thử, sao cho dễ hiểu, dễ làm theo.</p>
+      <p class="motto">“Luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.”</p>
+      <p class="fine">Đây là trang cá nhân của mình, không đại diện cho nhà trường.</p>
     </div>
-  </div>
-</section>
-
-<!-- ================= SERVICES ================= -->
-<section id="work">
-  <div class="wrap">
-    <p class="eyebrow reveal">Mình có thể giúp gì?</p>
-    <h2 class="reveal d1">Đồng hành cùng thầy cô<br><em>trong từng tiết Toán</em></h2>
-    <p class="lead reveal d2">Từ công cụ ra đề, hướng dẫn dùng AI, đến những công cụ thiết kế riêng cho nhà trường.</p>
-    <div class="services">
-      <a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener" class="service reveal d1">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div>
-        <p class="tag">Công cụ</p>
-        <h3>Xưởng đề Toán</h3>
-        <p>Tạo đề kiểm tra Toán kèm đáp án và hướng dẫn chấm; giúp học sinh tự luyện online một cách chủ động, tích cực.</p>
-        <ul><li>Đề lớp 6–12, có đáp án và ma trận</li><li>In A4 hoặc tải file Word</li><li>Ôn thi vào 10 và tốt nghiệp THPT</li></ul>
-        <span class="text-link">Mở Xưởng đề Toán <span class="arrow">→</span></span>
-      </a>
-      <a href="#posts" class="service reveal d2">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6 5 .7-3.6 3.5.9 5L12 14.5 7.5 16.8l.9-5L4.8 8.3l5-.7z"/></svg></div>
-        <p class="tag">Hướng dẫn</p>
-        <h3>AI cho thầy cô</h3>
-        <p>Bài viết hướng dẫn từng bước: dùng AI để soạn bài, tạo bài tập phân hoá và kiểm tra lại lời giải.</p>
-        <ul><li>Hướng dẫn dễ hiểu, dễ làm theo</li><li>Câu lệnh (prompt) mẫu cho môn Toán</li><li>Những lưu ý khi dùng AI trong lớp học</li></ul>
-        <span class="text-link">Đọc bài viết <span class="arrow">→</span></span>
-      </a>
-      <a href="#contact" class="service reveal d3">
-        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.6-.6-.6-2.6z"/></svg></div>
-        <p class="tag">Theo yêu cầu</p>
-        <h3>Công cụ cho nhà trường</h3>
-        <p>Mình lắng nghe nhu cầu của thầy cô, tổ chuyên môn hay nhà trường, rồi thiết kế giải pháp phù hợp để công việc thuận tiện hơn.</p>
-        <ul><li>Phiếu bài tập, trang ôn tập riêng</li><li>Biểu mẫu, chấm điểm tự động</li><li>Tư vấn giải pháp theo nhu cầu</li></ul>
-        <span class="text-link">Trao đổi với mình <span class="arrow">→</span></span>
-      </a>
-    </div>
-    <p class="swipe-hint" aria-hidden="true">Vuốt ngang để xem thêm <span>→</span></p>
   </div>
 </section>
 
 <!-- ================= NHẬN XÉT =================
      Chỉ đăng nhận xét THẬT, người viết đã đồng ý đăng (gửi qua nút "Gửi nhận xét", lưu trong Google Sheet, cột Nguồn = nhan-xet).
-     Thêm vào mảng NHAN_XET ở phần script cuối trang. Mảng rỗng thì khu này chỉ hiện lời mời gửi nhận xét. -->
-<section id="nhan-xet" class="nx-sec">
+     Thêm vào mảng NHAN_XET ở phần script cuối trang. Mảng rỗng thì cả khu này ẩn. -->
+<section id="nhan-xet" class="nx-sec" hidden>
   <div class="wrap">
-    <div class="nx-head reveal">
-      <div>
-        <p class="eyebrow">Nhận xét</p>
-        <h2>Thầy cô và các em<br><em>đã dùng thấy thế nào?</em></h2>
-      </div>
-      <p class="lead">Mình chỉ đăng nhận xét thật, khi người viết đã đồng ý. Khen hay chê đều quý, vì đó là cách để công cụ tốt lên.</p>
-    </div>
-    <div class="nx-grid" id="nxGrid" hidden></div>
-    <div class="nx-empty reveal" id="nxEmpty">
-      <p>Bạn đã dùng Xưởng đề Toán, 5 câu mỗi ngày hay công cụ Soạn bài? Kể cho mình nghe trải nghiệm của bạn, kể cả điều chưa hài lòng.</p>
-      <button class="btn btn-primary" type="button" data-nhan-xet>Gửi nhận xét <span class="arrow">→</span></button>
-    </div>
-  </div>
-</section>
-
-<!-- ================= COMMUNITY ================= -->
-<section id="community" style="padding-top:20px">
-  <div class="wrap">
-    <div class="news-box reveal">
-      <div>
-        <p class="eyebrow">Cộng đồng</p>
-        <h2>Nơi thầy cô<br><em>cùng trao đổi</em></h2>
-        <p class="lead">Cùng hỏi đáp về Xưởng đề Toán, chia sẻ kinh nghiệm dùng AI trong dạy học và góp ý để đề ngày càng hay hơn.</p>
-        <div class="chips"><span class="chip">📐 Hỏi đáp Xưởng đề Toán</span><span class="chip">🤖 AI cho giáo viên</span><span class="chip">📝 Chia sẻ đề hay</span></div>
-        <div class="groups">
-          <a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener" class="btn btn-primary">Theo dõi fanpage <span class="arrow">→</span></a>
-          <a href="#contact" class="btn btn-ghost" data-lien-he>Gửi tin nhắn cho mình</a>
-        </div>
-        <!-- Form này mở popup đăng ký (xem phần SIGNUP ở cuối file) -->
-        <form class="form" id="newsForm">
-          <label for="email" class="sr">Email</label>
-          <input id="email" type="email" placeholder="Nhận bài viết mới qua email">
-          <button class="btn btn-ghost" type="submit">Đăng ký</button>
-        </form>
-        <p class="fine">Cho mình biết bạn cần gì, bài viết tiếp theo sẽ viết về điều đó.</p>
-      </div>
-      <div class="bubbles" aria-hidden="true">
-        <div class="bubble"><small>Ví dụ câu hỏi</small>Có cách nào ra 4 đề khác nhau cho một lớp không ạ?</div>
-        <div class="bubble me"><small>Trả lời</small>Có ạ! Thầy cô tạo nhiều mã đề, mỗi đề có đáp án riêng 😊</div>
-        <div class="bubble"><small>Ví dụ câu hỏi</small>Có phần ôn thi tốt nghiệp THPT không ạ?</div>
-      </div>
-    </div>
+    <h2>Thầy cô và các em nhận xét</h2>
+    <div class="nx-grid" id="nxGrid"></div>
   </div>
 </section>
 
 <!-- ================= HỎI ĐÁP ================= -->
-<section id="hoi-dap" style="padding-top:40px">
+<section id="hoi-dap">
   <div class="wrap faq-grid">
-    <div class="reveal">
-      <p class="eyebrow">Hỏi đáp</p>
-      <h2>Câu hỏi<br><em>thường gặp</em></h2>
-      <p class="lead">Chưa thấy câu trả lời bạn cần? Gửi email cho mình, mình sẽ trả lời và bổ sung vào đây.</p>
-    </div>
-    <div class="faq reveal d1">
+    <h2>Câu hỏi thường gặp</h2>
+    <div class="faq">
       <details><summary>Các công cụ trên trang có mất phí không?</summary><p>Không. Xưởng đề Toán, các công cụ trong mục <a href="cong-cu/">Công cụ</a> và toàn bộ bài viết đều miễn phí, không quảng cáo. Công cụ nào đang miễn phí sẽ luôn miễn phí. Riêng <a href="https://congdh24p1999-blip.github.io/phieu-toan/ban-phieu.html" target="_blank" rel="noopener">bộ phiếu ôn thi có lời giải</a> là sản phẩm trả phí, soạn tay, tách biệt với công cụ tạo đề.</p></details>
-      <details><summary>Có cần tạo tài khoản không?</summary><p>Không cần. Thầy cô mở Xưởng đề Toán là tạo đề được ngay. Học sinh mở link hoặc quét mã QR thầy cô gửi là làm bài.</p></details>
       <details><summary>Đề có kèm đáp án, ma trận và tải file Word được không?</summary><p>Có. Mỗi đề có đáp án, hướng dẫn chấm, ma trận và bản đặc tả. Thầy cô in thẳng khổ A4 hoặc tải file Word về để chỉnh sửa.</p></details>
       <details><summary>Một lớp có ra được nhiều mã đề khác nhau không?</summary><p>Được. Thầy cô tạo nhiều mã đề, Xưởng đề tự đảo câu và phương án, mỗi mã đề có đáp án riêng.</p></details>
       <details><summary>Đề và giáo án tạo ra có dùng ngay được không?</summary><p>Đó là bản để thầy cô tham khảo và chỉnh sửa. Mình cố gắng kiểm tra kỹ, nhưng thầy cô nên đọc lại trước khi dùng, nhất là phần nội dung do AI gợi ý. Thấy câu sai, thầy cô bấm “Báo lỗi đề này” trong Xưởng đề Toán hoặc gửi email cho mình.</p></details>
       <details><summary>Dữ liệu tôi nhập vào công cụ được lưu ở đâu?</summary><p>Ngay trên trình duyệt của bạn, không gửi đi đâu. Chi tiết trong <a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a> và <a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a>.</p></details>
-      <details><summary>Trường tôi muốn một công cụ riêng thì làm thế nào?</summary><p>Thầy cô <a href="#contact" data-lien-he>gửi tin nhắn cho mình</a>, kể nhu cầu của tổ hoặc của trường. Mình sẽ trao đổi để tìm cách làm phù hợp.</p></details>
     </div>
   </div>
 </section>
@@ -989,17 +587,27 @@
 <!-- ================= FOOTER / CONTACT ================= -->
 <footer id="contact">
   <div class="wrap">
-    <div class="foot-cta reveal">
-      <p class="eyebrow">Liên hệ</p>
-      <h2>Thầy cô cần <em>hỗ trợ</em> gì?</h2>
-      <p class="lead">Muốn góp ý cho Xưởng đề Toán, cần một công cụ riêng cho trường, hay có câu hỏi về AI trong dạy học? Thầy cô cứ gửi mình vài dòng, mình luôn lắng nghe.</p>
-      <button type="button" class="btn btn-primary mail-btn" data-lien-he>Gửi tin nhắn cho mình <span class="arrow">→</span></button>
-      <p class="lh-alt">Hoặc email trực tiếp: <b>thanhconghpforever@gmail.com</b> <button type="button" class="lh-copy" data-copy="thanhconghpforever@gmail.com">Sao chép</button></p>
+    <div class="foot-cta">
+      <div>
+        <h2>Cần hỗ trợ hay muốn góp ý?</h2>
+        <p class="lead">Thầy cô cần một công cụ riêng cho trường, thấy câu sai, hay có câu hỏi về AI trong dạy học, cứ viết cho mình vài dòng.</p>
+      </div>
+      <div class="foot-nut">
+        <button type="button" class="btn btn-primary" data-lien-he>Gửi tin nhắn cho mình</button>
+        <button type="button" class="btn btn-ghost" data-nhan-xet>Gửi nhận xét</button>
+        <p class="lh-alt">Hoặc email: <b>thanhconghpforever@gmail.com</b> <button type="button" class="lh-copy" data-copy="thanhconghpforever@gmail.com">Sao chép</button></p>
+      </div>
     </div>
     <div class="foot-grid">
       <div>
         <a href="#top" class="logo"><span class="logo-mark">tc</span><span class="logo-text">Thành <span>Công</span></span></a>
-        <p>Toán học và AI trong giáo dục. Luôn lắng nghe, và giúp mọi người làm việc đơn giản hơn.</p>
+        <p>Có bài viết mới, mình gửi vào hộp thư của bạn.</p>
+        <!-- Form này mở popup đăng ký (xem phần SIGNUP ở cuối file) -->
+        <form class="form" id="newsForm">
+          <label for="email" class="sr">Email</label>
+          <input id="email" type="email" autocomplete="email" placeholder="Email của bạn">
+          <button class="btn btn-ghost" type="submit">Đăng ký</button>
+        </form>
         <!-- SOCIAL: thay href="#" bằng link thật -->
         <div class="socials">
           <!-- Khi có kênh YouTube/TikTok, thêm biểu tượng vào đây -->
@@ -1009,11 +617,10 @@
           <a href="#contact" data-lien-he aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.8l-8 5.5-8-5.5V17h16z"/></svg></a>
         </div>
       </div>
-      <div><h5>Chia sẻ</h5><ul><li><a href="cong-cu/">Công cụ Toán</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="#posts" data-go="ai">AI cho thầy cô</a></li><li><a href="#posts" data-go="hoc">Học tập hiệu quả</a></li><li><a href="#posts" data-go="xuong">Xưởng đề Toán</a></li><li><a href="#posts" data-go="onthi">Ôn thi vào 10 &amp; THPT</a></li></ul></div>
-      <div><h5>Xưởng đề Toán</h5><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Tạo đề</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/?tuluyen=1" target="_blank" rel="noopener">Học sinh tự luyện</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-tn.html" target="_blank" rel="noopener">Đề ôn thi tốt nghiệp</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-hk1.html" target="_blank" rel="noopener">Đề ôn thi học kì I</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/de-on-hk2.html" target="_blank" rel="noopener">Đề ôn thi học kì II</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/ban-phieu.html" target="_blank" rel="noopener">Phiếu ôn thi có lời giải</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
-      <div><h5>Về mình</h5><ul><li><a href="#about">Câu chuyện</a></li><li><a href="#community">Cộng đồng</a></li><li><a href="#nhan-xet" data-nhan-xet>Gửi nhận xét</a></li><li><a href="https://www.facebook.com/thanhcongtoanai" target="_blank" rel="noopener">Fanpage Facebook</a></li><li><a href="#hoi-dap">Hỏi đáp</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li><li><a href="#contact" data-lien-he>Liên hệ</a></li></ul></div>
+      <div><h3>Xưởng đề</h3><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Toán</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener">Vật lí</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener">Hoá học</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
+      <div><h3>Trên trang này</h3><ul><li><a href="cong-cu/">Tất cả công cụ</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li></ul></div>
     </div>
-    <div class="copy"><span>© <span id="year"></span> Thành Công</span><span>Làm cho thầy cô và học sinh, với ☕ và một chút π</span></div>
+    <div class="copy"><span>© <span id="year"></span> Thành Công</span></div>
   </div>
 </footer>
 
@@ -1168,8 +775,7 @@
    cat: ai | hoc | xuong | onthi
    kind: "Mẫu prompt" | "Hướng dẫn" | "Bài viết"; link: trang trong thư mục bai-viet/
    Thêm bài mới: tạo trang trong bai-viet/ rồi thêm một dòng vào danh sách.
-   Ở mục "Tất cả": hiện 7 bài đầu + thẻ gợi ý; bấm "Xem tất cả" để hiện hết. Bài thứ 1 và thứ 8 là bài nổi bật (chiếm 2 cột). */
-const CATS = { all: "Tất cả", ai: "AI cho thầy cô", hoc: "Học tập hiệu quả", xuong: "Xưởng đề Toán", onthi: "Ôn thi vào 10 & THPT" };
+   Trang chủ chỉ hiện 3 bài đầu; toàn bộ nằm ở trang bai-viet/. */
 const POSTS = [
   {"cat": "ai", "kind": "Hướng dẫn", "title": "Hướng dẫn soạn giáo án, slide và phiếu học tập môn Toán bằng công cụ Soạn bài", "art": "Soạn giáo án<br><i>&amp; slide</i>", "sym": "W·P", "meta": "Dành cho thầy cô · 6 phút đọc", "g": "linear-gradient(135deg,#132338,#1f5a8a 60%,#7cc4f0)", "link": "bai-viet/huong-dan-soan-giao-an.html", "excerpt": "Chọn bài, nhờ ChatGPT hoặc Gemini gợi ý nội dung, rồi tải về giáo án Word theo khung Phụ lục IV, slide PowerPoint và phiếu học tập. Hướng dẫn từng bước, có ảnh chụp."},
   {"cat": "onthi", "kind": "Bài viết", "title": "Ôn thi tốt nghiệp THPT môn Toán: lộ trình 10 tuần theo cấu trúc đề mới", "art": "Ôn thi<br><i>tốt nghiệp</i>", "sym": "12", "meta": "Học sinh lớp 12 · 4 phút đọc", "g": "linear-gradient(135deg,#132b3a,#2a5a7a 60%,#f3b65b)", "link": "bai-viet/on-thi-tot-nghiep-thpt-mon-toan.html"},
@@ -1192,89 +798,19 @@ const POSTS = [
   {"cat": "hoc", "kind": "Bài viết", "title": "Học ít mà chắc: 5 thói quen giúp việc học Toán đơn giản hơn", "art": "Học ít<br><i>mà chắc</i>", "sym": "✓", "meta": "Dành cho học sinh · 3 phút đọc", "g": "linear-gradient(135deg,#1a2e24,#3d6b4f 60%,#c9e0a0)", "link": "bai-viet/hoc-it-ma-chac.html"},
 ];
 
-/* ================= RENDER POSTS + FILTERS ================= */
+/* ================= BÀI VIẾT TRÊN TRANG CHỦ ================= */
 const $ = (s) => document.querySelector(s);
-const grid = $("#postGrid"), filters = $("#filters");
-let current = "all";
-filters.innerHTML = Object.entries(CATS).map(([k, v]) =>
-  `<button class="filter${k === "all" ? " active" : ""}" data-cat="${k}" role="tab">${v}</button>`).join("");
-const SHOW = 7;                       // số bài hiện trước ở mục "Tất cả"
-let expanded = false;
-const ASK = (d) => `
-    <a href="#dang-ky" data-signup="the-goi-y" class="card ask" style="animation-delay:${d}ms">
-      <span class="ask-icon">✉</span>
-      <span class="tag">Bạn muốn đọc gì?</span>
-      <h3>Gợi ý chủ đề cho bài viết tiếp theo</h3>
-      <p>Thầy cô và các em đang vướng ở đâu khi dùng AI hay khi học Toán? Gửi cho mình, bài viết tiếp theo có thể là câu trả lời.</p>
-      <span class="text-link">Gửi gợi ý cho mình <span class="arrow">→</span></span>
-    </a>`;
-function card(p, i, feat) {
-  return `
-    <a href="${p.link}" class="card${feat ? " feat" : ""}" style="animation-delay:${(i % SHOW) * 60}ms">
-      <div class="thumb"><div class="art" style="--g:${p.g}"><div class="grid"></div><div class="sym">${p.sym}</div></div><div class="thumb-title">${p.art}</div><span class="kind">${p.kind === "Mẫu prompt" ? "❯_ " : "✎ "}${p.kind}</span></div>
+const SHOW = 3;                       // số bài hiện trên trang chủ
+$("#postGrid").innerHTML = POSTS.slice(0, SHOW).map((p) => `
+    <a href="${p.link}" class="card">
+      <div class="thumb"><div class="art" style="--g:${p.g}"><div class="grid"></div><div class="sym">${p.sym}</div></div><div class="thumb-title">${p.art}</div></div>
       <div class="card-body">
-        <span class="tag">${feat ? "Nổi bật · " : ""}${CATS[p.cat]}</span>
         <h3>${p.title}</h3>
-        ${feat && p.excerpt ? `<p class="excerpt">${p.excerpt}</p>` : ""}
         <span class="meta">${p.meta}</span>
-        <span class="text-link">Đọc bài viết <span class="arrow">→</span></span>
       </div>
-    </a>`;
-}
-function renderPosts(cat) {
-  if (cat !== current) expanded = false;
-  current = cat;
-  const all = cat === "all";
-  const list = POSTS.filter(p => all || p.cat === cat);
-  let html = "";
-  if (all) {
-    const shown = expanded ? list : list.slice(0, SHOW);
-    shown.forEach((p, i) => {
-      html += card(p, i, i === 0 || i === SHOW);
-      if (i === SHOW - 1) html += ASK(SHOW * 60);
-    });
-  } else {
-    html = list.map((p, i) => card(p, i, false)).join("") + ASK(list.length * 60);
-  }
-  grid.innerHTML = html;
-  const more = $("#postsMore");
-  more.hidden = !all || list.length <= SHOW;
-  more.querySelector("button").innerHTML = expanded
-    ? 'Thu gọn <span class="arrow">↑</span>'
-    : `Xem tất cả ${list.length} bài viết <span class="arrow">↓</span>`;
-  filters.querySelectorAll(".filter").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
-}
-$("#postsMore button").addEventListener("click", () => {
-  expanded = !expanded; renderPosts("all");
-  if (!expanded) $("#posts").scrollIntoView({ behavior: "smooth" });
-});
-filters.addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) renderPosts(b.dataset.cat); });
-document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => renderPosts(a.dataset.go)));
-renderPosts("all");
+    </a>`).join("");
+$("#postsAll").textContent = `Xem tất cả ${POSTS.length} bài viết`;
 $("#year").textContent = new Date().getFullYear();
-
-/* ================= TOOLKIT TABS ================= */
-const panels = document.querySelectorAll(".panel");
-const modeExam = document.querySelector("#modeExam");
-const setGrade = (n) => {
-  document.querySelectorAll("#grades span").forEach(x => x.classList.toggle("on", +x.textContent === n));
-  modeExam.hidden = !(n === 9 || n === 12);
-  modeExam.innerHTML = n === 12 ? "<b>Ôn thi tốt nghiệp THPT</b><small>Theo cấu trúc đề chính thức</small>" : "<b>Ôn thi vào 10</b><small>Theo đề tuyển sinh</small>";
-};
-let examGrade = 9;
-document.querySelectorAll("#grades span").forEach(g => g.addEventListener("click", () => { setGrade(+g.textContent); stopAuto(); }));
-const showPanel = (i) => {
-  if (i === 2) { examGrade = examGrade === 9 ? 12 : 9; setGrade(examGrade); }
-  panels.forEach((p, k) => p.classList.toggle("active", k === i));
-  document.querySelectorAll(".tk-feat, .app-tab").forEach(b => b.classList.toggle("active", +b.dataset.panel === i));
-};
-document.querySelectorAll(".tk-feat, .app-tab").forEach(b => b.addEventListener("click", () => { showPanel(+b.dataset.panel); stopAuto(); }));
-let auto = setInterval(() => {
-  const i = [...panels].findIndex(p => p.classList.contains("active"));
-  showPanel((i + 1) % panels.length);
-}, 6000);
-const stopAuto = () => clearInterval(auto);
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) stopAuto();
 
 /* ================= THEME ================= */
 const root = document.documentElement;
@@ -1415,7 +951,7 @@ if (location.hash === "#dang-ky") openSignup("lien-ket");
    Mỗi mục: { text: "…", name: "Cô Lan, giáo viên Toán THCS", place: "Hải Phòng", role: "Thầy cô" } */
 const NHAN_XET = [];
 (() => {
-  const grid = $("#nxGrid"), empty = $("#nxEmpty");
+  const grid = $("#nxGrid");
   if (NHAN_XET.length) {
     NHAN_XET.forEach((n) => {
       const f = document.createElement("figure"); f.className = "nx-card";
@@ -1424,13 +960,12 @@ const NHAN_XET = [];
       c.append(b, [n.role, n.place].filter(Boolean).join(" · "));
       f.append(q, c); grid.append(f);
     });
-    grid.hidden = false;
-    empty.querySelector("p").textContent = "Bạn cũng đã dùng? Kể cho mình nghe trải nghiệm của bạn, kể cả điều chưa hài lòng.";
+    $("#nhan-xet").hidden = false;
   }
   const dlg = $("#nxDlg"), form = $("#nxForm"), err = $("#nxErr");
   const open = () => { dlg.classList.remove("is-done"); err.textContent = ""; dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", ""); document.body.style.overflow = "hidden"; setTimeout(() => $("#nxMsg").focus(), 60); };
   const close = () => (dlg.close ? dlg.close() : dlg.removeAttribute("open"));
-  dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (location.hash === "#gui-nhan-xet") history.replaceState(null, "", location.pathname + location.search); });
+  dlg.addEventListener("close", () => { document.body.style.overflow = ""; if (/^#(gui-)?nhan-xet$/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search); });
   dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) close(); });
   document.addEventListener("click", (e) => { if (e.target.closest("[data-nhan-xet]")) { e.preventDefault(); open(); } });
   form.addEventListener("submit", async (e) => {
@@ -1454,15 +989,8 @@ const NHAN_XET = [];
       err.textContent = "Chưa gửi được, bạn thử lại sau ít phút hoặc email trực tiếp cho mình nhé.";
     } finally { btn.disabled = false; }
   });
-  if (location.hash === "#gui-nhan-xet") open();
+  if (location.hash === "#gui-nhan-xet" || (location.hash === "#nhan-xet" && !NHAN_XET.length)) open();
 })();
-
-/* ================= REVEAL ================= */
-const io = new IntersectionObserver((entries) => entries.forEach(en => {
-  if (!en.isIntersecting) return;
-  en.target.classList.add("in"); io.unobserve(en.target);
-}), { threshold: .12 });
-document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 /* ================= STARFIELD ================= */
 const cv = $("#stars"), ctx = cv.getContext("2d");
@@ -1500,7 +1028,7 @@ addEventListener("resize", resize); resize(); draw();
   const btns = [...box.querySelectorAll(".daily-grades button")], go = document.getElementById("dailyGo");
   function setG(v) {
     g = v; btns.forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.g === g)));
-    go.href = XD + "?moingay=" + g; go.firstChild.textContent = `Làm 5 câu lớp ${g} `;
+    go.href = XD + "?moingay=" + g; go.textContent = `Làm 5 câu lớp ${g}`;
   }
   btns.forEach((b) => b.addEventListener("click", () => { setG(+b.dataset.g); try { localStorage.setItem("tc-lop", g); } catch (e) {} }));
   setG(g);
