@@ -15,8 +15,8 @@
   --surface: rgba(30,24,10,.035); --surface-2: rgba(30,24,10,.065);
   --border: rgba(30,24,10,.11);
   --text: #18161c; --muted: #5f5b63;
-  --accent: #eaa543; --accent-text: #a35d0e; --accent-2: #d0573a;
-  --ok: #1d9a63; --warn: #c2482c;
+  --accent: #eaa543; --accent-text: #95530b; --accent-2: #d0573a;
+  --ok: #0f6340; --warn: #ad3c22;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 90px; }
