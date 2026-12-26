@@ -214,6 +214,10 @@
   .viec-cot li + li { border-top: 1px solid var(--border); }
   .viec-cot li a { display: flex; align-items: center; gap: 18px; padding: 15px 14px; border-radius: 12px; transition: background .2s; }
   .viec-cot li a:hover { background: var(--surface-2); }
+  .viec-nhieu { display: flex; align-items: center; gap: 18px; padding: 10px 14px; }
+  .viec-chu .mon-khac { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; }
+  .viec-cot .mon-khac a { display: inline-block; padding: 5px 13px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--accent-text); font-size: 14.5px; font-weight: 600; }
+  .viec-cot .mon-khac a:hover { border-color: var(--accent); }
   .kh { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 13%, transparent); transition: background .2s, color .2s; }
   .viec-cot li a:hover .kh { background: var(--accent); color: var(--on-accent); }
   .viec-chu b { display: block; font-size: 17.5px; font-weight: 600; line-height: 1.35; }
@@ -233,7 +237,7 @@
   @media (max-width: 860px) { .viec, .bo-de { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .viec { gap: 16px; margin-top: 24px; } .viec-cot { padding: 22px 8px 8px; } .viec-cot h3 { font-size: 24px; } .viec-cot > p { padding-bottom: 10px; }
-    .viec-cot li a { gap: 14px; padding: 12px; } .kh { width: 46px; height: 46px; font-size: 18px; }
+    .viec-cot li a { gap: 14px; padding: 12px; } .viec-nhieu { gap: 14px; padding: 12px; } .viec-chu .mon-khac { gap: 6px; } .viec-cot .mon-khac a { padding: 9px 10px; font-size: 14px; } .kh { width: 46px; height: 46px; font-size: 18px; }
     .bo-de { gap: 14px; } .bo-de a { grid-template-columns: 112px 1fr; gap: 18px; padding: 16px; align-items: start; } .bo-chu b { font-size: 20px; } .bo-chu span { font-size: 14px; margin: 8px 0 10px; } .bo-chu u { font-size: 14.5px; }
     .dap-an { right: -4px; bottom: 30px; font-size: 12.5px; padding: 11px 14px; }
   }
@@ -489,8 +493,8 @@
         <p>Ra đề và chuẩn bị bài dạy</p>
         <ul>
           <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener"><span class="kh" aria-hidden="true">√x</span><span class="viec-chu"><b>Tạo đề kiểm tra Toán</b><span>Lớp 1 đến 12, giữa kì và cuối kì, nhiều mã đề</span></span></a></li>
-          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener"><span class="kh" aria-hidden="true"><i>F</i></span><span class="viec-chu"><b>Tạo đề Vật lí</b><span>Lớp 6 đến 12, có đáp án và ma trận</span></span></a></li>
-          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener"><span class="kh" aria-hidden="true" style="font-size:17px">H₂O</span><span class="viec-chu"><b>Tạo đề Hoá học</b><span>Lớp 6 đến 12, có đáp án và ma trận</span></span></a></li>
+          <li><div class="viec-nhieu"><span class="kh" aria-hidden="true" style="font-size:17px">H₂O</span><span class="viec-chu"><b>Tạo đề môn khác, lớp 6 đến 12</b><span class="mon-khac"><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener">Vật lí</a><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener">Hoá học</a><a href="https://congdh24p1999-blip.github.io/phieu-toan/sinh-hoc.html" target="_blank" rel="noopener">Sinh học</a></span></span></div></li>
+          <li><a href="https://congdh24p1999-blip.github.io/phieu-toan/khoa-hoc-tu-nhien.html" target="_blank" rel="noopener"><span class="kh" aria-hidden="true" style="font-size:13px;letter-spacing:0">KHTN</span><span class="viec-chu"><b>Tạo đề Khoa học tự nhiên</b><span>Lớp 6 đến 9, đề chung Lí, Hoá, Sinh</span></span></a></li>
           <li><a href="cong-cu/soan-bai.html"><span class="kh" aria-hidden="true">A4</span><span class="viec-chu"><b>Soạn giáo án và slide</b><span>Giáo án Word, slide, phiếu học tập. Bản dùng thử</span></span></a></li>
         </ul>
       </div>
@@ -635,7 +639,7 @@
           <a href="#contact" data-lien-he aria-label="Gửi tin nhắn"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.4 2L12 12.2 19.6 7H4.4zM20 8.8l-8 5.5-8-5.5V17h16z"/></svg></a>
         </div>
       </div>
-      <div><h3>Xưởng đề</h3><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Toán</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener">Vật lí</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener">Hoá học</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
+      <div><h3>Xưởng đề</h3><ul><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/" target="_blank" rel="noopener">Toán</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/vat-li.html" target="_blank" rel="noopener">Vật lí</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/hoa-hoc.html" target="_blank" rel="noopener">Hoá học</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/sinh-hoc.html" target="_blank" rel="noopener">Sinh học</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/khoa-hoc-tu-nhien.html" target="_blank" rel="noopener">Khoa học tự nhiên</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/huong-dan.html" target="_blank" rel="noopener">Hướng dẫn</a></li><li><a href="https://congdh24p1999-blip.github.io/phieu-toan/can-cu.html" target="_blank" rel="noopener">Căn cứ và phương pháp</a></li></ul></div>
       <div><h3>Trên trang này</h3><ul><li><a href="cong-cu/">Tất cả công cụ</a></li><li><a href="bai-viet/">Tất cả bài viết</a></li><li><a href="co-gi-moi.html">Có gì mới</a></li><li><a href="chinh-sach-bao-mat.html">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung.html">Điều khoản sử dụng</a></li></ul></div>
     </div>
     <div class="copy"><span>© <span id="year"></span> Thành Công</span></div>
