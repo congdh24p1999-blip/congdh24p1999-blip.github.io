@@ -6,5 +6,6 @@ body{padding-bottom:40px}.khu{max-width:1120px;margin:0 auto;padding:0 24px}
 .khoi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 26px 24px;margin-top:20px}.khoi h2{font-size:1.35rem;margin:0 0 12px}.tim input{width:100%;height:50px;font:inherit;font-size:16px;border:1px solid var(--edge);border-radius:10px;padding:0 16px;color:var(--ink)}
 .kq2{list-style:none;margin:10px 0 0;padding:0}.kq2 a{display:grid;grid-template-columns:78px 1fr;gap:4px 14px;padding:10px 4px;min-height:48px;align-items:center;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.kq2 a:hover b{text-decoration:underline}.kq2 i{font-style:normal;font-weight:700;font-size:.9rem}.kq2 .toan,.sotb .toan{color:#1f55b5}.kq2 .ly,.sotb .ly{color:#0b6474}.kq2 small{color:var(--soft);display:block;font-size:.9rem}.kq2 b{font-weight:600}
 .chan{color:var(--soft);font-size:.95rem;margin:18px 0 0}.chan a{color:#2b4a8b}#so-bang a{color:#2b4a8b}
+.doimon.lop{width:max-content;margin:18px 0 0}.doimon.lop+.dau{padding-top:16px}.mon.mot{grid-template-columns:1fr}.chuong .tiles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
 @media(max-width:760px){.khu{padding:0 14px}.dau{padding:20px 0 16px}.mon{grid-template-columns:1fr;gap:14px}.the{padding:18px 18px 18px}.the svg{height:84px}.khoi{padding:18px 16px}}
-@media print{.mon,.tim,.dau .btn,.khoi .bact,.chan{display:none}.khoi{border:0;padding:0}}
+@media print{.mon,.chuong,.tim,.dau .btn,.khoi .bact,.chan{display:none}.khoi{border:0;padding:0}}
