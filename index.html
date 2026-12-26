@@ -218,9 +218,6 @@
   .viec-cot li a:hover .kh { background: var(--accent); color: var(--on-accent); }
   .viec-chu b { display: block; font-size: 17.5px; font-weight: 600; line-height: 1.35; }
   .viec-chu span { display: block; font-size: 14.5px; line-height: 1.45; color: var(--muted); margin-top: 2px; }
-  .viec-rong { display: flex; align-items: center; gap: 18px; margin-top: 24px; padding: 20px 32px; border-radius: 20px; background: var(--bg); border: 1px solid var(--border); transition: border-color .2s; }
-  .viec-rong:hover { border-color: color-mix(in srgb, var(--accent) 60%, transparent); }
-  .viec-rong:hover .kh { background: var(--accent); color: var(--on-accent); }
   .viec-them { margin-top: 24px; color: var(--muted); }
   .viec-them a, .bo-phu a { color: var(--accent-text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .bo-de { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
@@ -236,7 +233,6 @@
   @media (max-width: 860px) { .viec, .bo-de { grid-template-columns: 1fr; } }
   @media (max-width: 640px) {
     .viec { gap: 16px; margin-top: 24px; } .viec-cot { padding: 22px 8px 8px; } .viec-cot h3 { font-size: 24px; } .viec-cot > p { padding-bottom: 10px; }
-    .viec-rong { gap: 14px; margin-top: 16px; padding: 18px 20px; }
     .viec-cot li a { gap: 14px; padding: 12px; } .kh { width: 46px; height: 46px; font-size: 18px; }
     .bo-de { gap: 14px; } .bo-de a { grid-template-columns: 112px 1fr; gap: 18px; padding: 16px; align-items: start; } .bo-chu b { font-size: 20px; } .bo-chu span { font-size: 14px; margin: 8px 0 10px; } .bo-chu u { font-size: 14.5px; }
     .dap-an { right: -4px; bottom: 30px; font-size: 12.5px; padding: 11px 14px; }
@@ -509,8 +505,6 @@
         </ul>
       </div>
     </div>
-    <!-- Cẩm nang văn phòng: thêm 26/12/2026, để riêng một hàng vì cột Thầy cô đã đủ 4 dòng -->
-    <a class="viec-rong" href="cong-cu/cam-nang-van-phong.html"><span class="kh" aria-hidden="true">W</span><span class="viec-chu"><b>Cẩm nang văn phòng cho thầy cô</b><span>54 mẫu Word, Excel, PowerPoint: công văn, biên bản, đề thi, bảng điểm, slide. Sửa vài ô rồi tải về</span></span></a>
     <p class="viec-them">Các công cụ này đều miễn phí. <a href="cong-cu/">Xem mọi công cụ</a></p>
   </div>
 </section>
