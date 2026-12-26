@@ -526,9 +526,10 @@ document.addEventListener('change',e=>{const i=e.target.closest('.dn input');if(
 function order(o){ord=o==='tt'?'tt':'kip';$$('.od button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.o===ord));$('#o-tt').hidden=ord!=='tt';$('#o-kip').hidden=ord!=='kip';$('.flt').hidden=ord!=='tt';const g=$('.cg');if(g)g.hidden=false;prog()}
 $$('.od button').forEach(b=>b.onclick=()=>{order(b.dataset.o);LS.set(DL.LS+'-xep',ord)});
 $$('.flt button').forEach(b=>b.onclick=()=>{$$('.flt button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.grp').forEach(g=>g.hidden=b.dataset.f!=='all'&&g.dataset.g!==b.dataset.f)});
-/* ngay tung tuan, nghi hai tuan sat Tet 6/2/2027 */
-function ngay(){const i=$('#bd'),d=new Date((i.value||'2026-12-28')+'T00:00');if(isNaN(d))return;const f=x=>x.getDate()+'/'+(x.getMonth()+1),A=new Date(2027,0,31),B=new Date(2027,1,14);$$('[data-w]').forEach(s=>{while(d>A&&d<=B)d.setDate(d.getDate()+7);s.textContent=f(d);d.setDate(d.getDate()+7)})}
-{const i=$('#bd'),v=LS.get(DL.LS+'-bd',null);if(v)i.value=v;i.onchange=()=>{LS.set(DL.LS+'-bd',i.value);ngay()};ngay()}
+/* ngay tung tuan, bo qua tuan bat dau trong ky nghi Tet */
+function ngay(){const D0=(id,m)=>{const d=new Date(($(id).value||m)+'T00:00');return isNaN(d)?new Date(m+'T00:00'):d},d=D0('#bd','2026-12-28'),a=D0('#t1','2027-02-01'),b=D0('#t2','2027-02-14'),f=x=>x.getDate()+'/'+(x.getMonth()+1);let bo=0,cuoi=d;const sai=a>b;$$('[data-w]').forEach(s=>{while(!sai&&d>=a&&d<=b){d.setDate(d.getDate()+7);bo++}s.textContent=f(d);cuoi=new Date(d);d.setDate(d.getDate()+7)});
+ $('#bdh').textContent=sai?'Ngày bắt đầu nghỉ đang sau ngày kết thúc nên chưa trừ tuần nghỉ.':`Tuần cuối bắt đầu ${f(cuoi)}/${cuoi.getFullYear()}${bo?`, đã bỏ ${bo} tuần nghỉ`:''}.`}
+[['#bd','-bd'],['#t1','-t1'],['#t2','-t2']].forEach(([id,k])=>{const i=$(id),v=LS.get(DL.LS+k,null);if(v)i.value=v;i.onchange=()=>{LS.set(DL.LS+k,i.value);ngay()}});ngay();
 function veLai(){prog();route()}
 /* in */
 document.addEventListener('click',e=>{const b=e.target.closest('.pr');if(!b)return;const hs=b.dataset.p==='hs';document.body.classList.toggle('hs',hs);const op=$$('.page:not([hidden]) details').filter(d=>d.open===hs);op.forEach(d=>d.open=!hs);So.inra();op.forEach(d=>d.open=hs);document.body.classList.remove('hs')});
