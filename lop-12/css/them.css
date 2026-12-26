@@ -25,6 +25,12 @@ ul.st{display:block;min-width:0;margin:2px 0 6px;padding-left:20px}ul.st li{marg
 @media screen and (min-width:681px){.q.ds .dsl li{padding:13px 0}}
 @media print{.q.ds .dsl .tf{margin:0 0 0 8px}html,body,.wrap,main,.page,.page .pt,.page .pt>:last-child,.page .q:last-child{padding-bottom:0!important;margin-bottom:0!important;min-height:0!important}}
 .tet{gap:8px 14px}.tet label{display:flex;align-items:center;gap:10px}#bdh{color:var(--soft);margin:-2px 0 14px}@media print{.tet{display:none}}
+/* Vat li 12 */
+.nu{white-space:nowrap;font-family:"STIX Two Text","EMF","Times New Roman",serif}.nu>.ss{text-align:right;margin:0 1px 0 0}.wq .ss>sup,.wq .ss>sub{font-size:.7em;line-height:1.15}
+.vec{position:relative;display:inline-block;padding-top:.38em;line-height:1;white-space:nowrap}.vec::before{content:"";position:absolute;left:.04em;right:.14em;top:.17em;border-top:.065em solid currentColor}.vec::after{content:"";position:absolute;right:-.02em;top:.055em;border-left:.27em solid currentColor;border-top:.15em solid transparent;border-bottom:.15em solid transparent}
+
+svg .fx{fill:var(--x);fill-opacity:.17}svg .fa{fill:var(--a);fill-opacity:.17}svg .fgz{fill:#8794b3;fill-opacity:.35}svg .o{fill:#fff;stroke:#a9b5d0}svg .ob{fill:#eef1f8;stroke:none}svg .bigz{font-size:26px;font-weight:600;fill:var(--ink)}
+.vc{position:relative;display:inline-block;padding-top:.5em;line-height:1;white-space:nowrap;font-family:"STIX Two Text","EMF",serif}.vc::before{content:"";position:absolute;left:.06em;right:.18em;top:.28em;border-top:.065em solid currentColor}.vc::after{content:"";position:absolute;right:.02em;top:calc(.28em - .17em);border-left:.3em solid currentColor;border-top:.2em solid transparent;border-bottom:.2em solid transparent}
 /* phan rieng cua trang web gop hai mon */
 .bar .brand{white-space:nowrap}.doimon{display:flex;gap:4px;background:#e6eaf2;border-radius:10px;padding:4px}.doimon a{display:flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:7px;font-weight:600;font-size:.95rem;color:var(--soft);text-decoration:none;white-space:nowrap}.doimon a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 2px #1d243326}
 .toc .doimon{display:none;margin-bottom:10px}.toc .doimon a{flex:1;justify-content:center;border-radius:7px}
