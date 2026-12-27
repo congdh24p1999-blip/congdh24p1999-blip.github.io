@@ -3,7 +3,14 @@
 (function (root) {
   const isNode = typeof module !== 'undefined' && module.exports;
   const lib = n => (isNode ? require({ docx: 'docx', PptxGenJS: 'pptxgenjs', ExcelJS: 'exceljs', JSZip: 'jszip' }[n]) : root[n]);
+  // Ghi rõ kiểu giãn dòng "nhiều lần dòng đơn" cho mọi đoạn: thiếu nó, một số phần mềm hiểu 240 là 12 pt cố định và các dòng dính nhau.
+  let _dx = null;
+  const libDocx = () => { const G = lib('docx'); if (_dx && _dx._goc === G) return _dx;
+    class Paragraph extends G.Paragraph { constructor(o) { super(o && o.spacing && o.spacing.line && !o.spacing.lineRule ? Object.assign({}, o, { spacing: Object.assign({}, o.spacing, { lineRule: G.LineRuleType.AUTO }) }) : o); } }
+    _dx = Object.assign({}, G, { Paragraph, _goc: G }); return _dx; };
   const FONT = 'Times New Roman';
+  // Giãn dòng của nội dung: dòng đơn, trong khoảng dòng đơn đến 1,5 dòng của Nghị định 30/2020/NĐ-CP.
+  const GD = 240;
   const lines = s => String(s || '').split(/\r?\n/).map(x => x.replace(/\s+$/, '')).filter(x => x.trim() !== '');
   const today = () => { const d = new Date(); return { d: d.getDate(), m: d.getMonth() + 1, y: d.getFullYear() }; };
   const pad = n => String(n).padStart(2, '0');
@@ -19,16 +26,19 @@
   // Đọc danh sách sinh viên: mỗi dòng "Mã<Tab hoặc , hoặc ;>Họ tên" hoặc chỉ "Họ tên"
   function docDS(s) {
     return lines(s).map(l => {
-      const p = l.split(/\t|;|,/).map(x => x.trim()).filter(Boolean);
-      if (p.length >= 2) return { ma: p[0], ten: p.slice(1).join(' ') };
-      return { ma: '', ten: p[0] };
+      // Có dấu Tab thì chỉ tách theo Tab, nhờ vậy điểm viết "7,5" không bị cắt đôi. Các ô sau họ tên là điểm hoặc V, P.
+      const q = (/\t/.test(l) ? l.replace(/^\t+/, '').split('\t') : l.split(/;|,/)).map(x => x.trim()), so = x => /^(\d{1,3}([.,]\d+)?|[VPvp]\d*)$/.test(x); let k = q.length;
+      if (/\t/.test(l)) for (let i = q.length - 1; i >= 2 && (so(q[i]) || q[i] === ''); i--) k = i;
+      const p = q.slice(0, k).filter(Boolean), diem = q.slice(k);
+      if (p.length >= 2) return { ma: p[0], ten: p.slice(1).join(' '), diem };
+      return { ma: '', ten: p[0] || '', diem };
     });
   }
 
   /* ---------- WORD ---------- */
-  function W() {
-    const D = lib('docx');
-    const run = (text, o = {}) => new D.TextRun({ text, font: FONT, size: (o.size || 14) * 2, bold: !!o.b, italics: !!o.i, break: o.br, subScript: o.sub || undefined, superScript: o.sup || undefined });
+  function W(co, PH) { // co: cỡ chữ mặc định, 14 cho văn bản, 13 cho phiếu; PH: phiếu, đoạn sít hơn
+    const D = libDocx();
+    const run = (text, o = {}) => new D.TextRun({ text, font: FONT, size: (o.size || co || 14) * 2, bold: !!o.b, italics: !!o.i, break: o.br, subScript: o.sub || undefined, superScript: o.sup || undefined });
     const para = (children, o = {}) => new D.Paragraph({
       children: Array.isArray(children) ? children : [children],
       alignment: o.al || D.AlignmentType.LEFT,
@@ -37,7 +47,7 @@
     });
     const C = D.AlignmentType.CENTER, J = D.AlignmentType.JUSTIFIED;
     const SB = { style: D.BorderStyle.SINGLE, size: 4, color: '000000' }, SBc = { top: SB, bottom: SB, left: SB, right: SB };
-    const rule = (l, r) => para(run(''), { al: C, indent: { left: l, right: r }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: '000000', space: 1 } }, after: 60 });
+    const rule = (l, r) => new D.Paragraph({ children: [run('')], alignment: C, indent: { left: l, right: r }, border: { bottom: { style: D.BorderStyle.SINGLE, size: 6, color: '000000', space: 1 } }, spacing: { before: 0, after: 80, line: 70, lineRule: 'exact' } });
     const NB = { top: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, bottom: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, left: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, right: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideHorizontal: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' }, insideVertical: { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' } };
     const cell = (kids, w) => new D.TableCell({ children: kids, width: { size: w, type: D.WidthType.DXA }, borders: { top: NB.top, bottom: NB.bottom, left: NB.left, right: NB.right } });
     const grid = (cols, widths) => new D.Table({ margins: { top: 0, bottom: 0, left: 0, right: 0 }, rows: [new D.TableRow({ cantSplit: true, children: cols.map((k, i) => cell(k, widths[i])) })], width: { size: widths.reduce((a, b) => a + b, 0), type: D.WidthType.DXA }, columnWidths: widths, borders: NB, layout: D.TableLayoutType.FIXED });
@@ -50,11 +60,19 @@
     const doiXung = (cot, dai) => { const x = Math.max((cot - Math.max(dai, 10)) / 2, 0); return [mm(x), mm(x)]; };
     // Số trang: chữ số Ả Rập, cỡ 13-14, đứng, giữa lề trên; trang đầu không hiện số.
     const soTrang = () => ({ default: new D.Header({ children: [new D.Paragraph({ alignment: C, children: [new D.TextRun({ children: [D.PageNumber.CURRENT], font: FONT, size: 28 })] })] }), first: new D.Header({ children: [new D.Paragraph({ children: [] })] }) });
+    // Ô số 13, Phụ lục I, Nghị định 30/2020/NĐ-CP: địa chỉ, điện thoại, thư điện tử của cơ quan ở cuối trang đầu, cỡ 11, có đường kẻ trên.
+    const chanDV = d => { const L = lines(d.chanDV); return L.length ? { first: new D.Footer({ children: L.map((x, i) => new D.Paragraph({ alignment: C, border: i ? undefined : { top: { style: D.BorderStyle.SINGLE, size: 4, space: 4, color: '000000' } }, children: [new D.TextRun({ text: x.trim(), font: FONT, size: 22 })] })) }), default: new D.Footer({ children: [new D.Paragraph({ children: [] })] }) } : undefined; };
     function header(d, soDong) {
       const left = [];
-      if (d.coQuan) left.push(para(run(d.coQuan.toUpperCase(), { size: 12.5 }), { al: C }));
-      const dv = (d.donVi || 'TÊN ĐƠN VỊ').toUpperCase();
-      left.push(para(run(dv, { size: 12.5, b: true }), { al: C }));
+      // Tên dài hơn một dòng thì ngắt cho hai dòng cân nhau, không để rơi một chữ xuống dòng dưới.
+      const can = (t, max) => { t = t.trim(); if (t.length <= max || /\n/.test(t)) return t.split(/\n/);
+        // "KHOA ĐIỆN TỬ - VIỄN THÔNG": xuống dòng sau chữ KHOA để không cắt ngang tên.
+        const dau = /^(BỘ MÔN|TRUNG TÂM|PHÂN HIỆU|KHOA|PHÒNG|VIỆN|BAN|TỔ)\s+(.+)$/.exec(t); if (dau && / - /.test(t) && dau[2].length <= max) return [dau[1], dau[2]];
+        const w = t.split(/\s+/); let best = null;
+        for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length) + (/^[-,]/.test(b) || /-$/.test(a) ? 8 : 0); if (!best || m < best.m) best = { m, L: [a, b] }; } return best && best.m <= max + 3 ? best.L : [t]; };
+      if (d.coQuan) can(d.coQuan.toUpperCase(), 27).forEach(x => left.push(para(run(x, { size: 12.5 }), { al: C })));
+      const dvL = can((d.donVi || 'TÊN ĐƠN VỊ').toUpperCase(), 23), dv = dvL[dvL.length - 1];
+      dvL.forEach(x => left.push(para(run(x, { size: 12.5, b: true }), { al: C })));
       // Đường kẻ dưới tên cơ quan ban hành dài từ 1/3 đến 1/2 dòng chữ, đặt cân đối.
       left.push(rule(...doiXung(65, Math.min(dv.length * 2.95, 65) * 0.45)));
       soDong.forEach(p => left.push(p));
@@ -70,7 +88,7 @@
     // Bảng có viền: chừa lề trong ô, không cắt một dòng sang hai trang.
     const Tbl = o => new D.Table(Object.assign({ margins: { marginUnitType: D.WidthType.DXA, top: 20, bottom: 20, left: 90, right: 90 } }, o));
     // Dòng chấm để viết tay, dài hết bề rộng trang.
-    const cham = (label, o = {}) => new D.Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: o.pos || TW, leader: D.LeaderType.DOT }], spacing: { before: o.before || 0, after: o.after == null ? 80 : o.after, line: 300 }, children: [...(label ? [run(label, { size: o.size || 14, b: true })] : []), new D.TextRun({ children: [new D.Tab()], font: FONT, size: 24 })] });
+    const cham = (label, o = {}) => new D.Paragraph({ tabStops: [{ type: D.TabStopType.RIGHT, position: o.pos || TW, leader: D.LeaderType.DOT }], spacing: { before: o.before || 0, after: o.after == null ? (PH ? 50 : 80) : o.after, line: PH ? 270 : 300 }, children: [...(label ? [run(label, { size: o.size || co || 14, b: true })] : []), new D.TextRun({ children: [new D.Tab()], font: FONT, size: 24 })] });
     // Bảng từ các dòng "| ô 1 | ô 2 |", dòng đầu là tiêu đề. Bề rộng cột chia theo độ dài chữ.
     function bangDong(rows, o = {}) {
       const R = rows.map(l => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(x => x.trim())).filter(r => !r.every(c => /^:?-{2,}:?$/.test(c)));
@@ -100,10 +118,10 @@
         const dieu = /^(Điều\s+\d+\.)(.*)$/.exec(t);
         const bullet = /^[-+•]\s/.test(t);
         if (/^QUYẾT ĐỊNH\s*:?$/i.test(t)) return para(run('QUYẾT ĐỊNH:', { b: true }), { al: C, before: 120, after: 120, keepNext: true });
-        if (/^Căn cứ\b/i.test(t) || (/^(Theo|Xét) đề nghị của/i.test(t) && /^QUYẾT ĐỊNH/m.test(text))) return para(run(t, { i: true }), { al: J, after: 100, line: 276, indent: { firstLine: mm(10) } });
-        if (roman) return para(run(t, { b: true }), { al: J, after: 120, line: 276, indent: { firstLine: mm(10) }, keepNext: true });
-        if (dieu) return para([run(dieu[1], { b: true }), run(dieu[2])], { keepNext: kn, al: J, after: 120, line: 276, indent: { firstLine: mm(10) } });
-        return para(chiSo && /[A-Za-zα-ωΑ-Ω0-9)][_^][{A-Za-zÀ-ỹ0-9-]/.test(t) ? tachCT(t, {}).map(r => run(r.text, { sub: r.options.subscript, sup: r.options.superscript })) : run(bullet ? t.replace(/^[•]\s/, '- ') : t), { keepNext: kn, al: J, after: 120, line: 276, indent: { firstLine: mm(10) } });
+        if (/^Căn cứ\b/i.test(t) || (/^(Theo|Xét) đề nghị của/i.test(t) && /^QUYẾT ĐỊNH/m.test(text))) return para(run(t, { i: true }), { al: J, after: 100, line: GD, indent: { firstLine: mm(10) } });
+        if (roman) return para(run(t, { b: true }), { al: J, after: 120, line: GD, indent: { firstLine: mm(10) }, keepNext: true });
+        if (dieu) return para([run(dieu[1], { b: true }), run(dieu[2])], { keepNext: kn, al: J, after: co === 13 && PH ? 70 : 120, line: GD, indent: { firstLine: mm(10) } });
+        return para(chiSo && /[A-Za-zα-ωΑ-Ω0-9)][_^][{A-Za-zÀ-ỹ0-9-]/.test(t) ? tachCT(t, {}).map(r => run(r.text, { sub: r.options.subscript, sup: r.options.superscript })) : run(bullet ? t.replace(/^[•]\s/, '- ') : t), { keepNext: kn, al: J, after: co === 13 && PH ? 70 : 120, line: GD, indent: { firstLine: mm(10) } });
       });
     }
     function sign(d) {
@@ -116,18 +134,28 @@
       r.push(para(run(d.nguoiKy || 'Họ và tên', { b: true }), { al: C }));
       return grid([nn, r], [mm(80), TW - mm(80)]);
     }
-        return { D, run, para, C, J, rule, header, body, sign, page, mm, grid, TW, cell, NB, NBc, SBc, doiXung, soTrang, Tbl, cham, bangDong, gom };
+        return { D, run, para, C, J, rule, header, body, sign, page, mm, grid, TW, cell, NB, NBc, SBc, doiXung, soTrang, chanDV, Tbl, cham, bangDong, gom };
   }
   // Các mẫu ở Phụ lục III kết thúc phần nội dung bằng ký hiệu "/." ngay sau dấu chấm của câu cuối.
   function ketThuc(text) { const L = String(text || '').split(/\r?\n/); let i = L.length - 1; while (i >= 0 && !L[i].trim()) i--;
     if (i < 0 || /\/\.\s*$/.test(L[i]) || /^\s*\|/.test(L[i])) return text; L[i] = L[i].replace(/\s+$/, '').replace(/[;,:]$/, '.'); if (!/[.!?]$/.test(L[i])) L[i] += '.'; L[i] += '/.'; return L.join('\n'); }
-  function pack(doc) { const D = lib('docx'); return isNode ? D.Packer.toBuffer(doc) : D.Packer.toBlob(doc); }
+  function pack(doc) { const D = libDocx(); return isNode ? D.Packer.toBuffer(doc) : D.Packer.toBlob(doc); }
 
   // Tách phần chính và các phụ lục: mỗi dòng "PHỤ LỤC: tên phụ lục" mở một phụ lục mới.
   function tachPhuLuc(text) { const out = [{ t: '' }]; String(text || '').split(/\r?\n/).forEach(l => { const m = /^\s*PHỤ LỤC(?:\s+[IVX\d]+)?\s*[:.\-]?\s*(.*)$/.exec(l); if (m) out.push({ ten: m[1].trim(), t: '' }); else { const c = out[out.length - 1]; c.t += (c.t ? '\n' : '') + l; } }); return out; }
+  // Cỡ chữ nội dung 13 hoặc 14 đều đúng Nghị định 30/2020/NĐ-CP. Ưu tiên 14; văn bản chỉ tràn sang trang 2 vài dòng thì dùng 13 cho gọn một trang.
+  // con: phần chiều cao (pt) còn lại cho nội dung của trang đầu, sau khi trừ đầu văn bản, tên loại, khối chữ ký và chân trang.
+  const gom0 = text => { const out = []; lines(text).forEach(l => { const t = l.trim(), c = out[out.length - 1]; if (/^\|/.test(t)) { if (Array.isArray(c)) c.push(t); else out.push([t]); } else out.push(l); }); return out; };
+  function coChu(text, con) {
+    const cao = z => { const mot = 468 / (z * 0.455), dong = z * 1.15; let h = 0;
+      gom0(text).forEach(l => { if (Array.isArray(l)) { h += 14; l.forEach(r => { if (/^[\s:|-]+$/.test(r)) return; const o = r.replace(/^\||\|$/g, '').split('|').map(x => x.trim()); h += 15 * Math.max(1, ...o.map(x => Math.ceil(x.length / Math.max(68 / o.length, 6)))) + 6.5; }); } else h += Math.ceil((l.trim().length + 6) / mot) * dong + 6; });
+      return h; };
+    return cao(14) > con && cao(13) <= con + 6 ? 13 : 14; }
   // Văn bản hành chính: Công văn, Thông báo, Kế hoạch, Báo cáo, Tờ trình, Giấy mời
   function vanBan(d) {
-    const w = W(), loai = (d.loai || 'THÔNG BÁO').toUpperCase(), cv = loai === 'CÔNG VĂN';
+    const loai = (d.loai || 'THÔNG BÁO').toUpperCase(), cv = loai === 'CÔNG VĂN', nKG = lines(d.kinhGui).length, nCh = lines(d.chanDV).length;
+    const con = 771 - (cv ? 118 : 92 + 62 + ((d.trichYeu || '').length > 74 ? 16 : 0) + (d.thamQuyen ? 30 : 0)) - (nKG ? 44 + (nKG > 1 ? nKG * 19 : 0) : 0) - 17 - 26 - Math.max(107 + (d.quyenHan ? 16 : 0), 14 + 13 * lines(d.noiNhan).length) - (nCh ? 14 + (nCh - 1) * 12 : 0);
+    const w = W(coChu(tachPhuLuc(d.noiDung)[0].t, con));
     // Số nhỏ hơn 10 thêm số 0 phía trước; ký hiệu viết in hoa (Phụ lục I, Phần I, mục II.3).
     const soVB = /^\d$/.test(String(d.so || '').trim()) ? '0' + String(d.so).trim() : (d.so || '      ');
     const kh = String(d.kyHieu || '').toUpperCase().replace(/TTR/g, 'TTr');
@@ -159,21 +187,22 @@
     kids.push(w.sign(d));
     // Phụ lục: trang riêng, đánh số trang riêng, có dòng chỉ dẫn kèm theo (Phụ lục I, Nghị định 30/2020/NĐ-CP).
     const PL = phan.slice(1), tenLoai = cv ? 'Công văn' : loai.charAt(0) + loai.slice(1).toLowerCase(), noi = d.donVi || d.coQuan || '...';
-    const plSec = PL.map((p, i) => ({ properties: { page: Object.assign({}, w.page, { pageNumbers: { start: 1 } }), titlePage: true }, headers: w.soTrang(), children: [
+    const plSec = PL.map((p, i) => ({ properties: { page: Object.assign({}, w.page, { pageNumbers: { start: 1 } }), titlePage: true }, headers: w.soTrang(), footers: d.chanDV ? { first: new w.D.Footer({ children: [new w.D.Paragraph({ children: [] })] }) } : undefined, children: [
       w.para(w.run('Phụ lục' + (PL.length > 1 ? ' ' + ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'][i] : ''), { b: true }), { al: w.C }),
       w.para(w.run((p.ten || 'DANH SÁCH KÈM THEO').toUpperCase(), { b: true }), { al: w.C, before: 60 }),
       w.para(w.run(`(Kèm theo ${tenLoai} số ${String(soVB).trim() || '......'}/${kh} ${ngayChu('', d.ngay).replace(/^.*?, /, '')} của ${noi})`, { i: true }), { al: w.C, before: 60 }),
       w.rule(...w.doiXung(165, 45)), w.para(w.run(''), { after: 60 }), ...w.body(p.t)] }));
-    const doc = new w.D.Document({ creator: 'Cẩm nang văn phòng', title: loai + ' ' + (d.trichYeu || ''), styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), children: kids }, ...plSec] });
+    const doc = new w.D.Document({ creator: 'Cẩm nang văn phòng', title: loai + ' ' + (d.trichYeu || ''), styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), footers: w.chanDV(d), children: kids }, ...plSec] });
     return pack(doc);
   }
 
   function bienBan(d) {
-    const w = W();
+    const nCh = lines(d.chanDV).length, chu = ['I. THỜI GIAN', '1. Thời gian: ' + (d.thoiGian || ''), '2. Địa điểm', '3. Thành phần tham dự', '- Chủ trì', '- Thư ký', '- Thành viên: ' + (d.thanhPhan || ''), d.vang, 'II. NỘI DUNG', d.noiDung, 'III. KẾT LUẬN', d.ketLuan, 'x'.repeat(125)].filter(Boolean).join('\n');
+    const w = W(coChu(chu, 740 - 92 - 70 - 14 - 104 - 22 - 13 * lines(d.noiNhan).length - (nCh ? 14 + (nCh - 1) * 12 : 0)));
     const soBB = /^\d$/.test(String(d.so || '').trim()) ? '0' + String(d.so).trim() : (d.so || '      ');
     const so = [w.para(w.run(`Số: ${soBB}/${String(d.kyHieu || 'BB').toUpperCase()}`, { size: 13 }), { al: w.C, before: 60 })];
     const k = [w.header(d, so), w.para(w.run('BIÊN BẢN', { b: true }), { al: w.C, before: 360 }), w.para(w.run(d.tenHop || 'Họp', { b: true }), { al: w.C }), w.rule(...w.doiXung(165, Math.min((d.tenHop || 'Họp').length * 2.15, 165) * 0.42)), w.para(w.run(''), { after: 120 })];
-    const p = (t, o, kn) => w.para(Array.isArray(t) ? t : w.run(t, o || {}), { keepNext: !!kn || !!(o && o.b), al: w.J, after: 100, line: 276, indent: { firstLine: w.mm(10) } });
+    const p = (t, o, kn) => w.para(Array.isArray(t) ? t : w.run(t, o || {}), { keepNext: !!kn || !!(o && o.b), al: w.J, after: 100, line: GD, indent: { firstLine: w.mm(10) } });
     k.push(p('I. THỜI GIAN, ĐỊA ĐIỂM, THÀNH PHẦN', { b: true }));
     k.push(p([w.run('1. Thời gian: ', { b: true }), w.run(d.thoiGian || 'Bắt đầu lúc ... giờ ..., ngày ... tháng ... năm ...')]));
     k.push(p([w.run('2. Địa điểm: ', { b: true }), w.run(d.diaDiem || '...')]));
@@ -189,11 +218,11 @@
     k.push(p(`Biên bản đã được đọc lại cho các thành viên dự họp cùng nghe và thông qua. Cuộc họp kết thúc vào lúc ${d.ketThuc || '... giờ ...'} cùng ngày./.`, null, true));
     k.push(w.para(w.run('', { size: 6 }), { after: 160, keepNext: true }));
     // Mẫu 1.9 Phụ lục III: bên trái THƯ KÝ, bên phải CHỦ TỌA; Nơi nhận ở dưới khối chữ ký.
-    const col = (t, n) => [w.para(w.run(t, { b: true }), { al: w.C, keepNext: true }), w.para(w.run('(Chữ ký)', { size: 12, i: true }), { al: w.C, after: 1100, keepNext: true }), w.para(w.run(n || '', { b: true }), { al: w.C, keepNext: true })];
+    const col = (t, n) => [w.para(w.run(t, { b: true }), { al: w.C, keepNext: true }), w.para(w.run('(Chữ ký)', { size: 12, i: true }), { al: w.C, after: 900, keepNext: true }), w.para(w.run(n || '', { b: true }), { al: w.C, keepNext: true })];
     k.push(w.grid([col('THƯ KÝ', d.thuKyTen || ''), col('CHỦ TỌA', d.chuTriTen || '')], [w.TW / 2, w.TW / 2]));
     k.push(w.para(w.run('Nơi nhận:', { size: 12, b: true, i: true }), { before: 160, keepNext: true }));
     (lines(d.noiNhan).length ? lines(d.noiNhan) : ['- ...;', '- Lưu: VT, Hồ sơ.']).forEach((x, i, A) => k.push(w.para(w.run(/^-/.test(x.trim()) ? x.trim() : '- ' + x.trim(), { size: 11 }), { keepNext: i < A.length - 1 })));
-    const doc = new w.D.Document({ creator: 'Cẩm nang văn phòng', title: 'Biên bản ' + (d.tenHop || ''), styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), children: k }] });
+    const doc = new w.D.Document({ creator: 'Cẩm nang văn phòng', title: 'Biên bản ' + (d.tenHop || ''), styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), footers: w.chanDV(d || {}), children: k }] });
     return pack(doc);
   }
 
@@ -216,18 +245,17 @@
     const q = text => gomPA(lines(text)).flatMap(l => {
       if (Array.isArray(l)) return l[0].startsWith('|') ? [w.bangDong(l, { rong: RONG, size: 12.5 }), w.para(w.run('', { size: 6 }))] : dongPA(w, l, RONG);
       const t = l.trim(), m = /^(Câu\s*\d+\s*(\([^)]*\))?\s*[:.]?)(.*)$/i.exec(t);
-      if (m) return w.para([w.run(m[1], { size: 13, b: true }), w.run(m[3], { size: 13 })], { al: w.J, before: 160, after: 60, line: 276, keepNext: true });
+      if (m) return w.para([w.run(m[1], { size: 13, b: true }), w.run(m[3], { size: 13 })], { al: w.J, before: 120, after: 40, line: GD, keepNext: true });
       if (/^[A-Fa-f][.)]\s/.test(t)) return w.para(w.run(t, { size: 13 }), { indent: { left: w.mm(10) }, after: 40 });
-      return w.para(w.run(t, { size: 13 }), { al: w.J, after: 60, line: 276 });
+      return w.para(w.run(t, { size: 13 }), { al: w.J, after: 60, line: GD });
     });
     k.push(...q(d.cauHoi || 'Câu 1 (... điểm): ...'));
-    k.push(w.para(w.run('--- HẾT ---', { size: 13, b: true }), { al: C, before: 240, after: 120 }));
-    k.push(w.para(w.run('Cán bộ coi thi không giải thích gì thêm.', { size: 12, i: true }), { al: C, after: 240 }));
+    k.push(w.para(w.run('--- HẾT ---', { size: 13, b: true }), { al: C, before: 160, after: 60, keepNext: true }));
+    k.push(w.para(w.run('Cán bộ coi thi không giải thích gì thêm.', { size: 12, i: true }), { al: C, after: 120, keepNext: true }));
     const col = t => [w.para(w.run(t, { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 1100 })];
     k.push(w.grid([col('NGƯỜI RA ĐỀ'), col('DUYỆT CỦA BỘ MÔN')], [w.TW / 2, w.TW / 2]));
     if (d.dapAn && d.dapAn.trim()) {
-      k.push(new w.D.Paragraph({ children: [new w.D.PageBreak()] }));
-      k.push(w.para(w.run('ĐÁP ÁN VÀ THANG ĐIỂM', { size: 14, b: true }), { al: C, after: 60 }));
+      k.push(new w.D.Paragraph({ pageBreakBefore: true, alignment: C, spacing: { after: 60, line: GD }, children: [w.run('ĐÁP ÁN VÀ THANG ĐIỂM', { size: 14, b: true })] }));
       k.push(w.para(w.run((d.hocPhan || '') + (d.maDe ? ' · Mã đề ' + d.maDe : ''), { size: 13, i: true }), { al: C, after: 200 }));
       k.push(...q(d.dapAn));
     }
@@ -250,18 +278,18 @@
     k.push(w.para(w.run((d.donVi || 'TÊN KHOA').toUpperCase(), { size: 12, b: true })));
     k.push(w.para(w.run('PHIẾU CHẤM ' + (d.tenBai || 'BÀI TẬP LỚN').toUpperCase(), { size: 14, b: true }), { al: C, before: 240 }));
     if (d.hocPhan) k.push(w.para(w.run('Học phần: ' + d.hocPhan + (d.lop ? '   ·   Lớp: ' + d.lop : ''), { size: 13 }), { al: C, after: 200 }));
-    k.push(w.para(w.run('Họ và tên sinh viên (hoặc nhóm): .......................................................................', { size: 13 }), { after: 80 }));
-    k.push(w.para(w.run('Mã sinh viên: ..................................   Đề tài: ......................................................', { size: 13 }), { after: 200 }));
-    const rows = lines(d.tieuChi).map(l => { const p = l.split(/\t|\|/).map(x => x.trim()); return { t: p[0], m: p[1] || '' }; });
-    const tong = rows.reduce((a, r) => a + (parseFloat(String(r.m).replace(',', '.')) || 0), 0);
+    k.push(w.para(w.run('Họ và tên sinh viên (hoặc nhóm): ' + (d.sv || '.......................................................................'), { size: 13 }), { after: 80 }));
+    k.push(w.para(w.run('Mã sinh viên: ' + (d.maSV || '..................................') + '   Đề tài: ' + (d.deTai || '......................................................'), { size: 13 }), { after: 200 }));
+    const rows = lines(d.tieuChi).map(l => { const p = l.split(/\t|\|/).map(x => x.trim()); return { t: p[0], m: p[1] || '', c: p[2] || '', n: p[3] || '' }; });
+    const cham = rows.filter(r => r.c).reduce((a, r) => a + (parseFloat(r.c.replace(',', '.')) || 0), 0), tong = rows.reduce((a, r) => a + (parseFloat(String(r.m).replace(',', '.')) || 0), 0);
     const W5 = [w.mm(14), w.mm(76), w.mm(22), w.mm(22), w.TW - w.mm(134)];
     const tc = (t, i, o = {}) => new D.TableCell({ width: { size: W5[i], type: D.WidthType.DXA }, borders: w.SBc, shading: o.fill ? { type: D.ShadingType.CLEAR, color: 'auto', fill: 'E6E6E2' } : undefined, children: [w.para(w.run(String(t), { size: 12.5, b: !!o.b }), { al: o.al || (i === 1 || i === 4 ? D.AlignmentType.LEFT : C), before: 60, after: 60 })] });
     const trs = [new D.TableRow({ cantSplit: true, tableHeader: true, children: ['STT', 'Tiêu chí', 'Điểm tối đa', 'Điểm chấm', 'Nhận xét'].map((t, i) => tc(t, i, { b: true, fill: true, al: C })) })];
-    rows.forEach((r, i) => trs.push(new D.TableRow({ cantSplit: true, children: [tc(i + 1, 0), tc(r.t, 1), tc(r.m, 2), tc('', 3), tc('', 4)] })));
-    trs.push(new D.TableRow({ cantSplit: true, children: [tc('', 0), tc('Tổng cộng', 1, { b: true }), tc(tong ? String(Math.round(tong * 100) / 100).replace('.', ',') : '', 2, { b: true }), tc('', 3), tc('', 4)] }));
+    rows.forEach((r, i) => trs.push(new D.TableRow({ cantSplit: true, children: [tc(i + 1, 0), tc(r.t, 1), tc(r.m, 2), tc(r.c, 3), tc(r.n, 4)] })));
+    trs.push(new D.TableRow({ cantSplit: true, children: [tc('', 0), tc('Tổng cộng', 1, { b: true }), tc(tong ? String(Math.round(tong * 100) / 100).replace('.', ',') : '', 2, { b: true }), tc(rows.some(r => r.c) ? String(Math.round(cham * 100) / 100).replace('.', ',') : '', 3, { b: true }), tc('', 4)] }));
     k.push(w.Tbl({ rows: trs, width: { size: w.TW, type: D.WidthType.DXA }, columnWidths: W5, layout: D.TableLayoutType.FIXED }));
     k.push(w.para(w.run('Nhận xét chung:', { size: 13, b: true }), { before: 240, after: 80 }));
-    for (let i = 0; i < 3; i++) k.push(w.cham());
+    if (d.nhanXet) lines(d.nhanXet).forEach(x => k.push(w.para(w.run(x, { size: 13 }), { al: w.J, after: 60 }))); else for (let i = 0; i < 3; i++) k.push(w.cham());
     const r = [w.para(w.run(ngayChu(d.diaDanh, d.ngay), { size: 13, i: true }), { al: C, before: 200 }), w.para(w.run('GIẢNG VIÊN CHẤM', { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 1100 }), w.para(w.run(d.gv || '', { size: 13, b: true }), { al: C })];
     k.push(w.grid([[w.para(w.run(''))], r], [w.TW / 2, w.TW / 2]));
     const doc = new D.Document({ creator: 'Cẩm nang văn phòng', title: 'Phiếu chấm ' + (d.tenBai || ''), styles: { default: { document: { run: { font: FONT, size: 26 } } } }, sections: [{ properties: { page: w.page }, children: k }] });
@@ -281,7 +309,7 @@
         ...rows.map(r => new D.TableRow({ cantSplit: true, children: widths.map((wd, i) => cellT(r[i], wd, { b: !head && i === 0 })) }))] });
     const split = s => lines(s).map(l => l.split(/\t|\|/).map(x => x.trim()));
     const sec = t => k.push(w.para(w.run(t, { b: true }), { before: 240, after: 100, keepNext: true }));
-    const txt = s => lines(s).forEach(l => k.push(w.para(w.run(l.trim(), { size: 13 }), { al: w.J, after: 80, line: 276, indent: { firstLine: w.mm(10) } })));
+    const txt = s => lines(s).forEach(l => k.push(w.para(w.run(l.trim(), { size: 13 }), { al: w.J, after: 80, line: GD, indent: { firstLine: w.mm(10) } })));
     sec('1. Thông tin chung về học phần');
     k.push(tbl(null, W2, [
       ['Tên học phần (tiếng Việt)', d.tenHP], ['Tên học phần (tiếng Anh)', d.tenEN], ['Mã học phần', d.maHP], ['Số tín chỉ', d.soTC],
@@ -517,6 +545,7 @@
     for (let i = 0; i < n; i++) {
       const r = first + i, row = ws.getRow(r), sv = ds[i] || { ma: '', ten: '' }, [ho, ten] = tachTen(sv.ten);
       row.getCell(1).value = i + 1; row.getCell(2).value = sv.ma; row.getCell(3).value = ho; row.getCell(4).value = ten;
+      (sv.diem || []).slice(0, 3).forEach((v, j) => { const x = soVN(v); if (isFinite(x)) row.getCell(5 + j).value = x; });
       row.getCell(8).value = { formula: `IF(COUNT(E${r}:G${r})<3,"",ROUND(E${r}*$E$6+F${r}*$F$6+G${r}*$G$6,1))` };
       row.getCell(9).value = { formula: `IF(H${r}="","",IF(H${r}>=8.5,"A",IF(H${r}>=7,"B",IF(H${r}>=5.5,"C",IF(H${r}>=4,"D","F")))))` };
       row.getCell(10).value = { formula: `IF(I${r}="","",IF(I${r}="A",4,IF(I${r}="B",3,IF(I${r}="C",2,IF(I${r}="D",1,0)))))` };
@@ -525,12 +554,12 @@
       [5, 6, 7].forEach(c => { row.getCell(c).numFmt = '0.0'; row.getCell(c).dataValidation = { type: 'decimal', operator: 'between', formulae: [0, 10], allowBlank: true, showErrorMessage: true, errorTitle: 'Điểm không hợp lệ', error: 'Nhập điểm từ 0 đến 10.' }; });
       row.getCell(8).numFmt = '0.0';
     }
-    ws.addConditionalFormatting({ ref: `J${first}:J${last}`, rules: [{ type: 'containsText', operator: 'containsText', text: 'Không', style: { font: { color: { argb: 'FFB00020' }, bold: true } } }] });
+    ws.addConditionalFormatting({ ref: `K${first}:K${last}`, rules: [{ type: 'containsText', operator: 'containsText', text: 'Không', style: { font: { color: { argb: 'FFB00020' }, bold: true } } }] });
     let s = last + 2;
     const sum = (label, f, fmt) => { ws.getCell(`C${s}`).value = label; ws.getCell(`C${s}`).font = { name: FONT, bold: true, size: 12 }; const c = ws.getCell(`E${s}`); c.value = { formula: f }; c.font = { name: FONT, size: 12 }; if (fmt) c.numFmt = fmt; s++; };
     sum('Sĩ số', `COUNTA(D${first}:D${last})`);
     sum('Đã có điểm', `COUNT(H${first}:H${last})`);
-    sum('Số sinh viên đạt', `COUNTIF(J${first}:J${last},"Đạt")`);
+    sum('Số sinh viên đạt', `COUNTIF(K${first}:K${last},"Đạt")`);
     sum('Tỷ lệ đạt (trên số đã có điểm)', `IFERROR(E${s - 1}/E${s - 2},0)`, '0.0%');
     sum('Điểm trung bình lớp', `IFERROR(AVERAGE(H${first}:H${last}),"")`, '0.00');
     ['A', 'B', 'C', 'D', 'F'].forEach(k => sum('Số điểm ' + k, `COUNTIF(I${first}:I${last},"${k}")`));
@@ -551,6 +580,7 @@
     for (let i = 0; i < n; i++) {
       const r = first + i, row = ws.getRow(r), sv = ds[i] || { ma: '', ten: '' }, [ho, ten] = tachTen(sv.ten);
       row.getCell(1).value = i + 1; row.getCell(2).value = sv.ma; row.getCell(3).value = ho; row.getCell(4).value = ten;
+      (sv.diem || []).forEach((v, j) => { const m = /^([VP])(\d*)$/i.exec(v), c = m && (m[2] ? +m[2] : j + 1); if (c >= 1 && c <= nb) row.getCell(4 + c).value = m[1].toUpperCase(); });
       row.getCell(5 + nb).value = { formula: `COUNTIF(${a}${r}:${b}${r},"V")` };
       row.getCell(6 + nb).value = { formula: `COUNTIF(${a}${r}:${b}${r},"P")` };
       for (let c = 1; c <= cols; c++) { const x = row.getCell(c); x.border = box; x.font = { name: FONT, size: 12 }; if (c !== 3 && c !== 4) x.alignment = { horizontal: 'center' }; if (c >= 5 && c <= 4 + nb) x.dataValidation = { type: 'list', allowBlank: true, formulae: ['"V,P"'], showErrorMessage: true, error: 'Chỉ ghi V hoặc P.' }; }
@@ -571,11 +601,13 @@
     title(ws, 'LỊCH CÔNG TÁC TUẦN' + (d.donVi ? ' - ' + d.donVi.toUpperCase() : ''), `Từ ngày ${f(st)} đến ngày ${f(en)}`, 7);
     head(ws, 4, ['Thứ, ngày', 'Buổi', 'Thời gian', 'Nội dung công việc', 'Địa điểm', 'Chủ trì / Thành phần', 'Ghi chú']);
     const ten = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy', 'Chủ nhật'];
+    // Mỗi dòng: thứ | buổi | giờ | nội dung | địa điểm | chủ trì | ghi chú
+    const viec = {}; lines(d.viec).forEach(l => { const p = l.split(/\t|\|/).map(x => x.trim()), t = docThu(String(p[0]).replace(/^thứ\s*/i, '').replace(/^chủ\s*nhật$/i, 'cn'))[0]; if (t == null) return; const k = t + (/^c/i.test(p[1] || '') ? 'c' : 's'); (viec[k] = viec[k] || []).push(p.slice(2)); });
     let r = 5;
     ten.forEach((t, i) => {
       const x = new Date(st); x.setDate(st.getDate() + i);
       ws.mergeCells(r, 1, r + 1, 1); const c = ws.getCell(r, 1); c.value = t + '\n' + f(x); c.alignment = { horizontal: 'center', vertical: 'middle', wrapText: true }; c.font = { name: FONT, bold: true, size: 12 };
-      ['Sáng', 'Chiều'].forEach((b, k) => { const row = ws.getRow(r + k); row.getCell(2).value = b; row.height = 36; for (let cc = 1; cc <= 7; cc++) { const y = row.getCell(cc); y.border = box; if (cc > 1) y.font = { name: FONT, size: 12 }; if (cc <= 3) y.alignment = { ...(y.alignment || {}), horizontal: 'center', vertical: 'middle', wrapText: true }; else y.alignment = { vertical: 'middle', wrapText: true }; } });
+      ['Sáng', 'Chiều'].forEach((b, k) => { const row = ws.getRow(r + k), V = viec[(i === 6 ? 0 : i + 1) + (k ? 'c' : 's')] || []; row.getCell(2).value = b; row.height = Math.max(36, 34 * V.length); for (let j = 0; j < 5; j++) if (V.some(v => v[j])) row.getCell(3 + j).value = V.map(v => v[j] || '').join('\n'); for (let cc = 1; cc <= 7; cc++) { const y = row.getCell(cc); y.border = box; if (cc > 1) y.font = { name: FONT, size: 12 }; if (cc <= 3) y.alignment = { ...(y.alignment || {}), horizontal: 'center', vertical: 'middle', wrapText: true }; else y.alignment = { vertical: 'middle', wrapText: true }; } });
       r += 2;
     });
     ws.pageSetup.fitToHeight = 1;
@@ -591,8 +623,8 @@
     const vs = lines(d.congViec); const n = Math.max(vs.length, 10);
     for (let i = 0; i < n; i++) {
       const r = 5 + i, row = ws.getRow(r); row.getCell(1).value = i + 1;
-      if (vs[i]) { const p = vs[i].split(/\t|;/).map(x => x.trim()); row.getCell(2).value = p[0]; if (p[1]) row.getCell(3).value = p[1]; }
-      row.getCell(6).value = 'Chưa làm';
+      if (vs[i]) { const p = vs[i].split(/\t|;/).map(x => x.trim()); row.getCell(2).value = p[0]; if (p[1]) row.getCell(3).value = p[1]; [p[2], p[3]].forEach((v, j) => { const x = v && docNgay(v); if (x) row.getCell(4 + j).value = new Date(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate())); }); }
+      const tt = vs[i] ? vs[i].split(/\t|;/).map(x => x.trim()) : [], pt = soVN(String(tt[5] || '').replace('%', '')); row.getCell(6).value = /^(Đang làm|Xong)$/i.test(tt[4] || '') ? tt[4] : 'Chưa làm'; if (isFinite(pt)) row.getCell(7).value = pt / 100; if (tt[6]) row.getCell(8).value = tt[6];
       for (let c = 1; c <= 8; c++) { const x = row.getCell(c); x.border = box; x.font = { name: FONT, size: 12 }; if ([1, 4, 5, 6, 7].includes(c)) x.alignment = { horizontal: 'center' }; }
       row.getCell(4).numFmt = 'dd/mm/yyyy'; row.getCell(5).numFmt = 'dd/mm/yyyy'; row.getCell(7).numFmt = '0%';
       row.getCell(6).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Chưa làm,Đang làm,Xong"'] };
@@ -799,7 +831,9 @@
     title(ws, 'LỊCH HỌC KỲ' + (d.hocPhan ? ': ' + d.hocPhan.toUpperCase() : ''), [d.lop && 'Lớp: ' + d.lop, d.hocKy && 'Học kỳ: ' + d.hocKy, L.thu.length && 'Học vào: ' + L.thu.map(t => THU[t]).join(', ')].filter(Boolean).join('   ·   ') || ' ', 6);
     ws.getCell('A3').value = `${L.weeks.length} tuần, từ ${dmy(L.weeks[0].a)} đến ${dmy(L.ketThuc)}. Số buổi học: ${L.hoc}. Buổi trùng ngày nghỉ: ${L.nghi}.`; ws.mergeCells('A3:F3'); ws.getCell('A3').font = { name: FONT, italic: true, size: 11 };
     head(ws, 4, ['Tuần', 'Từ ngày', 'Đến ngày', 'Ngày học', 'Nội dung', 'Ghi chú']);
+    const nd = lines(d.noiDung);
     L.weeks.forEach((x, i) => { const r = ws.getRow(5 + i);
+      if (nd[i]) r.getCell(5).value = nd[i].trim();
       r.getCell(1).value = x.i; r.getCell(2).value = dmy(x.a); r.getCell(3).value = dmy(x.b);
       r.getCell(4).value = x.bu.filter(b => !b.off).map(b => THU[b.x.getDay()] + ' ' + dmy(b.x).slice(0, 5)).join('\n');
       r.getCell(6).value = x.bu.filter(b => b.off).map(b => 'Nghỉ ' + THU[b.x.getDay()].toLowerCase() + ' ' + dmy(b.x).slice(0, 5) + (b.why && b.why !== 'Nghỉ' ? ' (' + b.why + ')' : '')).join('\n');
@@ -935,9 +969,10 @@
     const s2 = wb.addWorksheet('Bảng đặc tả', { pageSetup: { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: '4:4' } });
     title(s2, 'BẢNG ĐẶC TẢ ĐỀ THI' + (d.hocPhan ? ': ' + d.hocPhan.toUpperCase() : ''), 'Ghi yêu cầu cần đạt cho từng chương và mức độ. Số câu lấy từ trang Ma trận.', 5);
     head(s2, 4, ['Chương, chủ đề', 'Mức độ', 'Số câu', 'Yêu cầu cần đạt', 'Câu số trong đề']);
+    const yeu = lines(d.yeuCau).map(l => l.split(/\t|\|/).map(x => x.trim()));
     let r = 5;
     M.ch.forEach((c, i) => { const top = r; M.mu.forEach((m, j) => { const row = s2.getRow(r); row.getCell(1).value = c.t; row.getCell(2).value = m.t;
-      row.getCell(3).value = { formula: `'Ma trận'!${L(4 + j)}${r0 + i}` };
+      row.getCell(3).value = { formula: `'Ma trận'!${L(4 + j)}${r0 + i}` }; const yc = yeu[r - 5] || []; if (yc[0]) row.getCell(4).value = yc[0]; if (yc[1]) row.getCell(5).value = yc[1];
       for (let k = 1; k <= 5; k++) { const x = row.getCell(k); x.border = box; x.font = { name: FONT, size: 12 }; x.alignment = { vertical: 'top', wrapText: true, horizontal: k === 3 ? 'center' : 'left' }; } row.height = 24; r++; });
       if (nM > 1) s2.mergeCells(top, 1, r - 1, 1); });
     [30, 16, 9, 60, 16].forEach((w, i) => { s2.getColumn(i + 1).width = w; });
@@ -950,7 +985,7 @@
     k.push(w.header({ coQuan: d.coQuan, donVi: d.donVi, diaDanh: d.diaDanh, ngay: d.ngay }, []));
     k.push(w.para(w.run('BIÊN BẢN CHẤM THI', { b: true }), { al: C, before: 240 }));
     k.push(w.para(w.run('Học phần: ' + (d.hocPhan || '...'), { b: true }), { al: C, after: 240 }));
-    const line = (a, b) => k.push(w.para([w.run(a, { b: true }), w.run(b || '...')], { al: w.J, after: 80, line: 276 }));
+    const line = (a, b) => k.push(w.para([w.run(a, { b: true }), w.run(b || '...')], { al: w.J, after: 80, line: GD }));
     line('Lớp, phòng thi: ', d.lop); line('Ngày thi: ', d.ngayThi); line('Hình thức thi: ', d.hinhThuc);
     line('Thời gian chấm: ', d.thoiGian); line('Địa điểm chấm: ', d.diaDiem);
     line('Cán bộ chấm thi thứ nhất: ', d.cb1); line('Cán bộ chấm thi thứ hai: ', d.cb2);
@@ -961,8 +996,8 @@
     k.push(w.Tbl({ rows: [new D.TableRow({ cantSplit: true, tableHeader: true, children: [tc('Nội dung', 0, true), tc('Số lượng', 1, true)] }), ...rows.map(([a, b]) => new D.TableRow({ cantSplit: true, children: [tc(a, 0), tc(b == null || b === '' ? '' : b, 1)] }))], width: { size: w.TW, type: D.WidthType.DXA }, columnWidths: cw, layout: D.TableLayoutType.FIXED }));
     if (d.nhanXet && d.nhanXet.trim()) { k.push(w.para(w.run('Nhận xét về bài thi và đề thi', { b: true }), { before: 200, after: 80 })); k.push(...w.body(d.nhanXet)); }
     if (d.kienNghi && d.kienNghi.trim()) { k.push(w.para(w.run('Kiến nghị', { b: true }), { before: 160, after: 80 })); k.push(...w.body(d.kienNghi)); }
-    k.push(w.para(w.run('Biên bản được lập thành ... bản, các cán bộ chấm thi thống nhất ký tên dưới đây.', { i: true }), { al: w.J, before: 160, after: 200 }));
-    const col = (t, n) => [w.para(w.run(t, { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 1000 }), w.para(w.run(String(n || '').replace(/,.*$/, ''), { size: 13, b: true }), { al: C })];
+    k.push(w.para(w.run('Biên bản được lập thành 02 bản, các cán bộ chấm thi thống nhất ký tên dưới đây.', { i: true }), { al: w.J, before: 160, after: 200 }));
+    const col = (t, n) => [w.para(w.run(t, { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 760 }), w.para(w.run(String(n || '').replace(/,.*$/, ''), { size: 13, b: true }), { al: C })];
     const third = Math.floor(w.TW / 3);
     k.push(w.grid([col('CÁN BỘ CHẤM THỨ NHẤT', d.cb1), col('CÁN BỘ CHẤM THỨ HAI', d.cb2), col((d.chucVu || 'TRƯỞNG BỘ MÔN').toUpperCase(), d.nguoiKy)], [third, third, w.TW - 2 * third]));
     const doc = new D.Document({ creator: 'Cẩm nang văn phòng', title: 'Biên bản chấm thi ' + (d.hocPhan || ''), styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page }, children: k }] });
@@ -994,19 +1029,20 @@
 
   /* ---------- HƯỚNG DẪN ĐỒ ÁN, KHÓA LUẬN VÀ NGHIÊN CỨU KHOA HỌC ---------- */
   function hocVu() { // bộ dựng chung cho các phiếu học vụ
-    const w = W(), C = w.C, D = w.D, k = [];
-    const tieuDe = (t, sub) => { k.push(w.para(w.run(t.toUpperCase(), { b: true }), { al: C, before: 300 })); if (sub) k.push(w.para(w.run(sub, { b: true }), { al: C, after: 200 })); else k.push(w.para(w.run(''), { after: 120 })); };
-    const dong = (a, b) => k.push(b == null || b === '' ? w.cham(a) : w.para([w.run(a, { b: true }), w.run(String(b))], { al: w.J, after: 80, line: 276 }));
-    const muc = t => k.push(w.para(w.run(t, { b: true }), { before: 160, after: 80, keepNext: true }));
-    const doan = (t, trong) => { const L = lines(t); if (L.length) k.push(...w.body(t)); else for (let i = 0; i < (trong || 3); i++) k.push(w.cham()); };
+    const w = W(13, true), C = w.C, D = w.D, k = [];
+    const tieuDe = (t, sub) => { k.push(w.para(w.run(t.toUpperCase(), { b: true }), { al: C, before: 200, after: sub ? 0 : 140 })); if (sub) k.push(w.para(w.run(sub, { b: true }), { al: C, after: 160 })); };
+    let cuoi = null; // đoạn cuối trước khối chữ ký: dựng lại với "đi liền đoạn sau", tránh trang chỉ có chữ ký
+    const dong = (a, b) => { if (b == null || b === '') { k.push(w.cham(a)); return; } const t = kn => [w.para([w.run(a, { b: true }), w.run(String(b))], { al: w.J, after: 60, line: GD, keepNext: kn })]; cuoi = { i: k.length, t }; k.push(...t(false)); cuoi.n = k.length; };
+    const muc = t => k.push(w.para(w.run(t, { b: true }), { before: 120, after: 60, keepNext: true }));
+    const doan = (t, trong) => { const L = lines(t); if (L.length) { cuoi = { i: k.length, t: kn => w.body(t, kn) }; k.push(...w.body(t)); cuoi.n = k.length; } else for (let i = 0; i < (trong || 3); i++) k.push(w.cham()); };
     const bang = (hdr, rows, cwMM) => { const cw = cwMM.map(x => w.mm(x)); cw[cw.length - 1] = w.TW - cw.slice(0, -1).reduce((a, b) => a + b, 0);
       const tc = (t, i, b) => new D.TableCell({ width: { size: cw[i], type: D.WidthType.DXA }, borders: w.SBc, shading: b ? { type: D.ShadingType.CLEAR, color: 'auto', fill: 'E6E6E2' } : undefined, children: [w.para(w.run(String(t == null ? '' : t), { size: 13, b }), { al: b || /^[\d.,\s]{1,12}$/.test(String(t == null ? '' : t)) ? C : D.AlignmentType.LEFT, before: 40, after: 40 })] });
       k.push(w.Tbl({ rows: [new D.TableRow({ cantSplit: true, tableHeader: true, children: hdr.map((h, i) => tc(h, i, true)) }), ...rows.map(r => new D.TableRow({ cantSplit: true, children: hdr.map((_, i) => tc(r[i], i)) }))], width: { size: w.TW, type: D.WidthType.DXA }, columnWidths: cw, layout: D.TableLayoutType.FIXED })); };
-    const ky = (cols, d) => { const W2 = Math.floor(w.TW / Math.max(cols.length, 2)); k.push(w.para(w.run('', { size: 6 }), { before: 160, keepNext: true }));
-      const col = ([t, n]) => [w.para(w.run(t, { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 1000 }), w.para(w.run(String(n || '').replace(/,.*$/, ''), { size: 13, b: true }), { al: C })];
+    const ky = (cols, d) => { if (cuoi && cuoi.n === k.length) k.splice(cuoi.i, cuoi.n - cuoi.i, ...cuoi.t(true)); const W2 = Math.floor(w.TW / Math.max(cols.length, 2)); k.push(w.para(w.run('', { size: 6 }), { before: 160, keepNext: true }));
+      const col = ([t, n]) => [w.para(w.run(t, { size: 13, b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 760 }), w.para(w.run(String(n || '').replace(/,.*$/, ''), { size: 13, b: true }), { al: C })];
       const all = cols.length === 1 ? [[w.para(w.run(''))], col(cols[0])] : cols.map(col);
       k.push(w.grid(all, all.map((_, i) => i === all.length - 1 ? w.TW - W2 * (all.length - 1) : W2))); };
-    const xong = (title, d) => pack(new D.Document({ creator: 'Cẩm nang văn phòng', title, styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), children: k }] }));
+    const xong = (title, d) => pack(new D.Document({ creator: 'Cẩm nang văn phòng', title, styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections: [{ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), footers: w.chanDV(d || {}), children: k }] }));
     return { w, k, tieuDe, dong, muc, doan, bang, ky, xong };
   }
   // Phiếu giao đề tài đồ án, khóa luận
@@ -1034,9 +1070,9 @@
     h.muc('2. Nhận xét về hình thức trình bày'); h.doan(d.hinhThuc, 2);
     if (vai === 'HƯỚNG DẪN') { h.muc('3. Tinh thần, thái độ làm việc'); h.doan(d.thaiDo, 2); }
     h.muc((vai === 'HƯỚNG DẪN' ? '4' : '3') + '. Ưu điểm, hạn chế và câu hỏi (nếu có)'); h.doan(d.hanChe, 3);
-    const rows = lines(d.tieuChi).map(l => { const p = l.split(/\t|\|/).map(x => x.trim()); return [p[0], p[1] || '', '']; });
+    const rows = lines(d.tieuChi).map(l => { const p = l.split(/\t|\|/).map(x => x.trim()); return [p[0], p[1] || '', p[2] || '']; }), cham = rows.every(r => r[2]) ? rows.reduce((a, r) => a + (soVN(r[2]) || 0), 0) : null;
     if (rows.length) { h.muc('Chấm điểm theo tiêu chí'); const tong = rows.reduce((a, r) => a + (soVN(r[1]) || 0), 0);
-      h.bang(['Tiêu chí', 'Điểm tối đa', 'Điểm chấm'], [...rows, ['Tổng cộng', tong ? String(Math.round(tong * 100) / 100).replace('.', ',') : '', '']], [105, 30, 30]); }
+      h.bang(['Tiêu chí', 'Điểm tối đa', 'Điểm chấm'], [...rows, ['Tổng cộng', tong ? String(Math.round(tong * 100) / 100).replace('.', ',') : '', cham == null ? '' : String(Math.round(cham * 100) / 100).replace('.', ',')]], [105, 30, 30]); }
     const dn = soVN(d.diem), dc = isFinite(dn) ? docSo(String(d.diem).replace('.', ',')) : '';
     h.k.push(w.para([w.run('Điểm: ', { b: true }), w.run(isFinite(dn) ? String(d.diem).replace('.', ',') : '........'), w.run('   (Bằng chữ: ', { b: true }), w.run(dc ? dc.toLowerCase() : '...............................'), w.run(')', { b: true })], { before: 200, after: 80 }));
     const kl = d.ketLuan === 'khong' ? 'Không đồng ý' : d.ketLuan === 'co' ? 'Đồng ý' : 'Đồng ý / Không đồng ý';
@@ -1075,8 +1111,9 @@
     title(ws, 'NHẬT KÝ HƯỚNG DẪN ' + (d.loai || 'ĐỒ ÁN TỐT NGHIỆP').toUpperCase(), [d.gv && 'Giảng viên hướng dẫn: ' + d.gv, d.namHoc && 'Năm học: ' + d.namHoc].filter(Boolean).join('   ·   ') || ' ', 8);
     ws.getCell('A3').value = 'Sinh viên: ' + (d.sv || '........................') + '   ·   Mã SV: ' + (d.maSV || '..........') + '   ·   Đề tài: ' + (d.deTai || '........................'); ws.mergeCells('A3:H3'); ws.getCell('A3').font = { name: FONT, size: 12 };
     head(ws, 5, ['Lần', 'Ngày', 'Hình thức', 'Nội dung trao đổi, góp ý', 'Việc sinh viên cần làm', 'Hạn', 'Đánh giá', 'Ghi chú']);
-    const n = Math.min(Math.max(parseInt(d.soLan, 10) || 12, 1), 60);
-    for (let i = 0; i < n; i++) { const r = ws.getRow(6 + i); r.getCell(1).value = i + 1;
+    const n = Math.min(Math.max(parseInt(d.soLan, 10) || 12, lines(d.nhatKy).length, 1), 60);
+    const nk = lines(d.nhatKy).map(l => l.split(/\t|\|/).map(x => x.trim()));
+    for (let i = 0; i < n; i++) { const r = ws.getRow(6 + i); r.getCell(1).value = i + 1; (nk[i] || []).slice(0, 7).forEach((v, j) => { if (v) r.getCell(2 + j).value = v; });
       for (let c = 1; c <= 8; c++) { const x = r.getCell(c); x.border = box; x.font = { name: FONT, size: 12 }; x.alignment = { vertical: 'top', wrapText: true, horizontal: c === 1 ? 'center' : 'left' }; }
       r.getCell(3).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Gặp trực tiếp,Trực tuyến,Thư điện tử"'] };
       r.getCell(7).dataValidation = { type: 'list', allowBlank: true, formulae: ['"Đạt,Chưa đạt,Tốt"'] };
@@ -1157,7 +1194,7 @@
     ws.getRow(6).height = 60;
     for (let i = 0; i < n; i++) { const r = 7 + i, row = ws.getRow(r), sv = ds[i] || { ma: '', ten: '' }, [h, t] = tachTen(sv.ten);
       row.getCell(1).value = i + 1; row.getCell(2).value = sv.ma; row.getCell(3).value = h; row.getCell(4).value = t;
-      TC.forEach((x, j) => { row.getCell(5 + j).dataValidation = { type: 'decimal', operator: 'between', formulae: [0, x.m], allowBlank: true, showErrorMessage: true, errorTitle: 'Điểm không hợp lệ', error: `Nhập từ 0 đến ${x.m}.` }; });
+      TC.forEach((x, j) => { row.getCell(5 + j).dataValidation = { type: 'decimal', operator: 'between', formulae: [0, x.m], allowBlank: true, showErrorMessage: true, errorTitle: 'Điểm không hợp lệ', error: `Nhập từ 0 đến ${x.m}.` }; const v = soVN((sv.diem || [])[j]); if (isFinite(v)) row.getCell(5 + j).value = v; });
       row.getCell(cT).value = { formula: `IF(COUNT(${L(5)}${r}:${L(4 + TC.length)}${r})=0,"",MIN(100,SUM(${L(5)}${r}:${L(4 + TC.length)}${r})))` };
       row.getCell(cX).value = { formula: `IF(${L(cT)}${r}="","",IF(${L(cT)}${r}>=${thr(0)},"Xuất sắc",IF(${L(cT)}${r}>=${thr(1)},"Tốt",IF(${L(cT)}${r}>=${thr(2)},"Khá",IF(${L(cT)}${r}>=${thr(3)},"Trung bình","Yếu")))))` };
       cellsBox(row, nc, { al: Object.fromEntries([1, 2, ...TC.map((_, j) => 5 + j), cT, cX].map(c => [c, 'center'])) });
@@ -1222,6 +1259,6 @@
     return h.xong('Bản kiểm điểm ' + (d.hoTen || ''), d);
   }
   const api = { vanBan, bienBan, deThi, phieuCham, deCuong, slides, bangDiem, diemDanh, lichTuan, tienDo, thongKe, tronDe, phieuDiem, lichHK, docDanY, docDS, tachTen, THEMES, docCauTN, tronVersions, docBang, demNgay, lichHocKy, docSo, kiemTraWord, docThu, dmy, oChu, phieuGiao, nhanXetKL, thuyetMinh, nhatKyHD, maTran, maTranTinh, bbChamThi, thanhDanY, chiaDeu, bangTuDong, dsTuDong, dsPhongThi, bbCoiThi, diemRenLuyen, keKhaiGio, baoCaoThanhTich, kiemDiem, chiaSlide, docSoLieu, docHang, tachPhuLuc,
-    _: { lib, isNode, FONT, lines, pad, ngayChu, tachTen, docDS, W, pack, hocVu, wbNew, out, head, title, colL, box, cellsBox, soVN, docNgay, dmy, ymd, chiaDeu, docSo, addChart, repack, MIME, tachCT, xe, tachPhuLuc } };
+    _: { lib, GD, isNode, FONT, lines, pad, ngayChu, tachTen, docDS, W, pack, hocVu, wbNew, out, head, title, colL, box, cellsBox, soVN, docNgay, dmy, ymd, chiaDeu, docSo, addChart, repack, MIME, tachCT, xe, tachPhuLuc } };
   if (isNode) module.exports = api; else root.OfficeGen = api;
 })(typeof window !== 'undefined' ? window : globalThis);
