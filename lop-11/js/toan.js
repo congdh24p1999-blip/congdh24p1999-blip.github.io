@@ -15,7 +15,7 @@ const SV=(box,vb,label)=>{const s=E(box,'svg',{viewBox:vb,role:'img','aria-label
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* dong ho chung: chi chay khi dang nhin thay */
 function clock(root,step){let on=false,vis=false,last=0,raf=0;const btn=$('.play',root);
- const loop=n=>{raf=0;if(!on||!vis)return;const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);raf=requestAnimationFrame(loop)};
+ const loop=n=>{raf=0;if(!on||!vis)return;const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;step(dt);raf=requestAnimationFrame(loop)};
  const kick=()=>{if(on&&vis&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}if(btn)btn.textContent=on?'Dừng':'Chạy'};
  new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;kick()}).observe($('.stage',root));
  if(btn)btn.onclick=()=>{on=!on;kick()};return{play(v){on=v;kick()},get on(){return on}}}

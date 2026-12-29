@@ -15,7 +15,7 @@ const SV=(box,vb,label)=>{const s=E(box,'svg',{viewBox:vb,role:'img','aria-label
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* dong ho chung: chi chay khi dang nhin thay */
 function clock(root,step){let on=false,vis=false,last=0,raf=0;const btn=$('.play',root);
- const loop=n=>{raf=0;if(!on||!vis)return;const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);raf=requestAnimationFrame(loop)};
+ const loop=n=>{raf=0;if(!on||!vis)return;const dt=Math.max(0,Math.min(.05,(n-last)/1000));last=n;step(dt);raf=requestAnimationFrame(loop)};
  const kick=()=>{if(on&&vis&&!raf){last=performance.now();raf=requestAnimationFrame(loop)}if(btn)btn.textContent=on?'Dừng':'Chạy'};
  new IntersectionObserver(e=>{vis=e[e.length-1].isIntersecting;kick()}).observe($('.stage',root));
  if(btn)btn.onclick=()=>{on=!on;kick()};return{play(v){on=v;kick()},get on(){return on}}}
@@ -115,7 +115,7 @@ const c=E(S,'path',{class:'s-x faint'}),d=E(S,'path',{class:'s-x thick'}),ray=E(
 const br=E(S,'line',{class:'s-m','marker-start':S.mk_m,'marker-end':S.mk_m}),bt=T(S,0,0,'T','mt c-mt');let A=4,Tk=2,t=0;
 const x=u=>A*cos(2*PI*u/Tk);function stat(){set(c,{d:path(u=>[ax.X(u),ax.Y(x(u))],0,4,400)});set(top1,{y1:ax.Y(A),y2:ax.Y(A)});set(bot,{y1:ax.Y(-A),y2:ax.Y(-A)});set(tA,{y:ax.Y(A)+5});set(tB,{y:ax.Y(-A)+5});
  set(br,{x1:ax.X(0),x2:ax.X(Tk),y1:ax.Y(A)-11,y2:ax.Y(A)-11});set(bt,{x:ax.X(Tk/2),y:ax.Y(A)-17});
- $('.o-A',r).textContent=A+' cm';$('.o-T',r).textContent=vn(Tk)+' s';$('.read',r).innerHTML=`f = 1/T ${dau(1/Tk,2)} <b>${vn(1/Tk,2)} Hz</b><br>ω = 2π/T ${dau(2/Tk,2)} <b>${vn(2/Tk,2).replace(/,?0+$/,'')}π rad/s</b>`;draw()}
+ $('.o-A',r).textContent=A+' cm';$('.o-T',r).textContent=vn(Tk)+' s';$('.read',r).innerHTML=`f = 1/T ${dau(1/Tk,2)} <b>${vn(1/Tk,2)} Hz</b><br>ω = 2π/T ${dau(2/Tk,2)} <b>${vn(2/Tk,2).replace(/,?0+$/,'').replace(/^1$/,'')}π rad/s</b>`;draw()}
 function draw(){const y=ax.Y(x(t));set(ob,{cy:y});set(p,{cx:ax.X(t),cy:y});set(ray,{x2:ax.X(t),y1:y,y2:y});set(d,{d:path(u=>[ax.X(u),ax.Y(x(u))],0,Math.max(t,.001),Math.max(4,t*90|0))})}
 clock(r,dt=>{t+=dt;if(t>4)t=0;draw()});bind(r,'A',v=>{A=v;stat()});bind(r,'T',v=>{Tk=v/10;t=0;stat()});stat()})();
 
