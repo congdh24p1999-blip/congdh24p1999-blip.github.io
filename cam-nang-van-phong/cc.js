@@ -309,5 +309,5 @@
   const CO = { pdf, 'anh-pdf': anh, 'vong-quay': vong, qr, luong };
   let don = null;
   const THEM = [];
-  root.OfficeCC = { co: id => !!CO[id], them(f) { THEM.push(f); }, mo(id, r, api) { A = api; while (THEM.length) Object.assign(CO, THEM.shift()({ $, $$, E, oFile, ganFile, bao, LOI, nut, baoMat, nghi, mb, sach, api })); r.classList.add('cc'); don = CO[id](r) || null; }, dong() { if (don) { try { don(); } catch (e) { } don = null; } }, tinh };
+  root.OfficeCC = { co: id => !!CO[id], them(f) { THEM.push(f); }, mo(id, r, api) { A = api; while (THEM.length) Object.assign(CO, THEM.shift()({ $, $$, E, oFile, ganFile, bao, LOI, nut, baoMat, nghi, mb, sach, lamRo, ngauNhien, api })); r.classList.add('cc'); don = CO[id](r) || null; }, dong() { if (don) { try { don(); } catch (e) { } don = null; } }, tinh };
 })(typeof window !== 'undefined' ? window : globalThis);
