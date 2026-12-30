@@ -447,6 +447,8 @@
       dau(); return () => { document.documentElement.style.overflow = ''; };
     }
 
+    // Phần bốn, phần năm dùng lại những hàm này.
+    tinh.ui = { sel, chonK, cv, blob, loiChung, goc, gom, ngat, moPdf, trangAnh, moExcel, xBlob, vietBang };
     return { 'nen-pdf': nenp, ocr, excel, 'tron-thu': tronThu, 'chia-nhom': chia };
   }
 })(typeof window !== 'undefined' ? window : globalThis);
