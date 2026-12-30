@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP báo lỗi #N/A: 4 bước tìm và sửa khi ghép điểm · Cẩm nang văn phòng</title>
+<meta name="description" content="Mã sinh viên có trong bảng mà VLOOKUP vẫn báo #N/A? Kiểm tra khoảng trắng thừa, số lưu thành chữ và vùng tra cứu theo 4 bước, có file luyện tập.">
+<meta name=robots content=noindex>
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/vlookup-bao-loi-na.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/vlookup-bao-loi-na.html">
+<meta property="og:title" content="VLOOKUP báo lỗi #N/A: 4 bước tìm và sửa khi ghép điểm">
+<meta property="og:description" content="Mã sinh viên có trong bảng mà VLOOKUP vẫn báo #N/A? Kiểm tra khoảng trắng thừa, số lưu thành chữ và vùng tra cứu theo 4 bước, có file luyện tập.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "VLOOKUP báo lỗi #N/A khi ghép điểm: cách tìm nguyên nhân và sửa", "description": "Mã sinh viên có trong bảng mà VLOOKUP vẫn báo #N/A? Kiểm tra khoảng trắng thừa, số lưu thành chữ và vùng tra cứu theo 4 bước, có file luyện tập.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/vlookup-bao-loi-na.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "VLOOKUP báo lỗi #N/A khi ghép điểm: cách tìm nguyên nhân và sửa"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>VLOOKUP báo lỗi #N/A khi ghép điểm: cách tìm nguyên nhân và sửa</h1>
+<p class="ngay">Excel · Cập nhật 30/12/2026</p>
+<p>Mã sinh viên nằm ngay trong danh sách lớp, nhưng VLOOKUP vẫn trả về #N/A. Lỗi này nghĩa là Excel không tìm thấy giá trị nào khớp. Nguyên nhân hay gặp là hai mã trông giống nhau nhưng nội dung trong ô lại khác, nhất là khi một bảng xuất từ phần mềm quản lý đào tạo.</p>
+<h2>Ví dụ dùng trong bài</h2>
+<p>Cột A là mã sinh viên, cột B là điểm giữa kỳ. Mã cần tìm ở ô E2, công thức ở F2:</p>
+<div class="ma"><pre tabindex="0"><code>=VLOOKUP(E2;$A$2:$B$100;2;FALSE)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Nếu Excel không nhận công thức, thay dấu chấm phẩy bằng dấu phẩy. Dấu nào đúng là do cài đặt vùng của máy.</p>
+<h2>Bước 1: So hai ô có thật sự giống nhau không</h2>
+<p>Giả sử mã bạn thấy khớp nằm ở A5. Gõ vào một ô trống:</p>
+<div class="ma"><pre tabindex="0"><code>=E2=A5</code></pre><button type="button" class="chep">Chép</button></div>
+<ul>
+<li>Ra TRUE: hai ô khớp, lỗi nằm ở vùng tra cứu. Sang bước 4.</li>
+<li>Ra FALSE: hai ô khác nhau. Làm tiếp bước 2.</li>
+</ul>
+<h2>Bước 2: Tìm khoảng trắng thừa</h2>
+<p>Đếm số ký tự của A5, rồi làm tương tự với E2:</p>
+<div class="ma"><pre tabindex="0"><code>=LEN(A5)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Mã SV002 có 5 ký tự. Nếu kết quả là 6, trong ô có một ký tự thừa, thường là dấu cách ở cuối. Nếu cột A bị thừa:</p>
+<ol>
+<li>Ở một cột trống, gõ công thức dưới đây tại dòng 2 rồi kéo xuống hết bảng.</li>
+<li>Chép cột vừa tạo, bấm chuột phải vào A2, chọn dán giá trị (<strong>Paste Values</strong>).</li>
+<li>Xóa cột phụ.</li>
+</ol>
+<div class="ma"><pre tabindex="0"><code>=TRIM(SUBSTITUTE(A2;CHAR(160);&quot; &quot;))</code></pre><button type="button" class="chep">Chép</button></div>
+<p>TRIM chỉ xóa dấu cách thường. Dữ liệu chép từ trang web có thể chứa một loại dấu cách khác (mã 160), nên cần SUBSTITUTE đổi nó trước.</p>
+<h2>Bước 3: Kiểm tra số bị lưu thành chữ</h2>
+<p>Với mã toàn chữ số như 2140, một ô có thể là số còn ô kia là chữ. Kiểm tra từng ô:</p>
+<div class="ma"><pre tabindex="0"><code>=ISNUMBER(A5)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Mã trong bảng là chữ, mã cần tìm là số:</p>
+<div class="ma"><pre tabindex="0"><code>=VLOOKUP(E2&amp;&quot;&quot;;$A$2:$B$100;2;FALSE)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Mã trong bảng là số, mã cần tìm là chữ:</p>
+<div class="ma"><pre tabindex="0"><code>=VLOOKUP(VALUE(E2);$A$2:$B$100;2;FALSE)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Mã có số 0 ở đầu thì nên giữ cả hai bên là chữ. Đổi sang số sẽ mất các số 0 đó. Xem thêm <a href="../#g-mat-so-0">cách giữ số 0 ở đầu mã sinh viên</a>.</p>
+<h2>Bước 4: Kiểm tra vùng tra cứu</h2>
+<ul>
+<li><strong>Cột chứa mã phải là cột đầu tiên của vùng.</strong> VLOOKUP chỉ tìm ở cột ngoài cùng bên trái.</li>
+<li><strong>Vùng phải được khóa.</strong> Viết <code>A2:B100</code> rồi kéo công thức xuống thì vùng trượt theo, các dòng đầu bị bỏ sót. Viết <code>$A$2:$B$100</code> để khóa lại.</li>
+<li><strong>Vùng phải đủ dài.</strong> Lớp có thêm sinh viên sau dòng 100 thì công thức không thấy.</li>
+<li><strong>Tham số cuối phải là FALSE.</strong> Bỏ trống thì Excel tìm gần đúng, có thể trả về điểm của sinh viên khác mà không báo lỗi.</li>
+</ul>
+<h2>Khi sinh viên thật sự không có trong bảng</h2>
+<p>Lúc này #N/A là đúng. Có thể thay bằng một câu dễ hiểu:</p>
+<div class="ma"><pre tabindex="0"><code>=IFNA(VLOOKUP(E2;$A$2:$B$100;2;FALSE);&quot;Không có trong danh sách&quot;)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Chỉ thêm IFNA sau khi đã kiểm tra bốn bước trên, nếu không lỗi dữ liệu sẽ bị che mất. Đừng thay #N/A bằng số 0: sinh viên thiếu điểm sẽ thành bị 0 điểm. IFNA có từ Excel 2013.</p>
+<h2>Tóm tắt</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<th>Dấu hiệu</th>
+<th>Nguyên nhân</th>
+<th>Cách sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LEN lớn hơn số ký tự nhìn thấy</td>
+<td>Khoảng trắng thừa</td>
+<td>TRIM kết hợp SUBSTITUTE</td>
+</tr>
+<tr>
+<td>ISNUMBER của hai ô khác nhau</td>
+<td>Số và chữ lẫn lộn</td>
+<td>Thêm <code>&amp;""</code> hoặc dùng VALUE</td>
+</tr>
+<tr>
+<td>Dòng trên đúng, dòng dưới lỗi</td>
+<td>Vùng bị trượt</td>
+<td>Khóa vùng như ở bước 4</td>
+</tr>
+</tbody>
+</table></div>
+<h2>File luyện tập</h2>
+<p>Sheet "Ghép điểm" có 4 dòng báo #N/A, mỗi dòng một nguyên nhân, kèm đáp án.</p>
+<p><a class="btn pri" href="luyen-tap-bang-diem.xlsx" download>Tải luyen-tap-bang-diem.xlsx</a></p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="xep-loai-diem-bang-ham-if.html">Đổi điểm số sang điểm chữ A, B, C, D, F bằng hàm IF</a></li><li><a href="sua-ngay-bi-luu-thanh-chu.html">Cột ngày sinh trong Excel bị lưu thành chữ: cách kiểm tra và sửa</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>

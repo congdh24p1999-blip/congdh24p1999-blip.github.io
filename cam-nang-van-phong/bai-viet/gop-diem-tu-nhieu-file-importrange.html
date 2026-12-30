@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMPORTRANGE: gộp dữ liệu nhiều file Google Sheets · Cẩm nang văn phòng</title>
+<meta name="description" content="Dùng IMPORTRANGE và QUERY để gộp giờ giảng hoặc điểm từ nhiều file Google Sheets, cho phép truy cập, bỏ dòng trống và sửa lỗi #REF!, #ERROR!.">
+<meta name=robots content=noindex>
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/gop-diem-tu-nhieu-file-importrange.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/gop-diem-tu-nhieu-file-importrange.html">
+<meta property="og:title" content="IMPORTRANGE: gộp dữ liệu nhiều file Google Sheets">
+<meta property="og:description" content="Dùng IMPORTRANGE và QUERY để gộp giờ giảng hoặc điểm từ nhiều file Google Sheets, cho phép truy cập, bỏ dòng trống và sửa lỗi #REF!, #ERROR!.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Gộp giờ giảng từ nhiều file Google Sheets bằng IMPORTRANGE", "description": "Dùng IMPORTRANGE và QUERY để gộp giờ giảng hoặc điểm từ nhiều file Google Sheets, cho phép truy cập, bỏ dòng trống và sửa lỗi #REF!, #ERROR!.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/gop-diem-tu-nhieu-file-importrange.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Gộp giờ giảng từ nhiều file Google Sheets bằng IMPORTRANGE"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>Gộp giờ giảng từ nhiều file Google Sheets bằng IMPORTRANGE</h1>
+<p class="ngay">Google Sheets · Cập nhật 30/12/2026</p>
+<p>Mỗi tổ nhập giờ giảng vào một file riêng, cuối tháng bạn lại mở từng file để chép dán. IMPORTRANGE lấy dữ liệu từ file khác về file tổng hợp và tự cập nhật khi file gốc thay đổi.</p>
+<h2>Ví dụ dùng trong bài</h2>
+<p>Có hai file, tổ A và tổ B. Cả hai đều có sheet tên <strong>Dữ liệu</strong> với bốn cột giống nhau.</p>
+<p>File tổ A:</p>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Giảng viên</th>
+<th>Học phần</th>
+<th>Số tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>07/12/2026</td>
+<td>Lan</td>
+<td>Thông tin quang</td>
+<td>3</td>
+</tr>
+<tr>
+<td>07/12/2026</td>
+<td>Minh</td>
+<td>Mạng máy tính</td>
+<td>4</td>
+</tr>
+<tr>
+<td>09/12/2026</td>
+<td>Lan</td>
+<td>Thông tin quang</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>File tổ B:</p>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 2"><table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Giảng viên</th>
+<th>Học phần</th>
+<th>Số tiết</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>08/12/2026</td>
+<td>Lan</td>
+<td>Đồ án</td>
+<td>3</td>
+</tr>
+<tr>
+<td>10/12/2026</td>
+<td>Tú</td>
+<td>Vi xử lý</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Muốn gộp được, các file phải có cùng thứ tự cột. Hãy thống nhất trước khi giao file cho mọi người.</p>
+<p><strong>Xem dấu ngăn cách trước khi chép công thức.</strong> Công thức trong bài viết cho bảng tính đặt vùng Việt Nam, dùng dấu chấm phẩy. Bảng đặt vùng Mỹ thì dùng dấu phẩy. Dùng sai dấu, ô sẽ báo #ERROR!. Vào <strong>File &gt; Settings</strong>, xem mục <strong>Locale</strong> để biết.</p>
+<h2>Bước 1: Nối thử từng file</h2>
+<p>Tạo một file mới làm file tổng hợp. Ở một sheet nháp, gõ công thức sau, thay phần chữ trong ngoặc kép đầu tiên bằng đường link của file tổ A:</p>
+<div class="ma"><pre tabindex="0"><code>=IMPORTRANGE(&quot;link-file-to-A&quot;;&quot;Dữ liệu!A2:D&quot;)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>A2:D nghĩa là lấy từ dòng 2 xuống hết bốn cột, không lấy tiêu đề.</p>
+<p>Lần đầu, ô sẽ báo #REF!. Bấm vào ô đó và chọn <strong>Allow Access</strong>. Bạn cần có quyền vào file gốc. Làm lại với file tổ B ở chỗ khác trong sheet nháp.</p>
+<p><strong>Đừng bỏ qua bước này.</strong> Nếu ghép ngay hai file vào một công thức, bạn chỉ thấy lỗi mà có thể không thấy nút cho phép.</p>
+<h2>Bước 2: Ghép hai file thành một bảng</h2>
+<p>Ở sheet tổng hợp, gõ tiêu đề bốn cột vào dòng 1. Tại A2, gõ:</p>
+<div class="ma"><pre tabindex="0"><code>=QUERY({IMPORTRANGE(&quot;link-file-to-A&quot;;&quot;Dữ liệu!A2:D&quot;);IMPORTRANGE(&quot;link-file-to-B&quot;;&quot;Dữ liệu!A2:D&quot;)};&quot;select * where Col1 is not null&quot;;0)</code></pre><button type="button" class="chep">Chép</button></div>
+<ul>
+<li>Dấu ngoặc nhọn và dấu chấm phẩy ở giữa: xếp bảng B xuống dưới bảng A.</li>
+<li><code>Col1 is not null</code>: bỏ các dòng không có ngày, tức là dòng trống.</li>
+<li>Số 0 ở cuối: dữ liệu không có dòng tiêu đề.</li>
+</ul>
+<h2>Bước 3: Kiểm tra trước khi dùng</h2>
+<ul>
+<li>Đếm số dòng: tổ A có 3, tổ B có 2, gộp lại phải đủ 5.</li>
+<li>Cộng cột Số tiết: kết quả phải là 17.</li>
+<li>Kiểm tra một người có mặt ở cả hai file. Lan phải được 8 tiết. Nếu chỉ có 5, bạn đang thiếu tổ B.</li>
+</ul>
+<div class="ma"><pre tabindex="0"><code>=SUMIF(B2:B;&quot;Lan&quot;;D2:D)</code></pre><button type="button" class="chep">Chép</button></div>
+<h2>Điều cần biết</h2>
+<ul>
+<li><strong>Không cập nhật ngay lập tức.</strong> Google cho biết hàm kiểm tra dữ liệu mới mỗi giờ khi file đang mở, và tải lại khi bạn mở file.</li>
+<li><strong>Không gõ vào vùng kết quả.</strong> Muốn sửa số liệu, hãy sửa ở file gốc.</li>
+<li><strong>Cẩn thận khi chia sẻ file tổng hợp.</strong> Sau khi đã cho phép, ai sửa được file tổng hợp cũng có thể lấy thêm dữ liệu từ file gốc. File gốc có điểm hay thông tin riêng thì không nên nối kiểu này.</li>
+</ul>
+<h2>Lỗi hay gặp</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 3"><table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>#ERROR!</td>
+<td>Sai dấu ngăn cách, đổi dấu phẩy thành chấm phẩy hoặc ngược lại</td>
+</tr>
+<tr>
+<td>#REF! kèm lời nhắc kết nối</td>
+<td>Bấm <strong>Allow Access</strong></td>
+</tr>
+<tr>
+<td>#REF! kèm lời nhắc kết quả bị chặn</td>
+<td>Có ô bên dưới hoặc bên phải đang chứa dữ liệu, chuyển sang chỗ khác</td>
+</tr>
+<tr>
+<td>Báo không tìm thấy vùng</td>
+<td>Kiểm tra tên sheet, kể cả dấu cách và dấu tiếng Việt</td>
+</tr>
+<tr>
+<td>Một cột bị trống vài ô</td>
+<td>Cột vừa có số vừa có chữ. QUERY chỉ giữ loại chiếm đa số, sửa ở file gốc</td>
+</tr>
+</tbody>
+</table></div>
+<p>File nằm trên máy, không phải Google Sheets, thì dùng công cụ <a href="../#cc-excel">Gộp, tách file Excel</a>.</p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="chia-se-bang-diem-google-sheets.html">Chia sẻ bảng điểm trên Google Sheets mà không bị sửa nhầm</a></li><li><a href="loc-google-sheets-dung-chung.html">Lọc danh sách trên Google Sheets dùng chung mà không làm rối bảng của người khác</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>

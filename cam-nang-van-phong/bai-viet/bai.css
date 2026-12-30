@@ -1,0 +1,43 @@
+/* Màu và phông lấy theo trang chính. */
+:root{color-scheme:light;--bg:#f7f2e8;--ink:#18161c;--mu:#5f5b63;--line:#ddd5c5;--card:#fcf9f3;--soft:#ece5d7;--y:#eaa543;--oy:#1a1206;--ac:#95530b}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0e1a;--ink:#eeebe3;--mu:#9aa0b3;--line:#272d40;--card:#121829;--soft:#1b2135;--y:#f3b65b;--ac:#f3b65b}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:20;background:var(--y);color:var(--oy);padding:10px 14px;border-radius:8px}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;padding-top:10px;padding-bottom:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:700;font-size:18px;min-height:44px}
+.brand i{width:30px;height:30px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.brand i b{width:14px;height:3px;background:var(--y);box-shadow:0 -6px 0 var(--bg),0 6px 0 var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+#nen{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14.5px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15.5px;color:var(--mu)}
+.tabs a:hover{background:var(--soft);color:var(--ink)}.tabs a.on{background:var(--y);color:#141414}
+main{padding-top:24px!important;padding-bottom:48px!important}
+.crumb{font-size:15px;color:var(--mu);margin:0 0 10px}.crumb a{color:inherit}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+h1{font:600 clamp(28px,4.5vw,40px)/1.18 Fraunces,Georgia,serif;max-width:22em}
+article,.lq{max-width:720px}
+h2{font-size:23px;margin:40px 0 12px}h3{font-size:19px;margin:26px 0 10px}
+.ngay{color:var(--mu);font-size:15.5px;margin:10px 0 24px;max-width:46em}
+p{margin:0 0 14px}article a,.ngay a,.lq a{color:var(--ac);text-underline-offset:3px}
+ul,ol{padding-left:24px;margin:0 0 16px}li{margin:7px 0}
+code{font:15px "JetBrains Mono",ui-monospace,Consolas,monospace;background:var(--soft);border-radius:5px;padding:1px 6px;overflow-wrap:anywhere}
+code{font-variant-ligatures:none}
+.ma{position:relative;margin:0 0 16px;background:var(--soft);border-radius:12px;padding:12px 14px}
+.ma pre{margin:0 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}.ma code{background:none;padding:0}
+.chep{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ink);background:var(--bg);font-weight:600;font-size:14.5px}
+.bang{overflow-x:auto;margin:0 0 18px}table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:700}
+@media(max-width:600px){table{font-size:15px}}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+article a.btn.pri{background:var(--y);color:#141414}
+.lq{border-top:1px solid var(--line);margin-top:40px}.lq h2{margin-top:24px}
+.ds{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}.ds li{margin:0;display:flex}
+.ds a{flex:1;display:block;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}.ds a:hover{border-color:var(--ink)}
+.ds small{display:block;color:var(--ac);font-weight:600;font-size:14px;margin-bottom:4px}.ds b{font-size:17.5px;line-height:1.35;font-weight:600}
+footer{border-top:1px solid var(--line);color:var(--mu);font-size:14px}footer .w{padding-top:22px;padding-bottom:30px}footer p{margin:0 0 8px}
+@media print{.top,.lq,.chep,.crumb,.skip{display:none}}

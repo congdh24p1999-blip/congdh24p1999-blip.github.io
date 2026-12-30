@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lọc Google Sheets dùng chung bằng filter view · Cẩm nang văn phòng</title>
+<meta name="description" content="Dùng filter view để lọc riêng một lớp hoặc sinh viên chưa nộp bài trên Google Sheets dùng chung, người khác đang nhập điểm không bị ảnh hưởng.">
+<meta name=robots content=noindex>
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/loc-google-sheets-dung-chung.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/loc-google-sheets-dung-chung.html">
+<meta property="og:title" content="Lọc Google Sheets dùng chung bằng filter view">
+<meta property="og:description" content="Dùng filter view để lọc riêng một lớp hoặc sinh viên chưa nộp bài trên Google Sheets dùng chung, người khác đang nhập điểm không bị ảnh hưởng.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Lọc danh sách trên Google Sheets dùng chung mà không làm rối bảng của người khác", "description": "Dùng filter view để lọc riêng một lớp hoặc sinh viên chưa nộp bài trên Google Sheets dùng chung, người khác đang nhập điểm không bị ảnh hưởng.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/loc-google-sheets-dung-chung.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Lọc danh sách trên Google Sheets dùng chung mà không làm rối bảng của người khác"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>Lọc danh sách trên Google Sheets dùng chung mà không làm rối bảng của người khác</h1>
+<p class="ngay">Google Sheets · Cập nhật 30/12/2026</p>
+<p>Bạn bật bộ lọc để xem sinh viên chưa nộp bài tập lớn, đồng nghiệp đang nhập điểm thấy bảng mất gần hết dòng. Bộ lọc thường trong Google Sheets hiện với mọi người đang có quyền vào file. Muốn lọc cho riêng mình, hãy dùng <strong>filter view</strong>.</p>
+<h2>Chọn loại lọc nào</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<td></td>
+<th>Bộ lọc thường</th>
+<th>Filter view</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Người khác có thấy bảng bị lọc không</td>
+<td>Có</td>
+<td>Không, trừ khi họ mở cùng view</td>
+</tr>
+<tr>
+<td>Lưu nhiều kiểu lọc</td>
+<td>Không</td>
+<td>Có, đặt tên được</td>
+</tr>
+<tr>
+<td>Gửi link mở đúng kiểu lọc</td>
+<td>Không</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Hợp khi</td>
+<td>File chỉ mình bạn dùng</td>
+<td>Nhiều người dùng chung</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Bước 1: Tạo filter view</h2>
+<p>Làm trên máy tính, giao diện tiếng Anh.</p>
+<ol>
+<li>Bấm vào một ô trong bảng.</li>
+<li>Vào <strong>Data &gt; Create filter view</strong>.</li>
+<li>Bấm biểu tượng lọc ở cột cần lọc, ví dụ cột Bài tập lớn. Chỉ giữ dấu chọn ở <strong>Chưa nộp</strong>, bấm <strong>OK</strong>.</li>
+<li>Bấm <strong>Save View</strong> ở góc trên bên phải, rồi bấm <strong>Save</strong>.</li>
+</ol>
+<h2>Bước 2: Đặt tên cho dễ tìm</h2>
+<ol>
+<li>Vào <strong>Data &gt; Change view</strong>, chọn view vừa tạo.</li>
+<li>Bấm vào tên view ở góc trên bên trái, gõ tên mới, nhấn <strong>Enter</strong>.</li>
+</ol>
+<p>Đặt tên theo nội dung lọc, ví dụ "VT01, chưa nộp bài". Tên như "Lọc 1" sẽ khó nhận ra khi file có nhiều view. Muốn trở về bảng đầy đủ, bấm nút đóng ở góc trên bên phải.</p>
+<h2>Bước 3: Gửi đúng kiểu lọc cho đồng nghiệp</h2>
+<p>Mở view cần gửi, chép địa chỉ trên thanh trình duyệt rồi gửi đi. Người nhận bấm vào là thấy bảng đã lọc sẵn.</p>
+<p>Link này không cấp quyền vào file. Người chưa được chia sẻ sẽ phải xin quyền. Cũng đừng gửi link này cho lớp: họ chỉ cần đóng view là thấy cả bảng.</p>
+<h2>Nếu bạn chỉ có quyền xem</h2>
+<p>Bạn vẫn tạo được filter view tạm để tự xem. View này không được lưu, nên lần sau phải tạo lại.</p>
+<h2>Nếu làm trên điện thoại</h2>
+<p>Ứng dụng Google Sheets trên iPhone chỉ có bộ lọc thường. Bộ lọc bạn bật trên điện thoại sẽ hiện với mọi người trong file, nên đừng lọc file chung khi người khác đang nhập điểm.</p>
+<h2>Filter view chỉ đổi cách nhìn</h2>
+<p>Bảng vẫn là một. Nếu bạn sửa hoặc xóa một ô khi đang mở filter view, dữ liệu của mọi người cũng thay đổi. Cột nào không ai được sửa thì nên <a href="chia-se-bang-diem-google-sheets.html">khóa lại</a>.</p>
+<h2>Lỗi hay gặp</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 2"><table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không bấm được mục tạo bộ lọc</td>
+<td>Kiểm tra ô gộp, dòng hoặc cột ẩn</td>
+</tr>
+<tr>
+<td>Đồng nghiệp vẫn thấy bảng bị lọc</td>
+<td>Đang có bộ lọc thường. Vào <strong>Data &gt; Remove filter</strong></td>
+</tr>
+<tr>
+<td>Quá nhiều view cũ</td>
+<td>Mở từng view, bấm <strong>Options</strong>, chọn <strong>Delete view</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Làm trên Excel thì xem <a href="../#g-loc">cách lọc danh sách trong Excel</a>.</p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="chia-se-bang-diem-google-sheets.html">Chia sẻ bảng điểm trên Google Sheets mà không bị sửa nhầm</a></li><li><a href="gop-diem-tu-nhieu-file-importrange.html">Gộp giờ giảng từ nhiều file Google Sheets bằng IMPORTRANGE</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>

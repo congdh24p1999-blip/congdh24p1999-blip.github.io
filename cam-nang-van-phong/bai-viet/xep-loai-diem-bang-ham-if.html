@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hàm IF nhiều điều kiện: đổi điểm số sang điểm chữ trong Excel · Cẩm nang văn phòng</title>
+<meta name="description" content="Viết hàm IF lồng nhau để đổi điểm hệ 10 sang A, B, C, D, F, xử lý ô trống và lỗi làm tròn, khi nào nên thay bằng bảng mức. Có file luyện tập.">
+<meta name=robots content=noindex>
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/xep-loai-diem-bang-ham-if.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/xep-loai-diem-bang-ham-if.html">
+<meta property="og:title" content="Hàm IF nhiều điều kiện: đổi điểm số sang điểm chữ trong Excel">
+<meta property="og:description" content="Viết hàm IF lồng nhau để đổi điểm hệ 10 sang A, B, C, D, F, xử lý ô trống và lỗi làm tròn, khi nào nên thay bằng bảng mức. Có file luyện tập.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Đổi điểm số sang điểm chữ A, B, C, D, F bằng hàm IF", "description": "Viết hàm IF lồng nhau để đổi điểm hệ 10 sang A, B, C, D, F, xử lý ô trống và lỗi làm tròn, khi nào nên thay bằng bảng mức. Có file luyện tập.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/xep-loai-diem-bang-ham-if.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Đổi điểm số sang điểm chữ A, B, C, D, F bằng hàm IF"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>Đổi điểm số sang điểm chữ A, B, C, D, F bằng hàm IF</h1>
+<p class="ngay">Excel · Cập nhật 30/12/2026</p>
+<p>Một hàm IF chỉ chia được hai trường hợp, nên muốn ra năm mức điểm chữ phải lồng nhiều IF vào nhau. Lỗi hay gặp nhất là xếp sai thứ tự điều kiện: công thức vẫn chạy, chỉ có kết quả là sai.</p>
+<h2>Ví dụ dùng trong bài</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<th>Mức điểm hệ 10</th>
+<th>Điểm chữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Từ 8,5</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Từ 7,0</td>
+<td>B</td>
+</tr>
+<tr>
+<td>Từ 5,5</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Từ 4,0</td>
+<td>D</td>
+</tr>
+<tr>
+<td>Dưới 4,0</td>
+<td>F</td>
+</tr>
+</tbody>
+</table></div>
+<p>Trường bạn có thể chia thêm B+, C+ hoặc dùng ngưỡng khác. Hãy lấy ngưỡng theo quy chế đào tạo của trường rồi thay vào công thức. Trong bài, điểm học phần nằm ở cột B, từ dòng 2.</p>
+<h2>Bước 1: Bắt đầu với một IF</h2>
+<div class="ma"><pre tabindex="0"><code>=IF(B2&gt;=4;&quot;Đạt&quot;;&quot;Không đạt&quot;)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Ba phần lần lượt là: điều kiện, kết quả khi đúng, kết quả khi sai. Nếu Excel không nhận, thay dấu chấm phẩy bằng dấu phẩy và viết 8.5 thay cho 8,5.</p>
+<h2>Bước 2: Lồng thêm, xét từ mức cao nhất</h2>
+<div class="ma"><pre tabindex="0"><code>=IF(B2&gt;=8,5;&quot;A&quot;;IF(B2&gt;=7;&quot;B&quot;;IF(B2&gt;=5,5;&quot;C&quot;;IF(B2&gt;=4;&quot;D&quot;;&quot;F&quot;))))</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Excel đọc từ trái sang phải và dừng ở điều kiện đúng đầu tiên. Nếu đặt <code>B2&gt;=4</code> lên đầu, sinh viên được 9 điểm cũng chỉ nhận chữ D.</p>
+<h2>Bước 3: Xử lý ô trống</h2>
+<p>Excel coi ô trống như số 0, nên sinh viên chưa có điểm bị ghi là F. Hãy xét ô trống trước:</p>
+<div class="ma"><pre tabindex="0"><code>=IF(B2=&quot;&quot;;&quot;Chưa có điểm&quot;;IF(B2&gt;=8,5;&quot;A&quot;;IF(B2&gt;=7;&quot;B&quot;;IF(B2&gt;=5,5;&quot;C&quot;;IF(B2&gt;=4;&quot;D&quot;;&quot;F&quot;)))))</code></pre><button type="button" class="chep">Chép</button></div>
+<h2>Bước 4: Làm tròn trước khi xếp loại</h2>
+<p>Ô hiện 8,5 nhưng giá trị thật có thể là 8,46, vì định dạng ô chỉ đổi cách hiển thị. Khi đó sinh viên nhìn thấy 8,5 mà lại bị xếp B. Nếu quy chế yêu cầu làm tròn một chữ số thập phân, hãy làm tròn ngay trong cột điểm học phần:</p>
+<div class="ma"><pre tabindex="0"><code>=ROUND(C2*30%+D2*70%;1)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Ở đây C2 là điểm quá trình, D2 là điểm thi. Thay 30% và 70% bằng trọng số của học phần.</p>
+<h2>Cần nhiều điều kiện cùng lúc thì dùng AND</h2>
+<p>Ví dụ đủ điều kiện dự thi khi điểm quá trình từ 4 và vắng không quá 3 buổi, với số buổi vắng ở cột E:</p>
+<div class="ma"><pre tabindex="0"><code>=IF(AND(C2&gt;=4;E2&lt;=3);&quot;Được dự thi&quot;;&quot;Không đủ điều kiện&quot;)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Nếu chỉ cần một trong hai điều kiện, thay AND bằng OR.</p>
+<h2>Nhiều mức thì nên dùng bảng mức</h2>
+<p>Tạo bảng ở H2:I6, xếp điểm từ nhỏ đến lớn: 0 là F, 4 là D, 5,5 là C, 7 là B, 8,5 là A. Rồi dùng:</p>
+<div class="ma"><pre tabindex="0"><code>=IF(B2=&quot;&quot;;&quot;Chưa có điểm&quot;;VLOOKUP(B2;$H$2:$I$6;2;TRUE))</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Chữ TRUE yêu cầu Excel tìm mức gần nhất không vượt quá điểm, nên bảng mức phải xếp tăng dần.</p>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 2"><table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Ưu điểm</th>
+<th>Nhược điểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IF lồng nhau</td>
+<td>Không cần bảng phụ</td>
+<td>Đổi ngưỡng phải sửa mọi công thức</td>
+</tr>
+<tr>
+<td>Bảng mức và VLOOKUP</td>
+<td>Đổi ngưỡng chỉ sửa một chỗ</td>
+<td>Sai kết quả nếu bảng không xếp tăng dần</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lỗi hay gặp</h2>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 3"><table>
+<thead>
+<tr>
+<th>Hiện tượng</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cả lớp ra cùng một mức</td>
+<td>Điều kiện xếp sai thứ tự, xét lại từ mức cao xuống</td>
+</tr>
+<tr>
+<td>Báo #NAME?</td>
+<td>Chữ trong công thức thiếu ngoặc kép</td>
+</tr>
+<tr>
+<td>Điểm thấp vẫn ra A</td>
+<td>Điểm đang là chữ, kiểm tra bằng ISNUMBER</td>
+</tr>
+</tbody>
+</table></div>
+<p>Không muốn tự viết công thức, bạn dùng <a href="../#m-bang-diem">mẫu bảng điểm học phần</a> đã tính sẵn điểm chữ.</p>
+<h2>File luyện tập</h2>
+<p>Sheet "Điểm chữ" có 10 sinh viên, đủ các trường hợp dễ sai: đúng bằng ngưỡng, 0 điểm, ô trống và 8,46.</p>
+<p><a class="btn pri" href="luyen-tap-bang-diem.xlsx" download>Tải luyen-tap-bang-diem.xlsx</a></p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="vlookup-bao-loi-na.html">VLOOKUP báo lỗi #N/A khi ghép điểm: cách tìm nguyên nhân và sửa</a></li><li><a href="gop-diem-tu-nhieu-file-importrange.html">Gộp giờ giảng từ nhiều file Google Sheets bằng IMPORTRANGE</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>
