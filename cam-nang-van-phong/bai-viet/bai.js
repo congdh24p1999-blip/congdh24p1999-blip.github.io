@@ -1,3 +1,2 @@
-document.getElementById('nen').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('cnvp-nen',r.dataset.theme)}catch(e){}});
 document.querySelectorAll('.chep').forEach(b=>b.addEventListener('click',async()=>{const c=b.parentElement.querySelector('code');try{await navigator.clipboard.writeText(c.textContent);b.textContent='Đã chép'}catch(e){const s=getSelection(),g=document.createRange();g.selectNodeContents(c);s.removeAllRanges();s.addRange(g);b.textContent='Đã chọn, hãy bấm chép'}setTimeout(()=>b.textContent='Chép',2500)}));
-const o=document.querySelector('.tabs .on');if(o)o.parentElement.scrollLeft=o.offsetLeft-o.parentElement.offsetLeft-16;
+document.getElementById('fTim').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('q').value.trim();location.href='../'+(v?'#tim-'+encodeURIComponent(v):'');});
