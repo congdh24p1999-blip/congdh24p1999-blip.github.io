@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thu thông tin lớp bằng Google Forms, tự vào Google Sheets · Cẩm nang văn phòng</title>
+<meta name="description" content="Thu số điện thoại, đăng ký đề tài, nhóm thực hành của cả lớp bằng Google Forms: chọn loại câu hỏi, chặn nhập sai, nối Google Sheets, mỗi người một lần.">
+
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/thu-thong-tin-lop-bang-google-forms.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/thu-thong-tin-lop-bang-google-forms.html">
+<meta property="og:title" content="Thu thông tin lớp bằng Google Forms, tự vào Google Sheets">
+<meta property="og:description" content="Thu số điện thoại, đăng ký đề tài, nhóm thực hành của cả lớp bằng Google Forms: chọn loại câu hỏi, chặn nhập sai, nối Google Sheets, mỗi người một lần.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Thu thông tin cả lớp bằng Google Forms, dữ liệu tự vào Google Sheets", "description": "Thu số điện thoại, đăng ký đề tài, nhóm thực hành của cả lớp bằng Google Forms: chọn loại câu hỏi, chặn nhập sai, nối Google Sheets, mỗi người một lần.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/thu-thong-tin-lop-bang-google-forms.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Thu thông tin cả lớp bằng Google Forms, dữ liệu tự vào Google Sheets"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>Thu thông tin cả lớp bằng Google Forms, dữ liệu tự vào Google Sheets</h1>
+<p class="ngay">Google Sheets · Cập nhật 30/12/2026</p>
+<p>Hỏi cả lớp qua nhóm chat xem ai chọn đề tài nào, thực hành ca nào thì phải ngồi gom từng tin nhắn. Với Google Forms, mỗi sinh viên tự điền và câu trả lời tự xếp thành bảng.</p>
+<p>Các bước dưới đây làm trên máy tính, giao diện tiếng Anh.</p>
+<h2>Bước 1: Soạn câu hỏi</h2>
+<p>Vào forms.google.com, tạo biểu mẫu mới. Chọn loại câu hỏi để dữ liệu ít bị gõ sai:</p>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<th>Cần hỏi</th>
+<th>Loại câu hỏi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mã sinh viên, họ tên</td>
+<td>Short answer</td>
+</tr>
+<tr>
+<td>Lớp, ca thực hành, đề tài</td>
+<td>Dropdown</td>
+</tr>
+<tr>
+<td>Các buổi rảnh</td>
+<td>Checkboxes</td>
+</tr>
+<tr>
+<td>Ngày sinh</td>
+<td>Date</td>
+</tr>
+<tr>
+<td>Góp ý về học phần</td>
+<td>Paragraph</td>
+</tr>
+</tbody>
+</table></div>
+<p>Câu nào cho chọn được thì đừng để gõ tay. Nếu để gõ tên lớp, bạn sẽ nhận về đủ kiểu "VT01", "vt 01", "Viễn thông 1". Bật <strong>Required</strong> cho câu bắt buộc.</p>
+<h2>Bước 2: Chặn câu trả lời sai</h2>
+<p>Ví dụ, chỉ nhận số điện thoại đủ 10 chữ số:</p>
+<ol>
+<li>Ở câu hỏi Short answer, bấm biểu tượng ba chấm, chọn <strong>Response validation</strong>.</li>
+<li>Chọn <strong>Regular expression</strong>, rồi <strong>Matches</strong>, nhập:</li>
+</ol>
+<div class="ma"><pre tabindex="0"><code>[0-9]{10}</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Ở ô báo lỗi, ghi: Nhập đủ 10 chữ số, không có dấu cách. Mã sinh viên cũng chặn được theo cách này, chỉ cần đổi số chữ số cho đúng với trường bạn.</p>
+<h2>Bước 3: Đưa câu trả lời vào Google Sheets</h2>
+<ol>
+<li>Mở thẻ <strong>Responses</strong>.</li>
+<li>Bấm biểu tượng ba chấm, chọn <strong>Select destination for responses</strong>.</li>
+<li>Chọn <strong>Create a new spreadsheet</strong>, bấm <strong>Create</strong>.</li>
+</ol>
+<p>Nếu thấy nút <strong>Link to Sheets</strong> ngay trong thẻ Responses, bấm thẳng vào đó. Từ đây, mỗi câu trả lời mới thêm một dòng vào bảng.</p>
+<h2>Bước 4: Đăng và gửi link</h2>
+<ol>
+<li>Bấm <strong>Publish</strong> ở góc trên bên phải.</li>
+<li>Bấm <strong>Manage</strong> để chọn ai được trả lời. Muốn ai có link cũng điền được, chọn <strong>Anyone with the link</strong>.</li>
+<li>Bấm <strong>Publish</strong>, rồi <strong>Copy responder link</strong> để lấy link.</li>
+<li>Mở link bằng cửa sổ ẩn danh và điền thử một lượt. Kiểm tra số điện thoại trong bảng còn số 0 ở đầu.</li>
+</ol>
+<p>Gửi đúng <strong>responder link</strong>. Link trên thanh địa chỉ lúc bạn đang soạn là link chỉnh sửa.</p>
+<p>Muốn chiếu cho cả lớp quét, dán link vào công cụ <a href="../#cc-qr">Tạo mã QR</a>.</p>
+<h2>Mỗi sinh viên chỉ điền một lần</h2>
+<p>Vào <strong>Settings</strong>, mở mục <strong>Responses</strong>, bật <strong>Limit to 1 response</strong>. Khi bật, người trả lời phải đăng nhập tài khoản Google. Nếu có sinh viên không dùng Google, hãy để tắt và lọc trùng theo mã sinh viên sau.</p>
+<h2>Giữ thông tin của sinh viên</h2>
+<ul>
+<li>Chỉ hỏi những gì thật sự dùng tới. Ghi ở đầu biểu mẫu là thu thông tin để làm gì.</li>
+<li>Bảng câu trả lời có số điện thoại, ngày sinh thì chỉ chia sẻ cho người cần, xem <a href="chia-se-bang-diem-google-sheets.html">cách chia sẻ bảng điểm</a>.</li>
+<li>Hết hạn thì bấm <strong>Published</strong> và tắt nhận câu trả lời. Xóa dữ liệu khi không còn dùng.</li>
+<li>Đừng sửa hay sắp xếp trực tiếp trên sheet nhận câu trả lời. Tạo sheet khác để tính toán.</li>
+</ul>
+<p>Cần soạn phiếu giấy để phát tại lớp, dùng <a href="../#m-phieu-khao-sat">mẫu phiếu khảo sát</a>.</p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="chia-se-bang-diem-google-sheets.html">Chia sẻ bảng điểm trên Google Sheets mà không bị sửa nhầm</a></li><li><a href="loc-google-sheets-dung-chung.html">Lọc danh sách trên Google Sheets dùng chung mà không làm rối bảng của người khác</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>

@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cẩm nang văn phòng: mẫu Word, Excel, PowerPoint cho thầy cô</title>
 <meta name="description" content="54 mẫu điền sẵn cho giảng viên, giáo viên: công văn, thông báo, biên bản, đề thi, bảng điểm, giáo án, slide, phiếu thí nghiệm, đơn từ. Sửa vài ô rồi tải file Word, Excel, PowerPoint. Miễn phí, không cần tài khoản.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="vi_VN">
@@ -53,7 +52,7 @@ button{font:inherit;color:inherit}
 .tabs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:600;font-size:16px;color:var(--mu)}
 .tabs a:hover{background:var(--soft);color:var(--ink)}
 .tabs a.on{background:var(--y);color:#141414}
-@media(min-width:1000px){.tabs{gap:1px}.tabs a{padding:0 9px;font-size:14.5px}}
+@media(min-width:1000px){.tabs{gap:1px}.tabs a{padding:0 6px;font-size:14px}}
 @media(max-width:520px){.brand span{display:none}}
 
 /* Nút sáng, tối */
@@ -362,6 +361,7 @@ form.f :is(input,select,textarea){font-weight:400}.cachghi{font-weight:400}.cach
 <nav class="w tabs" aria-label="Mục chính">
 <a href="#" data-t="home">Trang đầu</a>
 <a href="#cong-cu" data-t="cong-cu">Công cụ</a>
+<a href="bai-viet/">Bài viết</a>
 <a href="#nhom-van-ban" data-t="van-ban">Soạn văn bản</a>
 <a href="#nhom-giang-day" data-t="giang-day">Giảng dạy và thi</a>
 <a href="#nhom-diem-lop" data-t="diem-lop">Điểm, lớp học</a>
@@ -775,7 +775,7 @@ const FORMS={
  lichHK:{ten:'Lịch học kỳ theo tuần',mota:'Nhập ngày bắt đầu, số tuần, các thứ có tiết và ngày nghỉ. File Excel liệt kê ngày học từng tuần, đánh dấu buổi trùng ngày nghỉ, có cột để ghi nội dung.',def:'lich-hoc-ky',f:[
   ['hocPhan','Học phần','text',''],['lop','Lớp','text',''],['hocKy','Học kỳ','text',''],['batDau','Ngày bắt đầu học','date','Để trống thì lấy thứ Hai tuần sau.'],['soTuan','Số tuần','number','Tối đa 52.'],
   ['thu','Các thứ có tiết','text','Ghi số thứ, cách nhau bằng dấu phẩy. Ví dụ: 3, 5 là thứ Ba và thứ Năm; CN là Chủ nhật.'],
-  ['ngayNghi','Ngày nghỉ','area','Mỗi dòng một ngày hoặc một khoảng, có thể ghi lý do phía sau. Ví dụ: 01/01 Tết Dương lịch; 26/01/2027 - 03/02/2027 Tết Nguyên đán.'],
+  ['ngayNghi','Ngày nghỉ','area','Mỗi dòng một ngày hoặc một khoảng, có thể ghi lý do phía sau. Ví dụ: 01/01 Tết Dương lịch; 04/02/2027 - 10/02/2027 Tết Nguyên đán.'],
   ['noiDung','Nội dung từng tuần','area','Dòng thứ nhất là tuần 1, dòng thứ hai là tuần 2... Có thể chép cột nội dung từ đề cương. Để trống thì ghi trong Excel.']]},
  maTran:{ten:'Ma trận đề thi và bảng đặc tả',mota:'Nhập các chương kèm số tiết, tỷ lệ các mức độ và tổng số câu. Trang tự chia số câu cho từng ô sao cho tổng khớp, tính điểm và tỷ lệ; file Excel có thêm trang bảng đặc tả để ghi yêu cầu cần đạt.',def:'ma-tran-de',f:[
   ['hocPhan','Học phần','text',''],['tongCau','Tổng số câu','number','Tự luận thì ghi số ý chấm điểm.'],['tongDiem','Tổng điểm','number','Thường là 10.'],
@@ -1151,7 +1151,7 @@ function tienIchView(){
   <h3 id="k-ngay">Đếm ngày làm việc</h3><p class="msg">Tính cả ngày đầu và ngày cuối. Không tính thứ Bảy, Chủ nhật và các ngày nghỉ bạn ghi bên dưới.</p>
   <div class="two"><label for="ti-a">Từ ngày<input id="ti-a" name="a" type="date" value="${esc(st.a)}"></label><label for="ti-b">Đến ngày<input id="ti-b" name="b" type="date" value="${esc(st.b)}"></label></div>
   <div class="chk"><label><input type="checkbox" name="t7"${ck(st.t7)}> Tính thứ Bảy là ngày làm việc</label></div>
-  <label for="ti-nghi">Ngày nghỉ trong khoảng này<small>Mỗi dòng một ngày hoặc một khoảng, ví dụ: 01/01 hoặc 26/01/2027 - 03/02/2027 Tết Nguyên đán. Ngày nghỉ bù cũng ghi vào đây.</small><textarea id="ti-nghi" name="nghi">${esc(st.nghi)}</textarea></label>
+  <label for="ti-nghi">Ngày nghỉ trong khoảng này<small>Mỗi dòng một ngày hoặc một khoảng, ví dụ: 01/01 hoặc 04/02/2027 - 10/02/2027 Tết Nguyên đán. Ngày nghỉ bù cũng ghi vào đây.</small><textarea id="ti-nghi" name="nghi">${esc(st.nghi)}</textarea></label>
   <div id="ngayOut" aria-live="polite"></div></form>
   <h3 id="k-dv">Đổi dBm, W, dB</h3><form class="f" id="dvForm" onsubmit="return false"><div class="two"><label for="dv-so">Giá trị<input id="dv-so" name="so" type="text" value="${esc(dv.so)}" autocomplete="off"></label><label for="dv-kieu">Đơn vị<select id="dv-kieu" name="kieu">${[['dBm','dBm'],['mW','mW'],['W','W'],['dB','dB (tỷ số công suất)'],['lan','lần (tỷ số công suất)']].map(x=>`<option value="${x[0]}"${x[0]===dv.kieu?' selected':''}>${x[1]}</option>`).join('')}</select></label></div><div class="out" id="dvOut" aria-live="polite"></div>
   <h3 id="k-ip">Tra địa chỉ mạng IPv4</h3><label for="dv-ip">Địa chỉ và tiền tố<input id="dv-ip" name="ip" type="text" value="${esc(dv.ip)}" autocomplete="off"><small>Ví dụ: 192.168.10.77/26. Cần chia một mạng thành nhiều mạng con thì dùng mẫu <a href="#m-chia-ip">Chia mạng con IPv4</a>.</small></label><div class="out" id="ipOut" aria-live="polite"></div></form>

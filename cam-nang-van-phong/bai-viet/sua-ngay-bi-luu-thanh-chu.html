@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sửa cột ngày sinh bị lưu thành chữ trong Excel · Cẩm nang văn phòng</title>
+<meta name="description" content="Cột ngày sinh không sắp xếp, không tính tuổi được? Kiểm tra bằng ISNUMBER rồi sửa bằng Text to Columns hoặc hàm DATE. Có file luyện tập.">
+
+<link rel="canonical" href="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/sua-ngay-bi-luu-thanh-chu.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:url" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/sua-ngay-bi-luu-thanh-chu.html">
+<meta property="og:title" content="Sửa cột ngày sinh bị lưu thành chữ trong Excel">
+<meta property="og:description" content="Cột ngày sinh không sắp xếp, không tính tuổi được? Kiểm tra bằng ISNUMBER rồi sửa bằng Text to Columns hoặc hàm DATE. Có file luyện tập.">
+<meta property="og:image" content="https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7f2e8">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("cnvp-nen")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="bai.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Cột ngày sinh trong Excel bị lưu thành chữ: cách kiểm tra và sửa", "description": "Cột ngày sinh không sắp xếp, không tính tuổi được? Kiểm tra bằng ISNUMBER rồi sửa bằng Text to Columns hoặc hàm DATE. Có file luyện tập.", "inLanguage": "vi", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/sua-ngay-bi-luu-thanh-chu.html", "image": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/anh-chia-se.jpg", "author": {"@type": "Person", "name": "Thành Công"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Trang đầu", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/"}, {"@type": "ListItem", "position": 2, "name": "Bài viết", "item": "https://congdh24p1999-blip.github.io/cam-nang-van-phong/bai-viet/"}, {"@type": "ListItem", "position": 3, "name": "Cột ngày sinh trong Excel bị lưu thành chữ: cách kiểm tra và sửa"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+<header class="top"><div class="w bar"><a class="brand" href="../"><i><b></b></i><span>Cẩm nang văn phòng</span></a><button type="button" id="nen" aria-label="Đổi giao diện sáng, tối">Sáng / Tối</button></div>
+<nav class="w tabs" aria-label="Mục chính"><a href="../">Trang đầu</a><a href="./" class=on aria-current=page>Bài viết</a><a href="../#cong-cu">Công cụ</a><a href="../#nhom-van-ban">Soạn văn bản</a><a href="../#nhom-giang-day">Giảng dạy và thi</a><a href="../#nhom-diem-lop">Điểm, lớp học</a><a href="../#tra-cuu">Tra cứu Office</a><a href="../#cau-lenh">Câu lệnh AI</a></nav></header>
+<main class="w" id="noi-dung">
+<p class="crumb"><a href="../">Trang đầu</a> › <a href="./">Bài viết</a></p>
+<article><h1>Cột ngày sinh trong Excel bị lưu thành chữ: cách kiểm tra và sửa</h1>
+<p class="ngay">Excel · Cập nhật 30/12/2026</p>
+<p>Bạn sắp xếp danh sách lớp theo ngày sinh nhưng thứ tự lộn xộn, hoặc tính tuổi thì báo #VALUE!. Thường là Excel đang coi các ô đó là chữ, không phải ngày.</p>
+<h2>Bước 1: Kiểm tra ô nào là chữ</h2>
+<p>Giả sử ngày nằm ở cột A. Gõ vào B2 rồi kéo xuống:</p>
+<div class="ma"><pre tabindex="0"><code>=ISNUMBER(A2)</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Excel lưu ngày dưới dạng số, nên TRUE là ngày thật, FALSE là chữ. Đừng chỉ nhìn bằng mắt, vì hai loại trông giống hệt nhau.</p>
+<h2>Bước 2: Xem máy dùng thứ tự nào</h2>
+<p>Gõ 25/12/2026 vào một ô trống có định dạng General.</p>
+<ul>
+<li><strong>Ngày nằm bên phải ô:</strong> máy dùng thứ tự ngày/tháng.</li>
+<li><strong>Ngày nằm bên trái ô:</strong> máy đang dùng tháng/ngày. Excel không có tháng 25 nên coi đó là chữ.</li>
+</ul>
+<p>Máy dùng tháng/ngày còn gây một lỗi khó thấy hơn: 05/12/2005 bị hiểu thành ngày 12 tháng 5. Ô này vẫn là ngày thật nhưng sai, nên hãy đọc phần lưu ý bên dưới trước khi sửa.</p>
+<h2>Bước 3: Đổi chữ thành ngày</h2>
+<h3>Cách 1: Text to Columns, không cần công thức</h3>
+<ol>
+<li>Chọn cột ngày.</li>
+<li>Vào <strong>Data &gt; Text to Columns</strong>, chọn <strong>Delimited</strong>, bấm <strong>Next</strong>.</li>
+<li>Bỏ chọn hết các dấu phân tách, bấm <strong>Next</strong>.</li>
+<li>Ở mục Column data format, chọn <strong>Date</strong> rồi chọn <strong>DMY</strong>.</li>
+<li>Bấm <strong>Finish</strong>.</li>
+</ol>
+<p>DMY nghĩa là dữ liệu gốc viết theo thứ tự ngày, tháng, năm.</p>
+<h3>Cách 2: Dùng công thức, giữ nguyên cột gốc</h3>
+<p>Cách này dùng cho ngày viết đủ dạng 05/12/2005, tức là ngày và tháng đều có hai chữ số:</p>
+<div class="ma"><pre tabindex="0"><code>=IF(ISNUMBER(A2);A2;DATE(RIGHT(TRIM(A2);4);MID(TRIM(A2);4;2);LEFT(TRIM(A2);2)))</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Nếu Excel không nhận công thức, thay dấu chấm phẩy bằng dấu phẩy. Nếu kết quả hiện ra một số như 38691, nhấn <strong>Ctrl+1</strong>, chọn <strong>Date</strong>.</p>
+<div class="bang" tabindex="0" role="region" aria-label="Bảng 1"><table>
+<thead>
+<tr>
+<td></td>
+<th>Text to Columns</th>
+<th>Công thức</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ưu</td>
+<td>Nhanh, sửa ngay tại chỗ</td>
+<td>Giữ dữ liệu gốc</td>
+</tr>
+<tr>
+<td>Nhược</td>
+<td>Ghi đè dữ liệu cũ</td>
+<td>Chỉ đúng với một kiểu viết ngày</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lưu ý khi một phần cột đã là ngày</h2>
+<p>Nếu bước 1 cho cả TRUE lẫn FALSE và máy dùng tháng/ngày, các ô TRUE có thể đã bị đảo ngày với tháng. Hai cách trên không sửa được những ô này. Hãy so vài ô với hồ sơ gốc. Nếu bị đảo, dùng công thức sau cho riêng các ô đó:</p>
+<div class="ma"><pre tabindex="0"><code>=DATE(YEAR(A2);DAY(A2);MONTH(A2))</code></pre><button type="button" class="chep">Chép</button></div>
+<p>Ngày sinh sai sẽ theo sinh viên vào giấy chứng nhận và bảng điểm, nên phần này đáng để dò kỹ.</p>
+<h2>Để không gặp lại</h2>
+<ul>
+<li>Định dạng cột là Date trước khi nhập, đừng để Text.</li>
+<li>Gửi danh sách cho lớp điền thì ghi rõ một kiểu viết, ví dụ 05/12/2005.</li>
+<li>Thu thông tin bằng Google Forms thì dùng loại câu hỏi Date, xem <a href="thu-thong-tin-lop-bang-google-forms.html">cách thu thông tin lớp bằng Google Forms</a>.</li>
+</ul>
+<h2>File luyện tập</h2>
+<p>Sheet "Ngày sinh" có 8 ngày lẫn lộn chữ và ngày thật, kèm đáp án.</p>
+<p><a class="btn pri" href="luyen-tap-bang-diem.xlsx" download>Tải luyen-tap-bang-diem.xlsx</a></p>
+</article>
+<section class="lq"><h2>Bài liên quan</h2><ul><li><a href="vlookup-bao-loi-na.html">VLOOKUP báo lỗi #N/A khi ghép điểm: cách tìm nguyên nhân và sửa</a></li><li><a href="thu-thong-tin-lop-bang-google-forms.html">Thu thông tin cả lớp bằng Google Forms, dữ liệu tự vào Google Sheets</a></li></ul></section>
+</main>
+<footer><div class="w"><p>Tên lệnh theo giao diện tiếng Anh của Office và Google. Tên người, mã sinh viên, số liệu trong bài là đặt ra để minh họa.</p><p>Trang lấy phông chữ từ Google Fonts. © 2026 Thành Công</p></div></footer>
+<script src="bai.js"></script>
+</body>
+</html>
