@@ -24,3 +24,4 @@ dd.loi{color:#9a4a0c}dt.loi{color:#9a4a0c}.dang>dl{grid-template-columns:104px m
 .m{font-family:"STIX Two Text","EMF","EMF2","Cambria Math",Cambria,"Times New Roman",serif}
 h2 .m,h2 .m span{display:inline;font-size:1em;color:inherit;margin:0;letter-spacing:0}h2 .m i{font-weight:600}
 .it>div>b:first-child,.y>b:first-child{margin-right:.28em}
+.toc .nc a .m i{font-style:italic;font-weight:400;color:inherit}

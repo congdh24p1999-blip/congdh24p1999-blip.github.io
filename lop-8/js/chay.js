@@ -15,7 +15,7 @@ $$('.nc').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('.nc').forEac
 let HSL=So.tai();const nap=()=>{const d=So.dl(DL.LS,HSL.ht);return{xong:new Set(d.xong),so:d.so}};let D_=nap();
 const luu=()=>So.ghi(DL.LS,{xong:[...D_.xong],so:D_.so},HSL.ht),nay=()=>new Date().toLocaleDateString('vi-VN');
 /* on bai cu: chep cau cua cac bai da day, uu tien trac nghiem */
-const cau=k=>{const s=$('#bai-'+k),t=$$('.tn .q',s);return t.length?t:$$('.tl .q:not(.kha)',s)};
+const cau=k=>{const s=$('#bai-'+k),t=$$('.tn .q',s);return t.length?t:$$('.luyen .q:not(.kho)',s)};
 function onbai(pg,k){$$('.onb').forEach(b=>b.innerHTML='');const box=$('.onb',pg);if(!box)return;const i=L.indexOf(k),xg=L.filter(x=>x!==k&&D_.xong.has(x)),tr=(xg.length?xg:L.slice(0,i)).slice().reverse();if(!tr.length)return;
  const bai=[...new Set([0,2,Math.floor(tr.length*.55)].map(p=>tr[Math.min(p,tr.length-1)]))];box.innerHTML='<h3>Ôn bài cũ</h3>';
  bai.forEach((b,j)=>{const A=cau(b);if(!A.length)return;const q=A[(i+j)%A.length].cloneNode(true);q.removeAttribute('id');$$('[id]',q).forEach(x=>x.removeAttribute('id'));$$('.op',q).forEach(x=>x.classList.remove('yes','no'));$$('details',q).forEach(x=>x.open=false);const w=$('.why',q);if(w)w.hidden=true;const n=$('b',q);n.outerHTML=`<b>Ôn ${j+1}</b> <span class="tubai">(bài ${b})</span><b>.</b>`;box.appendChild(q)})}
