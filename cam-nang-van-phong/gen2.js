@@ -370,6 +370,93 @@
     const HP = `${colL(H)}${f}:${colL(H)}${l}`, KQ = `${colL(H + 3)}${f}:${colL(H + 3)}${l}`; ws.addConditionalFormatting({ ref: KQ, rules: [{ type: 'expression', priority: 1, formulae: [`${colL(H + 3)}${f}="Không đạt"`], style: { font: { bold: true, color: { argb: 'FFB00020' } } } }] }); [['Sĩ số', `COUNTA(D${f}:D${l})`], ['Số sinh viên đạt', `COUNTIF(${KQ},"Đạt")`], ['Tỷ lệ đạt (trên số đã có điểm)', `IFERROR(E${l + 3}/COUNT(${HP}),0)`, '0.0%'], ['Điểm trung bình lớp', `IFERROR(AVERAGE(${HP}),"")`, '0.00']].forEach(([t, g, m], i) => { ws.mergeCells(l + 2 + i, 2, l + 2 + i, 4); o1(ws, l + 2 + i, 2, t, { b: true, box: false }); o1(ws, l + 2 + i, 5, { formula: g }, { al: 'center', box: false, fmt: m }); });
     rong(ws, [6, 15, 22, 10, ...tp.map(() => 12), 11, 9, 9, 13]); ws.views = [{ state: 'frozen', xSplit: 4, ySplit: 6 }]; return out(wb);
   }
-  Object.assign(O, { phieuTN, phieuThietBi, noiQuy, giaoAn, duGio, khaoSat, donTu, lyLich, xepLoaiVC, thanhToan, bbBaoVe, khungBC, soThietBi, xuLySoLieu, quyDuongTruyen, vlsm, chiaIP, chiaNhom, chiaNhomTinh, ganttTinh, gantt, khaoSatXL, bangDiemNhieu });
+  /* ===== SOẠN VĂN BẢN: giấy giới thiệu, ủy quyền, chương trình, quy định, bàn giao công việc ===== */
+  const so0 = s => /^\d$/.test(String(s || '').trim()) ? '0' + String(s).trim() : (s || '      ');
+  const dongSo = (w, d) => trong(d.kyHieu) ? [] : [w.para(w.run(`Số: ${so0(d.so)}/${String(d.kyHieu).toUpperCase().replace(/^CTR\b/, 'CTr')}`, { size: 13 }), { al: w.C, before: 60 })];
+  const hoaDau = s => { const t = String(s || '').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+  function tenLoai(w, k, loai, ten) { k.push(w.para(w.run(loai, { b: true }), { al: w.C, before: 320 })); if (ten) k.push(w.para(w.run(ten, { b: true }), { al: w.C, before: 40 })); k.push(w.rule(...w.doiXung(165, Math.min(Math.max(String(ten || '').length * 2.15, loai.length * 3.4), 165) * 0.42))); k.push(w.para(w.run('', { size: 6 }), { after: 80 })); }
+  const taiLieu = (w, title, sections) => pack(new w.D.Document({ creator: 'Cẩm nang văn phòng', title, styles: { default: { document: { run: { font: FONT, size: 28 } } } }, sections }));
+  const phanVB = (w, d, children) => ({ properties: { page: w.page, titlePage: true }, headers: w.soTrang(), footers: w.chanDV(d), children });
+  const chanTrong = w => { const f = () => new w.D.Footer({ children: [new w.D.Paragraph({ children: [] })] }); return { first: f(), default: f() }; };
+  // Giấy giới thiệu, theo Mẫu 1.8 Phụ lục III Nghị định 30/2020/NĐ-CP. Từ hai người trở lên thì lập bảng.
+  function gioiThieu(d) {
+    const w = W(), k = [w.header(d, dongSo(w, d))], p = (a, b) => w.para([w.run(a), w.run(b || '')], { al: w.J, after: 120, line: GD, indent: { firstLine: w.mm(10) } }), ng = lines(d.nguoi).map(cot);
+    tenLoai(w, k, 'GIẤY GIỚI THIỆU', '');
+    k.push(p(`${d.tenGT || d.donVi || '...'} trân trọng giới thiệu:`));
+    if (ng.length < 2) { const x = ng[0] || []; k.push(p('Ông (bà): ', x[0] || '...')); k.push(p('Chức vụ: ', x[1] || '...')); if (x[2]) k.push(p('Giấy tờ kèm theo: ', x[2])); }
+    else { const c3 = ng.some(x => x[2]); k.push(w.bangDong(['| TT | Họ và tên | Chức vụ, đơn vị |' + (c3 ? ' Ghi chú |' : ''), ...ng.map((x, i) => `| ${i + 1} | ${x[0] || ''} | ${x[1] || ''} |` + (c3 ? ` ${x[2] || ''} |` : ''))])); k.push(w.para(w.run('', { size: 6 }), { after: 80 })); }
+    k.push(p('Được cử đến: ', d.noiDen)); k.push(...w.body('Về việc: ' + (d.veViec || '...')));
+    k.push(...w.body(`Đề nghị Quý cơ quan tạo điều kiện để ${ng.length < 2 ? 'ông (bà)' : 'các ông (bà)'} có tên ở trên hoàn thành nhiệm vụ.\nGiấy này có giá trị đến hết ngày ${d.hetHan || '...'}./.`, true));
+    k.push(w.para(w.run('', { size: 8 }), { after: 120, keepNext: true })); k.push(w.sign(d));
+    return taiLieu(w, 'Giấy giới thiệu', [phanVB(w, d, k)]);
+  }
+  // Giấy ủy quyền: cá nhân, hoặc đơn vị ủy quyền cho người của mình.
+  function uyQuyen(d) {
+    const dv = d.loai === 'donvi', w = W(13, true), k = [], C = w.C;
+    if (dv) k.push(w.header(d, dongSo(w, d))); else { k.push(w.para(w.run('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', { size: 13, b: true }), { al: C })); k.push(w.para(w.run('Độc lập - Tự do - Hạnh phúc', { size: 14, b: true }), { al: C })); k.push(w.rule(w.mm(53), w.mm(53))); }
+    k.push(w.para(w.run('GIẤY ỦY QUYỀN', { b: true, size: dv ? 14 : 16 }), { al: C, before: 240, after: d.veViec ? 0 : 160 })); if (d.veViec) k.push(w.para(w.run(d.veViec, { b: true, size: 14 }), { al: C, before: 40, after: 160 }));
+    const muc = t => k.push(w.para(w.run(t, { b: true }), { before: 100, after: 60, keepNext: true })), ben = v => { const L = lines(v); (L.length ? L : ['Họ và tên:', 'Số căn cước:', 'Địa chỉ:', 'Điện thoại:']).forEach(x => { const m = /^([^:]{2,60}:)\s*(.*)$/.exec(x.trim()); k.push(m && !m[2] ? w.cham(m[1] + ' ') : w.para(m ? [w.run(m[1] + ' '), w.run(m[2])] : w.run(x.trim()), { al: w.J, after: 60, line: GD })); }); };
+    muc('1. Bên ủy quyền'); ben(d.benA); muc('2. Bên được ủy quyền'); ben(d.benB);
+    muc('3. Nội dung ủy quyền'); if (trong(d.phamVi)) for (let i = 0; i < 4; i++) k.push(w.cham()); else k.push(...w.body(d.phamVi));
+    muc('4. Thời hạn ủy quyền'); if (trong(d.thoiHan)) k.push(w.cham()); else k.push(...w.body(d.thoiHan));
+    muc('5. Cam kết'); if (trong(d.camKet)) for (let i = 0; i < 2; i++) k.push(w.cham()); else k.push(...w.body(d.camKet, true));
+    const cot2 = (t, n, ngay) => [...(ngay ? [w.para(w.run(ngay, { i: true }), { al: C })] : dv ? [] : [w.para(w.run(''))]), w.para(w.run(t, { b: true }), { al: C }), w.para(w.run('(Ký, ghi rõ họ tên)', { size: 12, i: true }), { al: C, after: 800 }), w.para(w.run(n || '', { b: true }), { al: C })], ten = v => { const m = /^\s*(?:Họ và tên|Ông|Bà|Ông \(bà\)|Người đại diện|Đại diện)[^:\n]*:\s*([^,\n]*)/im.exec(v || ''); return m ? m[1].trim() : ''; };
+    k.push(w.para(w.run('', { size: 6 }), { before: 100, keepNext: true })); k.push(w.grid([cot2('BÊN ĐƯỢC ỦY QUYỀN', ten(d.benB)), cot2(dv ? (d.chucVu || 'TRƯỞNG KHOA').toUpperCase() : 'BÊN ỦY QUYỀN', dv ? d.nguoiKy || ten(d.benA) : ten(d.benA), dv ? '' : ngayChu(d.diaDanh, d.ngay))], [w.TW / 2, w.TW / 2]));
+    if (d.xacNhan === 'co') { k.push(w.para(w.run('XÁC NHẬN, CHỨNG THỰC CHỮ KÝ (nếu nơi nhận yêu cầu)', { b: true }), { al: C, before: 160, after: 60, keepNext: true })); for (let i = 0; i < 2; i++) k.push(w.cham()); }
+    return taiLieu(w, 'Giấy ủy quyền', [dv ? phanVB(w, d, k) : { properties: { page: w.page, titlePage: true }, headers: w.soTrang(), children: k }]);
+  }
+  // Chương trình: giờ từng mục tự tính từ giờ bắt đầu và số phút. Dòng "# Buổi chiều, 13h30" mở buổi mới.
+  const docGio = s => { const m = /(\d{1,2})\s*(?:h|:|giờ)\s*(\d{1,2})?/i.exec(s || ''); return m && +m[1] < 24 && +(m[2] || 0) < 60 ? +m[1] * 60 + +(m[2] || 0) : null; };
+  function chuongTrinhTinh(d) {
+    const g = t => pad(Math.floor(t / 60) % 24) + 'h' + pad(t % 60), B = []; let t = docGio(d.batDau), b = null;
+    lines(d.muc).forEach(l => { const m = /^\s*#\s*(.+)$/.exec(l); if (m) { const x = docGio(m[1]); if (x != null) t = x; b = { ten: m[1].replace(/[,;:]?\s*(?:từ\s+)?\d{1,2}\s*(?:h|:|giờ)\s*(?:\d{1,2})?\s*$/i, '').trim(), rows: [] }; B.push(b); return; }
+      if (!b) { b = { ten: '', rows: [] }; B.push(b); } const c = cot(l), ph = /^(\d{1,3})(?:\s*(?:phút|p|'))?$/i.exec(c[0]);
+      if (ph && t != null) { b.rows.push([g(t) + ' - ' + g(t + +ph[1]), c[1] || '', c[2] || '']); t += +ph[1]; } else { b.rows.push([ph ? c[0] + ' phút' : c[0], c[1] || '', c[2] || '']); if (!ph) { const z = String(c[0]).split(/-|–|đến/).map(docGio).filter(x => x != null); if (z.length) t = z[z.length - 1]; } } });
+    return { buoi: B.filter(x => x.rows.length), ketThuc: t == null ? '' : g(t) };
+  }
+  function chuongTrinh(d) {
+    const h = hocVu(), w = h.w, T = chuongTrinhTinh(d); h.k.push(w.header(d, dongSo(w, d))); tenLoai(w, h.k, 'CHƯƠNG TRÌNH', d.ten);
+    h.dong('Thời gian: ', d.thoiGian); h.dong('Địa điểm: ', d.diaDiem); if (!trong(d.thanhPhan)) h.dong('Thành phần: ', d.thanhPhan);
+    (T.buoi.length ? T.buoi : [{ ten: '', rows: [['', '', ''], ['', '', '']] }]).forEach(b => { if (b.ten) h.muc(b.ten.toUpperCase()); else h.k.push(w.para(w.run('', { size: 6 }), { after: 60 })); h.bang(['Thời gian', 'Nội dung', 'Người thực hiện'], b.rows, [34, 81, 50]); });
+    if (!trong(d.ghiChu)) { h.muc('Ghi chú'); h.k.push(...w.body(d.ghiChu, true)); }
+    h.k.push(w.para(w.run('', { size: 8 }), { after: 100, keepNext: true })); h.k.push(w.sign(d));
+    const S = [phanVB(w, d, h.k)];
+    if (!trong(d.loiDan)) { const q = [w.para(w.run('LỜI DẪN CHƯƠNG TRÌNH', { b: true, size: 14 }), { al: w.C }), w.para(w.run('(Dành cho người dẫn chương trình, không gửi kèm khi phát hành)', { i: true }), { al: w.C, after: 160 })];
+      lines(d.loiDan).forEach(l => { const m = /^#\s*(.+)$/.exec(l.trim()); q.push(m ? w.para(w.run(m[1], { b: true, size: 14 }), { before: 140, after: 60, keepNext: true }) : w.para(w.run(l.trim(), { size: 14 }), { al: w.J, after: 100, line: 300, indent: { firstLine: w.mm(10) } })); });
+      S.push({ properties: { page: Object.assign({}, w.page, { pageNumbers: { start: 1 } }), titlePage: true }, headers: w.soTrang(), footers: chanTrong(w), children: q }); }
+    return taiLieu(w, 'Chương trình ' + (d.ten || ''), S);
+  }
+  // Quy định, quy chế ban hành kèm theo quyết định: tờ quyết định ở trước, văn bản kèm theo ở trang riêng (Mẫu 1.3 Phụ lục III Nghị định 30/2020/NĐ-CP).
+  function quyDinh(d) {
+    const w = W(), C = w.C, loai = (d.loaiKem || 'QUY ĐỊNH').toUpperCase(), L = hoaDau(loai.toLowerCase()), ten = String(d.ten || '...').trim(), k = [w.header(d, dongSo(w, d))];
+    tenLoai(w, k, 'QUYẾT ĐỊNH', `Ban hành ${L} ${ten}`); if (d.thamQuyen) k.push(w.para(w.run(d.thamQuyen.toUpperCase(), { b: true }), { al: C, before: 120, after: 120 }));
+    const cc = lines(d.canCu).map(x => x.trim().replace(/[;.,]\s*$/, '')); cc.forEach((x, i) => k.push(w.para(w.run(x + (i === cc.length - 1 ? '.' : ';'), { i: true }), { al: w.J, after: 100, line: GD, indent: { firstLine: w.mm(10) } })));
+    const th = lines(d.thiHanh).map((x, i) => `Điều ${i + 2}. ` + x.trim().replace(/^Điều\s+\d+\.\s*/, ''));
+    k.push(...w.body([`QUYẾT ĐỊNH:`, `Điều 1. Ban hành kèm theo Quyết định này ${L} ${ten}.`, ...th].join('\n').replace(/[.\s]*$/, './.'), true)); k.push(w.para(w.run('', { size: 8 }), { after: 120, keepNext: true })); k.push(w.sign(d));
+    const q = [dauKem(w, d)];
+    q.push(w.para(w.run(loai, { b: true }), { al: C, before: 320 })); q.push(w.para(w.run(hoaDau(ten), { b: true }), { al: C, before: 40 }));
+    q.push(w.para(w.run(`(Ban hành kèm theo Quyết định số ${String(so0(d.so)).trim() || '......'}/${String(d.kyHieu || 'QĐ').toUpperCase()} ${ngayChu('', d.ngay).replace(/^.*?, /, '')} của ${d.nguoiBH || d.donVi || '...'})`, { i: true }), { al: C, before: 40 })); q.push(w.rule(...w.doiXung(165, 45))); q.push(w.para(w.run('', { size: 6 }), { after: 80 }));
+    const D0 = lines(d.noiDung).map(x => x.trim()); let sau = false; if (D0.length && !/^\||\/\.$/.test(D0[D0.length - 1])) D0[D0.length - 1] = D0[D0.length - 1].replace(/[.;,\s]*$/, './.');
+    let bo = []; const xa = cuoi => { if (bo.length) q.push(...w.body(bo.join('\n'), cuoi)); bo = []; };
+    D0.forEach(t => { const m = /^((?:Chương|Mục|Phần)\s+[IVXLC\d]+)\s*[.:\-]?\s*(.*)$/i.exec(t), di = /^Điều\s+\d+\./.test(t);
+      if (m) { xa(); q.push(w.para(w.run(hoaDau(m[1]), { b: true }), { al: C, before: 160, keepNext: true })); sau = !m[2]; if (m[2]) q.push(w.para(w.run(m[2].toUpperCase(), { b: true }), { al: C, after: 120, keepNext: true })); }
+      else if (sau && !di) { q.push(w.para(w.run(t.toUpperCase(), { b: true }), { al: C, after: 120, keepNext: true })); sau = false; }
+      else if (di) { xa(); sau = false; q.push(w.para(w.run(t, { b: true }), { al: w.J, before: 60, after: 100, line: GD, indent: { firstLine: w.mm(10) }, keepNext: true })); }
+      else { sau = false; bo.push(t); } }); xa();
+    return taiLieu(w, `${L} ${ten}`, [phanVB(w, d, k), { properties: { page: Object.assign({}, w.page, { pageNumbers: { start: 1 } }), titlePage: true }, headers: w.soTrang(), footers: chanTrong(w), children: q }]);
+  }
+  // Đầu văn bản kèm theo: tên cơ quan bên trái, Quốc hiệu bên phải, không ghi số và ngày vì đã có ở dòng "Ban hành kèm theo".
+  function dauKem(w, d) { const C = w.C, x = (t, b, size) => w.para(w.run(t, { size: size || 12.5, b }), { al: C }), ten = (d.donVi || 'TÊN ĐƠN VỊ').toUpperCase().trim(), m = ten.length > 23 && / - /.test(ten) && /^(BỘ MÔN|TRUNG TÂM|PHÂN HIỆU|KHOA|PHÒNG|VIỆN|BAN|TỔ)\s+(.+)$/.exec(ten), dong = m ? [m[1], m[2]] : [ten], dv = dong[dong.length - 1]; return w.grid([[...(d.coQuan ? [x(d.coQuan.toUpperCase(), false)] : []), ...dong.map(y => x(y, true)), w.rule(...w.doiXung(65, Math.min(dv.length * 2.95, 65) * 0.45))], [x('CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM', true), x('Độc lập - Tự do - Hạnh phúc', true, 13.5), w.rule(w.mm(21), w.mm(21))]], [w.mm(65), w.TW - w.mm(65)]); }
+  // Biên bản bàn giao công việc, hồ sơ, tài sản. Bảng nào không có dòng nào thì bỏ, trừ khi để trống cả ba.
+  function banGiaoCV(d) {
+    const h = hocVu(), w = h.w, bo = [d.congViec, d.hoSo, d.taiSan].every(trong); let n = 1; h.k.push(w.header(d, dongSo(w, d))); h.tieuDe('BIÊN BẢN BÀN GIAO', d.ten || 'Công việc, hồ sơ, tài sản');
+    h.dong('Thời gian: ', d.thoiGian); h.dong('Địa điểm: ', d.diaDiem); if (!trong(d.lyDo)) h.dong('Lý do bàn giao: ', d.lyDo); h.dong('Bên giao: ', d.benGiao); h.dong('Bên nhận: ', d.benNhan); if (!trong(d.chungKien)) h.dong('Người chứng kiến: ', d.chungKien);
+    const B = (t, hd, v, cw) => { if (trong(v) && !bo) return; h.muc(`${n++}. ${t}`); const r = lines(v).map(cot); h.bang(['TT', ...hd], (r.length ? r : [[], [], []]).map((x, i) => [i + 1, ...hd.map((_, j) => x[j] || '')]), [12, ...cw]); };
+    B('Công việc đang thực hiện', ['Công việc', 'Đã làm đến đâu', 'Việc cần làm tiếp, hạn'], d.congViec, [48, 50, 55]); B('Hồ sơ, tài liệu', ['Tên hồ sơ, tài liệu', 'Số lượng, dạng', 'Nơi để'], d.hoSo, [70, 38, 45]); B('Tài sản, phương tiện', ['Tên, ký hiệu', 'Số lượng', 'Tình trạng'], d.taiSan, [70, 25, 58]);
+    if (!trong(d.luuY)) { h.muc(`${n++}. Lưu ý, tồn tại`); h.doan(d.luuY); } h.muc(`${n++}. Trách nhiệm của các bên`); h.doan(d.camKet, 3);
+    h.k.push(w.para(w.run('Biên bản được lập thành ' + (d.soBan || '02') + ' bản có giá trị như nhau, mỗi bên giữ 01 bản' + (+(d.soBan || 2) > 2 ? ', lưu đơn vị 01 bản' : '') + './.'), { al: w.J, before: 80, keepNext: true, indent: { firstLine: w.mm(10) } }));
+    h.ky([['BÊN GIAO', d.benGiao], ['BÊN NHẬN', d.benNhan], ...(trong(d.chungKien) ? [] : [['NGƯỜI CHỨNG KIẾN', d.chungKien]])], d); return h.xong('Biên bản bàn giao ' + (d.ten || ''), d);
+  }
+  Object.assign(O, { gioiThieu, uyQuyen, chuongTrinh, chuongTrinhTinh, quyDinh, banGiaoCV, phieuTN, phieuThietBi, noiQuy, giaoAn, duGio, khaoSat, donTu, lyLich, xepLoaiVC, thanhToan, bbBaoVe, khungBC, soThietBi, xuLySoLieu, quyDuongTruyen, vlsm, chiaIP, chiaNhom, chiaNhomTinh, ganttTinh, gantt, khaoSatXL, bangDiemNhieu });
   if (isNode) module.exports = O;
 })(typeof window !== 'undefined' ? window : globalThis);
