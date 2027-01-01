@@ -1,0 +1,29 @@
+/* phan rieng cua trang bai day (lop 8, lop 9) */
+.m{white-space:normal}.m.k,.m .fr,.m .cs{white-space:nowrap}.nh{margin:0 .13em}.hsn:empty+.back{margin-left:auto}.m i{font-style:italic}.m .fr{font-size:.92em}.m sup.cb{font-size:.62em;margin-right:-.35em;position:relative;left:.12em;top:-.1em}.m sup.cao{vertical-align:1.25em}
+.m .hw.hn{--hr:8deg}.chu{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:.93em}.ngo{display:inline-block;font-size:1.75em;font-weight:400;line-height:1;vertical-align:-.2em;transform:scaleX(.72);margin:0 -.03em}
+.cung{position:relative;display:inline-block;padding-top:.14em;line-height:1.15}.cung::before{content:"";position:absolute;left:4%;right:4%;top:-.02em;height:.3em;border-top:.08em solid currentColor;border-radius:50%/100% 100% 0 0}
+.sq{color:inherit}.sq>.rad{padding:.1em .15em .05em}
+/* muc tieu, kien thuc */
+.mt-l{margin:0 0 6px;padding-left:20px;color:var(--soft)}.mt-l li{padding:2px 0}.gach{margin:0 0 14px;padding-left:22px;max-width:74ch}.gach li{padding:3px 0}.gach li::marker{color:var(--ac)}.giua{text-align:center;max-width:none}
+.hop3{border-radius:10px;padding:14px 20px 12px;margin:16px 0 18px;background:var(--acl)}.hop3 h4{margin:0 0 6px;font-size:1.02rem;color:var(--ac)}.hop3 ul{margin:0;padding-left:20px}.hop3 li{padding:4px 0;max-width:74ch}.hop3 li::marker{color:var(--ac)}
+.hop3.nham{background:#fdf2e6}.hop3.nham h4,.hop3.nham li::marker{color:#9a4a0c}.hop3.tt{background:#eaf5ee}.hop3.tt h4,.hop3.tt li::marker{color:#1e6b43}
+dd.loi{color:#9a4a0c}dt.loi{color:#9a4a0c}.dang>dl{grid-template-columns:104px minmax(0,1fr)}.dang{padding:24px 0 8px}.dang:first-of-type{border-top:0;padding-top:6px}.dang h4{font-size:1.18rem}.tul{margin:18px 0 2px;font-weight:600}.dang .q:first-of-type{border-top:1px solid var(--line)}
+.vd+.vd{margin-top:12px}.vd>p:last-of-type{margin-bottom:6px}.vd details p:last-child,.q details p:last-child{margin-bottom:10px}.vd .m,.q .m{font-size:1.1em}.q details>div,.vd details>div{padding:2px 0 0 18px;border-left:3px solid var(--acl)}.vd details>div{border-left-color:var(--edge)}
+/* cau hoi co nhieu y */
+.it{display:grid;gap:8px 24px;margin:2px 0 12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--w)),1fr));max-width:860px}.it>div{min-width:0;overflow-wrap:break-word}.it>div>b:first-child,.y>b:first-child{color:var(--ac)}.y{margin-bottom:8px}.kha{font-weight:600;color:#9a4a0c;font-size:.88rem;background:#fdf2e6;border-radius:6px;padding:2px 8px;margin-right:2px;white-space:nowrap}.pts{color:var(--soft);font-weight:400}
+.ops{grid-template-columns:repeat(2,minmax(0,1fr))}.ops.o4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px}.op>span{min-width:0}
+/* hinh ve: canh chu tren man hinh rong, duoi chu tren dien thoai */
+.hv{margin:8px 0 14px}.hv img{display:block;width:100%;height:auto}.coh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 32px;align-items:start}.coh>.hv{max-width:44vw}.hangh{display:flex;flex-wrap:wrap;gap:10px 36px;justify-content:center;align-items:flex-end;margin:10px 0 18px}.hangh .hv{margin:0}
+.bang{overflow-x:auto;margin:10px 0 16px}.bang table{width:auto;min-width:min(100%,420px);font-size:.97rem}.bang th,.bang td{border:1px solid var(--edge);padding:8px 14px;vertical-align:middle}.bang th{background:var(--acl);color:var(--ink);text-align:center}.bang .g{text-align:center}
+.tubai{color:var(--soft)}.onb{margin-top:26px}.dong{display:none}.nhom{color:var(--ac);margin-top:30px}.dau-tab{color:var(--soft);margin:22px 0 6px}
+.kq2 .toan9{color:#1f55b5}.grp h3{scroll-margin-top:76px}.nextb{white-space:normal}.tile .m{font-size:1em}
+@media(max-width:980px){.coh>.hv{max-width:50vw}}
+@media(max-width:680px){.coh{display:block}.coh>.hv{max-width:100%;margin:6px auto 14px}.dang>dl{grid-template-columns:1fr}.hop3{padding:12px 14px 10px}.ops{grid-template-columns:minmax(0,1fr)}.ops.o4:not(.d1){grid-template-columns:repeat(2,minmax(0,1fr))}.ops.o4.d1{grid-template-columns:minmax(0,1fr)}.bang th,.bang td{padding:7px 9px}.q details>div,.vd details>div{padding-left:12px}}
+@media print{.pt+.pt:not(.gv){break-before:page}.hs .pt.gv{display:none!important}.hop3{border:1px solid #bbb;break-inside:avoid;background:none!important}.dong{display:block;border-bottom:1px dotted #999;height:8mm}.hs .dong{display:block}body:not(.hs) .dong{display:none}.coh{display:grid;grid-template-columns:minmax(0,1fr) auto}.hv{max-width:75mm!important}.q details>div,.vd details>div{border:0;padding:0}.q details summary,.vd details summary{display:none}.onb,.pr{display:none}.hv,.bang{break-inside:avoid}.ops.o4{grid-template-columns:repeat(4,1fr)}.hs .vd details{display:block!important}}
+@font-face{font-family:"EMF2";src:url(../fonts/ky-hieu-2.woff2) format("woff2");unicode-range:U+223D,U+25B3}
+.m{font-family:"STIX Two Text","EMF","EMF2","Cambria Math",Cambria,"Times New Roman",serif}
+h2 .m,h2 .m span{display:inline;font-size:1em;color:inherit;margin:0;letter-spacing:0}h2 .m i{font-weight:600}
+.it>div>b:first-child,.y>b:first-child{margin-right:.28em}
+.toc .nc a .m i{font-style:italic;font-weight:400;color:inherit}
+@font-face{font-family:"EMF3";src:url(../fonts/ky-hieu-3.woff2) format("woff2");unicode-range:U+2115,U+211A,U+211D,U+2124,U+2261,U+1D540}
+.m{font-family:"STIX Two Text","EMF3","EMF","EMF2","Cambria Math",Cambria,"Times New Roman",serif}
